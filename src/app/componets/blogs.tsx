@@ -1,0 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
+import { blogPosts } from "@/lib/blog-posts";
+export default function Blogs() {
+  return <section className="py-16 bg-gray-50 px-4"><div className="max-w-7xl mx-auto"><h2 className="text-3xl font-bold text-center mb-10">Printer advice for your office</h2><div className="grid gap-6 md:grid-cols-3">{blogPosts.slice(0, 3).map(post => <article key={post.id} className="flex flex-col bg-white border border-gray-200 rounded-xl overflow-hidden"><div className="relative h-48"><Image src={post.image} alt={post.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" /></div><div className="p-6 flex flex-col flex-1"><p className="text-sm text-gray-500 mb-2">{post.category} · {post.readTime}</p><h3 className="text-xl font-semibold mb-3"><Link href={`/blog/${post.id}`}>{post.title}</Link></h3><p className="text-gray-600 mb-4">{post.excerpt}</p><Link className="mt-auto text-emerald-800 underline" href={`/blog/${post.id}`}>Read the guide<span className="sr-only">: {post.title}</span></Link></div></article>)}</div><div className="text-center mt-8"><Link href="/blog" className="inline-block rounded-lg bg-green-700 text-white px-6 py-3">View all guides</Link></div></div></section>;
+}
