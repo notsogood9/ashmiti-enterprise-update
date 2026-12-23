@@ -362,7 +362,7 @@ export default function PrinterServices() {
                             type="button"
                             onClick={() => openProductModal({ title: `${productName} — Purchase Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
                             aria-label={`Buy ${productName}`}
-                            className="flex items-center justify-center bg-gray-900 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-gray-800 transition-colors cursor-pointer"
+                            className="flex items-center justify-center bg-blue-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
                           >
                             Buy Now
                           </button>

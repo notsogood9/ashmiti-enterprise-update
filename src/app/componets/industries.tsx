@@ -8,7 +8,7 @@ interface IndustriesProps {
   themeColor?: string;
 }
 
-export default function Industries({ themeColor = "green-600" }: IndustriesProps) {
+export default function Industries({}: IndustriesProps) {
   const industries = [
     {
       title: "Retail & Supermarkets",
@@ -185,15 +185,17 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
 
         {/* NAV BUTTONS */}
         <button
+          type="button"
           onClick={prevSlide}
-          className={`flex absolute left-2 top-1/2 -translate-y-1/2 bg-${themeColor} text-white shadow-lg rounded-full p-2 md:p-3 hover:bg-${themeColor.replace(/-600$|-[0-9]{3}$/,'-700')} z-10`}
+          className="flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 md:w-11 md:h-11 bg-white text-black border border-gray-200 shadow-md rounded-full hover:bg-gray-100 transition-colors text-xl leading-none cursor-pointer z-10"
           aria-label="Previous slide"
         >
           ‹
         </button>
         <button
+          type="button"
           onClick={nextSlide}
-          className={`flex absolute right-2 top-1/2 -translate-y-1/2 bg-${themeColor} text-white shadow-lg rounded-full p-2 md:p-3 hover:bg-${themeColor.replace(/-600$|-[0-9]{3}$/,'-700')} z-10`}
+          className="flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 md:w-11 md:h-11 bg-white text-black border border-gray-200 shadow-md rounded-full hover:bg-gray-100 transition-colors text-xl leading-none cursor-pointer z-10"
           aria-label="Next slide"
         >
           ›
@@ -205,11 +207,12 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
             { length: Math.max(1, totalItems - itemsPerView + 1) },
             (_, i) => (
               <button
+                type="button"
                 key={i}
                 onClick={() => setCurrentIndex(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`w-3 h-3 rounded-full ${
-                  i === currentIndex ? `bg-${themeColor}` : "bg-gray-400"
+                className={`w-2.5 h-2.5 rounded-full transition-colors cursor-pointer ${
+                  i === currentIndex ? "bg-gray-900" : "bg-gray-300 hover:bg-gray-400"
                 } focus:outline-none`}
               />
             )

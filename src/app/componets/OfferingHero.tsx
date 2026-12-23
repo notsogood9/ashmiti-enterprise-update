@@ -74,7 +74,7 @@ export default function OfferingHero({
                   alt={imageAlt}
                   fill
                   sizes="384px"
-                  className="object-contain p-4"
+                  className="object-contain p-4 mix-blend-multiply"
                   priority
                 />
               </div>

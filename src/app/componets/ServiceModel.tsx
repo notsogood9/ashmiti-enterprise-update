@@ -63,19 +63,48 @@ export function ModelDetails({ description, kind }: { description: string; kind:
 export default function ServiceModel({ kind }: { kind: Kind }) {
   const { Illustration, parts, label, expand, collapse } = models[kind];
   const root = useRef<HTMLDivElement>(null);
+  const manualOverride = useRef(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const card = root.current?.parentElement;
     if (!card) return;
+
     const hover = (event: PointerEvent) => {
-      if (event.pointerType === "mouse") setOpen(event.type === "pointerenter");
+      if (event.pointerType === "mouse") {
+        manualOverride.current = false;
+        setOpen(event.type === "pointerenter");
+      }
     };
     card.addEventListener("pointerenter", hover);
     card.addEventListener("pointerleave", hover);
+
+    // Auto-execute visual model when scrolled into center view on mobile / touch devices
+    const isMobileOrTouch = window.matchMedia("(hover: none), (max-width: 767px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | null = null;
+
+    if (isMobileOrTouch.matches && !reducedMotion.matches) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          if (entry.isIntersecting) {
+            if (!manualOverride.current) setOpen(true);
+          } else {
+            manualOverride.current = false;
+            setOpen(false);
+          }
+        },
+        { threshold: 0.55, rootMargin: "-10% 0px -10% 0px" }
+      );
+      observer.observe(card);
+    }
+
     return () => {
       card.removeEventListener("pointerenter", hover);
       card.removeEventListener("pointerleave", hover);
+      observer?.disconnect();
     };
   }, []);
 
@@ -92,8 +121,15 @@ export default function ServiceModel({ kind }: { kind: Kind }) {
           ))}
         </g>
       </svg>
-      <button type="button" aria-pressed={open} onClick={() => setOpen(!open)}
-        className="relative z-20 min-h-11 rounded-full px-3 text-xs font-semibold ">
+      <button
+        type="button"
+        aria-pressed={open}
+        onClick={() => {
+          manualOverride.current = true;
+          setOpen((prev) => !prev);
+        }}
+        className="relative z-20 min-h-11 rounded-full px-3 text-xs font-semibold "
+      >
         {open ? collapse : expand}
       </button>
     </div>

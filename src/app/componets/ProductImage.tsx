@@ -19,7 +19,7 @@ export default function ProductImage({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-lg sm:rounded-xl bg-gray-50 ${
+      className={`relative w-full overflow-hidden rounded-lg sm:rounded-xl bg-white ${
         compact ? "h-20 sm:h-36" : "h-28 sm:h-36"
       }`}
     >
@@ -27,7 +27,7 @@ export default function ProductImage({
         src={placeholder ? "/toner-placeholder.svg" : src!}
         alt={placeholder ? `${alt} — representative toner image` : alt}
         fill
-        className="object-contain p-1.5 sm:p-2"
+        className="object-contain p-1.5 sm:p-2 mix-blend-multiply"
         sizes="(min-width: 1280px) 300px, (min-width: 768px) 40vw, 33vw"
         onError={() => {
           if (!placeholder) setFailedSrc(src);

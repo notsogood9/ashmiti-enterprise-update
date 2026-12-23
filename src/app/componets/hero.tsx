@@ -8,58 +8,54 @@ const SLIDES = [
   {
     id: 1,
     image: "/slider/printer.jpg",
-    alt: "Printer Rental Services",
-    top: "Based in Vadodara since 2002",
-    big: "Office Printer Rentals in Gujarat",
+    alt: "Printer Rental and Toner Refilling Services in Vadodara",
+    top: "Vadodara (Baroda) · Trusted Since 2002",
+    big: "Printer Rental & Toner Refilling in Vadodara",
     subtitle:
-      "Choose a printer or copier based on your monthly page count, paper size and colour printing needs.",
+      "Rent commercial laser printers, photocopiers, and MFPs or book reliable cartridge refilling and repair across Vadodara, GIDC estates, and Gujarat.",
     primary: { label: "Explore Printers", href: "/services/printer-it-equipment" },
     secondary: { label: "Get a Quote", href: "/contact" },
-
   },
   {
     id: 2,
     image: "/slider/office.jpg",
-    alt: "IT Maintenance Services",
-    top: "Annual maintenance contracts",
-    big: "Computer & Printer Maintenance in Gujarat",
+    alt: "Printer AMC and On-Site IT Maintenance in Vadodara",
+    top: "Annual Maintenance Contracts · Vadodara & GIDC",
+    big: "Printer AMC & On-Site Repair in Vadodara",
     subtitle:
-      "Keep your printers, desktops and laptops running with scheduled servicing and repair support.",
+      "Keep office laser printers, desktops, and laptops running smoothly with preventive AMC plans, genuine spares, and prompt doorstep support.",
     primary: { label: "Explore Plans", href: "/services/printer-amc" },
     secondary: { label: "Get a Quote", href: "/contact" },
-
   },
   {
     id: 3,
     image: "/slider/pc.jpg",
-    alt: "Corporate PCs & Laptops",
-    top: "Office computers",
-    big: "Rent or Buy Desktops & Laptops in Gujarat",
+    alt: "Refurbished and Rental Laptops and Desktops in Vadodara",
+    top: "Refurbished & Rental IT Hardware",
+    big: "Laptops & Computers on Rent in Vadodara",
     subtitle:
-      "Equip a new team or upgrade existing workstations with rental and purchase options that fit your budget.",
+      "Equip your office team with workshop-tested business laptops, desktop PCs, and refurbished laser printers on flexible purchase or monthly rental plans.",
     primary: { label: "Explore Devices", href: "/services/refurbished-products" },
     secondary: { label: "Get a Quote", href: "/contact" },
-
   },
   {
     id: 4,
     image: "/slider/cartridge.jpg",
-    alt: "Cartridge Exchange",
-    top: "Cartridge remanufacturing",
-    big: "Toner Cartridge Exchange in Gujarat",
+    alt: "Remanufactured Laser Toner Cartridges in Vadodara",
+    top: "In-House 2.5x Cartridge Remanufacturing",
+    big: "Remanufactured Toner Cartridges in Vadodara",
     subtitle:
-      "Trade in an empty toner cartridge for a remanufactured one that fits your printer.",
+      "Exchange empty HP 12A, 88A, 78A, Canon, and Brother toner cartridges for print-tested remanufactured units rebuilt with fresh drums and blades.",
     primary: { label: "View Cartridge Exchange", href: "/services/remanufactured-cartridge" },
     secondary: { label: "Get a Quote", href: "/contact" },
-
   },
 ];
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  
-  
-  
+  const [displayedChars, setDisplayedChars] = useState(SLIDES[0].big.length);
+  const hasMounted = useRef(false);
+
   // Swipe Logic Refs
   const touchStart = useRef<number | null>(null);
   const touchEnd = useRef<number | null>(null);
@@ -72,12 +68,32 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-play
+  // Auto-play (4.2s per slide: enough for word-stroke typing + reading while showing 2+ slides)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = setInterval(nextSlide, 6000);
+    const interval = setInterval(nextSlide, 4200);
     return () => clearInterval(interval);
   }, [nextSlide]);
+
+  // Character-by-character word stroke (typewriter) animation on each slide
+  useEffect(() => {
+    const fullText = SLIDES[currentSlide].big;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let charIndex = hasMounted.current ? 0 : 1;
+    hasMounted.current = true;
+    const timer = setInterval(() => {
+      charIndex += 1;
+      setDisplayedChars(charIndex);
+      if (charIndex >= fullText.length) {
+        clearInterval(timer);
+      }
+    }, 42);
+
+    return () => clearInterval(timer);
+  }, [currentSlide]);
 
 
   // Swipe Logic
@@ -103,7 +119,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative w-full min-h-[max(30rem,80svh)] sm:min-h-[760px] overflow-hidden bg-gray-900 font-sans group"
+      className="relative w-full min-h-[24rem] sm:min-h-[760px] overflow-hidden bg-gray-900 font-sans group"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -113,7 +129,7 @@ export default function Hero() {
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
               index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
@@ -136,39 +152,43 @@ export default function Hero() {
       </div>
 
       {/* 2. CONTENT LAYER */}
-      <div className="relative z-20 w-full min-h-[max(30rem,80svh)] sm:min-h-[760px] flex flex-col justify-center items-center px-4 md:px-12 text-center pt-[88px] pb-12 sm:pt-32 sm:pb-24">
+      <div className="relative z-20 w-full min-h-[24rem] sm:min-h-[760px] flex flex-col justify-center items-center px-4 md:px-12 text-center pt-[72px] pb-10 sm:pt-32 sm:pb-24">
         <div className="w-full max-w-6xl mx-auto flex flex-col items-center justify-center">
           
           {/* Top Tagline */}
           <div className="animate-fade-in mb-2 sm:mb-4">
-            <span className="inline-block py-1 px-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-gray-100 font-medium tracking-wide text-[10px] sm:text-xs md:text-sm uppercase">
+            <span className="inline-block py-0.5 sm:py-1 px-2.5 sm:px-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-gray-100 font-medium tracking-wide text-[10px] sm:text-xs md:text-sm uppercase">
               {SLIDES[currentSlide].top}
             </span>
           </div>
 
-          <div className="min-h-[2lh] sm:min-h-[120px] lg:min-h-[160px] flex items-center justify-center mb-4 sm:mb-6">
-            <h1 className="text-white font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight drop-shadow-xl uppercase max-w-5xl">
-              {SLIDES[currentSlide].big}
+          <div className="min-h-[2lh] sm:min-h-[120px] lg:min-h-[160px] flex items-center justify-center mb-2.5 sm:mb-6">
+            <h1 className="text-white font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight drop-shadow-xl uppercase max-w-5xl">
+              <span className="sr-only">{SLIDES[currentSlide].big}</span>
+              <span aria-hidden="true">
+                {SLIDES[currentSlide].big.slice(0, displayedChars)}
+                <span className="inline-block w-[3px] h-[0.88em] bg-[#1fa947] ml-1 align-middle animate-blink" />
+              </span>
             </h1>
           </div>
 
           {/* Subtitle */}
-          <p className="text-gray-200 text-[15px] sm:text-base md:text-xl max-w-full sm:max-w-2xl lg:max-w-3xl leading-relaxed drop-shadow-md animate-fade-in mb-4 sm:mb-10">
+          <p className="text-gray-200 text-xs sm:text-base md:text-xl max-w-md sm:max-w-2xl lg:max-w-3xl leading-relaxed drop-shadow-md animate-fade-in mb-4 sm:mb-10">
             {SLIDES[currentSlide].subtitle}
           </p>
 
           {/* BUTTONS SECTION */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto animate-fade-in">
+          <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-4 w-full max-w-sm sm:max-w-none sm:w-auto animate-fade-in">
             <Link
               href={SLIDES[currentSlide].primary.href}
-              className="w-full sm:w-auto px-4 sm:px-6 min-h-12 py-3 sm:py-3.5 bg-[#1fa947] hover:bg-[#188a38] text-white font-bold text-sm sm:text-base rounded-lg transition-all duration-300 shadow-lg transform active:scale-95 sm:hover:-translate-y-1 flex items-center justify-center"
+              className="w-full sm:w-auto px-3 sm:px-6 min-h-10 sm:min-h-12 py-2.5 sm:py-3.5 bg-[#1fa947] hover:bg-[#188a38] text-white font-bold text-xs sm:text-base rounded-lg transition-all duration-300 shadow-lg transform active:scale-95 sm:hover:-translate-y-1 flex items-center justify-center"
             >
               {SLIDES[currentSlide].primary.label}
             </Link>
 
             <Link
               href={SLIDES[currentSlide].secondary.href}
-              className="w-full sm:w-auto px-4 sm:px-6 min-h-12 py-3 sm:py-3.5 bg-white/5 border border-white/40 backdrop-blur-sm text-white font-bold text-sm sm:text-base rounded-lg hover:bg-white hover:text-black transition-all duration-300 shadow-lg active:scale-95 flex items-center justify-center"
+              className="w-full sm:w-auto px-3 sm:px-6 min-h-10 sm:min-h-12 py-2.5 sm:py-3.5 bg-white/5 border border-white/40 backdrop-blur-sm text-white font-bold text-xs sm:text-base rounded-lg hover:bg-white hover:text-black transition-all duration-300 shadow-lg active:scale-95 flex items-center justify-center"
             >
               {SLIDES[currentSlide].secondary.label}
             </Link>
@@ -187,7 +207,7 @@ export default function Hero() {
       </div>
 
       {/* Slide Indicators - Moved up slightly for mobile bottom bars */}
-      <div className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-5 sm:gap-2 z-30">
+      <div className="absolute bottom-3.5 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-4 sm:gap-2 z-30">
         {SLIDES.map((_, index) => (
           <button
             key={index}
@@ -214,7 +234,7 @@ export default function Hero() {
           0% { width: 0%; }
           100% { width: 100%; }
         }
-        .animate-progress { animation: progress 6000ms linear; }
+        .animate-progress { animation: progress 4200ms linear; }
         
         .animate-blink { animation: blink 1s step-end infinite; }
         @keyframes blink {

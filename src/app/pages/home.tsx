@@ -8,6 +8,7 @@ import Blogs from '../componets/blogs'
 import CTA from '../componets/cta'
 import Industries from '../componets/industries'
 import GoogleReviewsSection from '../componets/GoogleReviewsSection'
+import HomeClienteleMarquee from '../componets/HomeClienteleMarquee'
 
 const Home = () => {
   return (
@@ -19,6 +20,7 @@ const Home = () => {
       <FeaturedProducts />
       <Industries />
       <GoogleReviewsSection />
+      <HomeClienteleMarquee />
       <Blogs />
       <CTA />
     </div>
