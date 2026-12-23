@@ -1,6 +1,8 @@
 "use client";
+
 import { useEffect, useId, useRef } from "react";
 import EnquiryForm from "./EnquiryForm";
+
 export default function EnquiryDialog({
   open,
   onClose,
@@ -22,24 +24,55 @@ export default function EnquiryDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
-  return <dialog ref={ref} aria-labelledby={id} onCancel={onClose} onClose={onClose} className="fixed inset-0 m-auto max-h-[90dvh] w-[92vw] max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 text-gray-900 shadow-xl backdrop:bg-black/60">
-    <div className="flex justify-between gap-4 items-center mb-5"><h2 id={id} className="text-xl font-bold">{title}</h2><button type="button" autoFocus onClick={onClose} aria-label="Close enquiry" className="rounded-lg px-3 py-2 bg-gray-100">✕</button></div>
-    {open && (
-      <EnquiryForm
-        key={`${title}-${defaultService}-${defaultProduct}-${defaultModel}`}
-        source={title}
-        defaultService={defaultService}
-        defaultPhone={defaultPhone}
-        defaultProduct={defaultProduct}
-        defaultModel={defaultModel}
-        isProductForm={isProductForm}
-      />
-    )}
-  </dialog>;
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={id}
+      onCancel={onClose}
+      onClose={onClose}
+      className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-2xl overflow-y-auto rounded-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs"
+    >
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-200 bg-white/95 backdrop-blur-sm px-5 sm:px-6 py-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-green-700">
+            Ashmiti Enterprise · Vadodara
+          </p>
+          <h2 id={id} className="text-lg sm:text-xl font-bold text-gray-900">
+            {title}
+          </h2>
+        </div>
+        <button
+          type="button"
+          autoFocus
+          onClick={onClose}
+          aria-label="Close enquiry"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div className="p-5 sm:p-6">
+        {open && (
+          <EnquiryForm
+            key={`${title}-${defaultService}-${defaultProduct}-${defaultModel}`}
+            source={title}
+            defaultService={defaultService}
+            defaultPhone={defaultPhone}
+            defaultProduct={defaultProduct}
+            defaultModel={defaultModel}
+            isProductForm={isProductForm}
+          />
+        )}
+      </div>
+    </dialog>
+  );
 }

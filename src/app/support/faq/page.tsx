@@ -1,4 +1,92 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata("Printer & IT Service FAQs", "Share the full printer model, cartridge code, quantity and your delivery location. For refilling or exchange, tell us whether you have empty cartridges and describe their condition.", "/support/faq");
-export default function Page() { return <div className="max-w-4xl mx-auto pt-32 pb-16 px-4"><nav className="text-sm mb-8" aria-label="Breadcrumb"><Link href="/" className="underline">Home</Link> / <span aria-current="page">Support</span></nav><h1 className="text-4xl font-bold mb-10">Printer & IT Service FAQs</h1><section className="mb-8"><h2 className="text-2xl font-bold mb-3">What information should I send for a cartridge enquiry?</h2><p className="text-gray-700">Share the full printer model, cartridge code, quantity and your delivery location. For refilling or exchange, tell us whether you have empty cartridges and describe their condition.</p></section><section className="mb-8"><h2 className="text-2xl font-bold mb-3">Can I rent a printer for my office?</h2><p className="text-gray-700">Send your paper size, expected monthly pages, colour requirements, number of users and intended rental duration. We will discuss suitable options and confirm availability and commercial terms in a quotation.</p></section><section className="mb-8"><h2 className="text-2xl font-bold mb-3">What does a printer AMC include?</h2><p className="text-gray-700">Coverage depends on the written agreement. Confirm labour, parts, consumables, preventive visits, service hours and onsite coverage before choosing a plan.</p></section><section className="mb-8"><h2 className="text-2xl font-bold mb-3">Can you support a location outside Vadodara?</h2><p className="text-gray-700">Send your city and postcode. Delivery availability and onsite support must be confirmed for the particular product or service.</p></section><section className="mb-8"><h2 className="text-2xl font-bold mb-3">Are refurbished products covered by a warranty?</h2><p className="text-gray-700">Ask for the warranty applicable to the exact item before buying. Duration, covered components, exclusions and service arrangements should appear in the quotation or invoice.</p></section><section className="mb-8"><h2 className="text-2xl font-bold mb-3">How do I report a printer problem?</h2><p className="text-gray-700">Send the model, serial number if available, exact error message and a description of the issue. Keep a sample print or photo where relevant, and tell us your location.</p></section><Link href="/contact" className="inline-block bg-green-700 text-white rounded-lg px-6 py-3">Contact our team</Link></div>; }
+import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Printer & IT Service FAQs in Vadodara",
+  "FAQs on toner refilling, printer rental, printer AMC, refurbished hardware warranty and local printer repair support from Ashmiti Enterprise in Vadodara.",
+  "/support/faq"
+);
+
+const faqs = [
+  {
+    q: "What information should I send for a cartridge enquiry?",
+    a: "Share the full printer model, cartridge code, quantity and your delivery location. For refilling or exchange, tell us whether you have empty cartridges and describe their condition.",
+  },
+  {
+    q: "Can I rent a printer for my office?",
+    a: "Send your paper size, expected monthly pages, colour requirements, number of users and intended rental duration. We will discuss suitable options and confirm availability and commercial terms in a quotation.",
+  },
+  {
+    q: "What does a printer AMC include?",
+    a: "Coverage depends on the written agreement. Confirm labour, parts, consumables, preventive visits, service hours and onsite coverage before choosing a plan.",
+  },
+  {
+    q: "Can you support a location outside Vadodara?",
+    a: "Send your city and postcode. We actively serve offices across Vadodara, Gujarat (Ahmedabad, Surat, Rajkot, Mahesana) as well as enterprise clients in Maharashtra, Madhya Pradesh, Rajasthan, Delhi, Haryana and Punjab.",
+  },
+  {
+    q: "Are refurbished products covered by a warranty?",
+    a: "Ask for the warranty applicable to the exact item before buying. Duration, covered components, exclusions and service arrangements appear clearly in your quotation or invoice.",
+  },
+  {
+    q: "How do I report a printer problem?",
+    a: "Send the model, serial number if available, exact error message and a description of the issue. Keep a sample print or photo where relevant, and tell us your location.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Support FAQs", item: absoluteUrl("/support/faq") },
+      ],
+    },
+  ],
+};
+
+export default function Page() {
+  return (
+    <div className="max-w-4xl mx-auto pt-24 pb-12 px-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
+      />
+      <nav className="text-sm mb-5 text-gray-500" aria-label="Breadcrumb">
+        <Link href="/" className="underline hover:text-green-700">Home</Link>
+        <span className="mx-2">/</span>
+        <span aria-current="page" className="text-gray-900">Support FAQs</span>
+      </nav>
+      <h1 className="text-3xl sm:text-4xl font-bold mb-6 text-gray-900">
+        Printer &amp; IT Service FAQs
+      </h1>
+      <div className="space-y-6">
+        {faqs.map((item) => (
+          <section key={item.q} className="rounded-xl border border-gray-200 bg-white p-5">
+            <h2 className="text-xl font-bold mb-2 text-gray-900">{item.q}</h2>
+            <p className="text-gray-700 leading-relaxed">{item.a}</p>
+          </section>
+        ))}
+      </div>
+      <Link
+        href="/contact"
+        className="mt-8 inline-block bg-green-700 text-white rounded-lg px-6 py-3 font-semibold hover:bg-green-800 transition-colors"
+      >
+        Contact our team
+      </Link>
+    </div>
+  );
+}

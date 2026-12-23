@@ -1,8 +1,47 @@
 @import "tailwindcss";
 
 :root {
+  --section-space: clamp(1.5rem, 3vw, 2.5rem);
   --background: #ffffff;
+  --card-heading-size: 1.1875rem;
   --foreground: #111827; /* default page text color (gray-900) */
+}
+
+/* Section boundaries, including the article and support page layouts. */
+main section + section,
+main header + div:has(#application),
+main [role="group"][aria-label="Filter guides by topic"] {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #a7d9c9 24%, #15966f 50%, #a7d9c9 76%, transparent) 1;
+}
+
+main article section + section,
+main section.mb-5 + section.mb-5,
+main header + div:has(#application),
+main [role="group"][aria-label="Filter guides by topic"] {
+  padding-top: 1rem;
+}
+
+/* Keep consecutive content sections close while preserving fixed-header clearance. */
+main section:is(.py-16, .py-20, .py-24),
+.homepage > section.py-10 {
+  padding-block: var(--section-space);
+}
+
+main section.pb-16 {
+  padding-bottom: var(--section-space);
+}
+
+main section :is(.mb-12, .mb-16, .mb-20) {
+  margin-bottom: clamp(1.25rem, 2.25vw, 2rem);
+}
+
+main section :is(.mt-12, .mt-16, .mt-20) {
+  margin-top: clamp(1.25rem, 2.25vw, 2rem);
+}
+
+main section .grid:is(.gap-8, .gap-10, .gap-12) {
+  gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 @theme inline {
@@ -12,8 +51,6 @@
   --font-heading: var(--font-poppins);
   --font-accent: var(--font-poppins);
 }
-
-/* Dark mode background override removed to keep site light by default */
 
 body {
   background: var(--background);
@@ -29,7 +66,7 @@ html, body, #__next {
   overflow-x: hidden;
 }
 
-/* Heading styles with Montserrat font - professional and clean */
+/* Shared heading defaults for Poppins. */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
   font-weight: 700;
@@ -52,7 +89,43 @@ h3 {
   font-weight: 600;
 }
 
-/* Accent elements with Roboto - clean UI font */
+/* Reading scale shared by the blog and main page content. */
+main h1:where(:not(.homepage h1)) {
+  font-size: clamp(1.625rem, 1.375rem + 1.1vw, 2.125rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@media (width < 40rem) {
+  .homepage h1 {
+    font-size: clamp(1.625rem, 7.5vw, 2rem);
+    text-wrap: balance;
+  }
+}
+
+main h2,
+main h3 {
+  font-size: var(--card-heading-size);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+main h2 {
+  font-size: clamp(1.25rem, 1.125rem + 0.5vw, 1.4375rem);
+}
+
+/* Keep compact UI copy and card excerpts at their own sizes. */
+main p:where(:not(.text-xs, .text-sm, [class*="text-["], a p, aside p, form p, nav p, button p, [role="status"])) {
+  font-size: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
 .font-accent, .badge, .tag, button {
   font-family: var(--font-poppins), system-ui, sans-serif;
 }

@@ -1,356 +1,216 @@
 import ServiceDetails from "@/app/componets/ServiceDetails";
-import { pageMetadata } from '@/lib/seo';
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import ServiceCTA from '@/app/componets/serviceCTA'
-import ServiceHeroCTA from '@/app/componets/serviceHeroCTA'
+import { pageMetadata } from "@/lib/seo";
+import React from "react";
+import OfferingHero from "@/app/componets/OfferingHero";
+import ServiceCTA from "@/app/componets/serviceCTA";
 
+const refurbishedCategories = [
+  {
+    title: "Business Laptops",
+    priceNote: "Starting from ₹15,000",
+    summary: "Enterprise-series HP, Dell, and Lenovo laptops restored for daily office workloads, accounting, and remote teams.",
+    points: [
+      "Tested battery health, keyboard, display, and ports",
+      "Clean OS installation with SSD and RAM upgrade options",
+      "Ideal for growing teams seeking dependable value",
+    ],
+  },
+  {
+    title: "Desktop Computers & PCs",
+    priceNote: "Starting from ₹12,000",
+    summary: "Commercial desktop towers and all-in-one systems built for billing desks, back-office operations, and workstations.",
+    points: [
+      "HP, Dell, and Lenovo commercial-grade chassis",
+      "Configurable memory and fast SSD storage options",
+      "Stress-tested and ready for immediate desk deployment",
+    ],
+  },
+  {
+    title: "Laser Printers & MFPs",
+    priceNote: "Starting from ₹8,000",
+    summary: "Workhorse laser printers and multifunction devices serviced, calibrated, and print-verified in our Vadodara workshop.",
+    points: [
+      "Popular HP, Canon, Brother, and Samsung models",
+      "Fuser, rollers, and paper path thoroughly serviced",
+      "Supplied with verified test prints before dispatch",
+    ],
+  },
+];
+
+const refurbishmentSteps = [
+  {
+    step: "01",
+    title: "Hardware Inspection",
+    description: "Complete diagnostic screening of motherboards, drives, fusers, rollers, and structural condition.",
+  },
+  {
+    step: "02",
+    title: "Component Restoration",
+    description: "Replacement of worn parts, internal dust removal, thermal servicing, and thorough sanitisation.",
+  },
+  {
+    step: "03",
+    title: "Performance Testing",
+    description: "Multi-cycle load and print-quality testing to verify consistent reliability under office use.",
+  },
+  {
+    step: "04",
+    title: "Final QC & Packaging",
+    description: "Written configuration check, warranty documentation where applicable, and safe dispatch.",
+  },
+];
+
+const includedItems = [
+  "Fully tested and verified hardware ready for deployment",
+  "Written warranty terms confirmed in your quotation where applicable",
+  "Original or verified compatible power cables and accessories",
+  "Professionally cleaned, sanitised, and securely packed",
+  "Ongoing local service and spare-part support from Vadodara",
+];
 
 export default function RefurbishedProducts() {
   return (
-    <div className='overflow-x-hidden'>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 pt-24 pb-16">
+    <div className="overflow-x-hidden">
+      <OfferingHero
+        breadcrumbLabel="Refurbished Products"
+        badge="Restored & Verified Hardware"
+        title="Refurbished Products"
+        subtitle="Professionally restored, fully tested, ready to deploy"
+        description="High-quality refurbished IT equipment that delivers dependable office performance at a fraction of new hardware costs. Every laptop, desktop, and laser printer undergoes structured restoration and testing before handover."
+        imageSrc="/printer/HP LaserJet 1007 Printer.jpg"
+        imageAlt="Refurbished Laser Printer and IT Equipment"
+        imageCaption="Multi-point workshop inspected · Business-grade models"
+        highlights={[
+          {
+            label: "Smart Capital Savings",
+            detail: "Equip teams with reliable enterprise hardware while keeping IT budgets lean.",
+          },
+          {
+            label: "Workshop Verified",
+            detail: "Every device is cleaned, component-checked, and load-tested before dispatch.",
+          },
+          {
+            label: "Circular Sustainability",
+            detail: "Extend the productive life of commercial electronics and reduce office e-waste.",
+          },
+        ]}
+      />
+
+      {/* Refurbished Product Range */}
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="text-sm text-gray-500 mb-8">
-            <Link href="/" className="hover:text-gray-700">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-gray-700">Services</Link>
-            <span className="mx-2">/</span>
-            <span className="text-gray-700">Refurbished Products</span>
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
+              Product Range
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Our Refurbished Equipment Categories
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Indicative starting prices shown below; final configuration, condition, and written warranty terms are confirmed in your quotation.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-                Refurbished Products
-              </h1>
-              <p className="text-xl text-gray-600 mb-4">
-                <strong>Professionally restored, fully tested, ready to deploy</strong>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {refurbishedCategories.map((cat) => (
+              <div
+                key={cat.title}
+                className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-green-400 hover:shadow-md transition-all"
+              >
+                <div className="h-1.5 w-12 rounded-full bg-green-600 mb-4" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{cat.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mb-4">{cat.summary}</p>
+                <ul className="space-y-2 text-sm text-gray-700 mb-6 flex-1">
+                  {cat.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-600 shrink-0" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-4 border-t border-gray-100">
+                  <p className="text-sm font-bold text-green-700">{cat.priceNote}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Step Refurbishment Process */}
+      <section className="py-12 sm:py-16 bg-gray-50 border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
+              Quality Assurance
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Our 4-Step Refurbishment Process
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Every machine passes through structured inspection and testing in our Vadodara facility before reaching your desk.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {refurbishmentSteps.map((item) => (
+              <div
+                key={item.step}
+                className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs"
+              >
+                <span className="inline-block text-xs font-bold text-green-700 bg-green-50 px-2.5 py-1 rounded-md mb-3">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose + What's Included */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1">
+                Built for Value
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                Why Choose Ashmiti Refurbished Hardware?
+              </h2>
+              <p className="text-gray-700 leading-relaxed">
+                Commercial-grade laptops, desktops, and laser printers are engineered for far longer lifespans than consumer retail units. By restoring genuine business hardware in-house, we help offices compare total running costs against new purchases without compromising day-to-day dependability.
               </p>
-              <p className="text-lg text-gray-700 mb-8">
-                High-quality refurbished IT equipment that delivers exceptional performance at a fraction of the cost. Every device undergoes rigorous testing and restoration to ensure reliability.
+              <p className="text-gray-700 leading-relaxed">
+                Before you commit, we share exact model specifications, physical condition notes, and written warranty coverage so there are no surprises at delivery.
               </p>
-
-
-              <p className="text-sm text-gray-600">Share your model, quantity and location. Availability, charges and service terms are confirmed in your quotation.</p>
             </div>
 
-            <div className="hidden lg:block">
-              <div className="relative mx-auto w-full max-w-md">
-                <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                  <Image
-                    src="/printer/HP LaserJet 1007 Printer.jpg"
-                    alt="Refurbished Products"
-                    width={480}
-                    height={640}
-                    className="w-full h-full object-cover"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-              <ServiceHeroCTA />
-          </div>
-        </div>
-      </section>
-
-      {/* Products Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Product Range</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Comprehensive cartridge solutions for all major printer brands
-            </p>
-          </div} */}
-          {/* Product Image */}
-          {/* <div className="flex justify-center mb-8">
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                <Image
-                  src="/cartdige/HP 12A.jpg"
-                  alt="Ashmiti Cartridges"
-                  width={480}
-                  height={640}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div> */}
-
-          {/* Cartridges Section */}
-          {/* <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">Cartridges</h3>
-          </div> */}
-
-          {/* Bulk Orders Section */}
-          <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">About Bulk Orders</h3>
-            <p className="text-gray-700 mb-4">
-              Tailored bulk supply programs for corporate and institutional needs. We offer:
-            </p>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-700">
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Volume discounts for bulk orders</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Scheduled delivery programs</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Custom packaging and labeling</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Dedicated account management</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Products Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Refurbished Product Range</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Professionally restored and fully tested equipment ready for immediate deployment
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Laptops */}
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200 hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mb-4">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Laptops</h3>
-              </div>
-              <ul className="space-y-3 text-gray-700 mb-6">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Business-grade laptops from HP, Dell, Lenovo</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Latest generation processors (Intel Core i5/i7, AMD Ryzen)</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>SSD storage upgrades available</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Windows 10/11 pre-installed and licensed</span>
-                </li>
-              </ul>
-              <div className="pt-4 border-t border-blue-200">
-                <p className="text-sm font-semibold text-blue-700">Starting from ₹15,000</p>
-              </div>
-            </div>
-
-            {/* Computer Desktops / PCs */}
-            <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-8 rounded-2xl border border-purple-200 hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mb-4">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Computer Desktops / PCs</h3>
-              </div>
-              <ul className="space-y-3 text-gray-700 mb-6">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Desktop towers and all-in-one PCs</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>HP, Dell, Lenovo business desktops</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Upgraded RAM and storage options</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Ready for office deployment</span>
-                </li>
-              </ul>
-              <div className="pt-4 border-t border-purple-200">
-                <p className="text-sm font-semibold text-purple-700">Starting from ₹12,000</p>
-              </div>
-            </div>
-
-            {/* Printers */}
-            <div className="bg-gradient-to-br from-emerald-50 to-green-50 p-8 rounded-2xl border border-emerald-200 hover:shadow-lg transition-shadow">
-              <div className="mb-6">
-                <div className="w-16 h-16 bg-emerald-500 rounded-xl flex items-center justify-center mb-4">
-                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">Printers</h3>
-              </div>
-              <ul className="space-y-3 text-gray-700 mb-6">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Laser printers and MFPs</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>HP, Canon, Brother, Samsung models</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Fully serviced and calibrated</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Test prints verified before dispatch</span>
-                </li>
-              </ul>
-              <div className="pt-4 border-t border-emerald-200">
-                <p className="text-sm font-semibold text-emerald-700">Starting from ₹8,000</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Refurbishment Process</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Every device goes through a comprehensive restoration and testing process
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">1</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Inspection</h3>
-              <p className="text-sm text-gray-600">Thorough assessment of hardware condition and components</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">2</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Restoration</h3>
-              <p className="text-sm text-gray-600">Replacement of worn parts, cleaning, and cosmetic restoration</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-emerald-600">3</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Testing</h3>
-              <p className="text-sm text-gray-600">Comprehensive functionality and performance testing</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-orange-600">4</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Quality Check</h3>
-              <p className="text-sm text-gray-600">Final quality assurance before packaging and dispatch</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Why Choose Our Refurbished Products?</h2>
-              <ul className="space-y-4">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Significant Cost Savings</h3>
-                    <p className="text-gray-600">Compare the quoted price, condition and running costs with a suitable new model</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Confirm Warranty Terms</h3>
-                    <p className="text-gray-600">Confirm the warranty coverage for your selected item in writing</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Fully Tested</h3>
-                    <p className="text-gray-600">Every device undergoes rigorous testing before dispatch</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Ready to Deploy</h3>
-                    <p className="text-gray-600">Pre-configured and ready for immediate use</p>
-                  </div>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Eco-Friendly</h3>
-                    <p className="text-gray-600">Reduce electronic waste by choosing refurbished</p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">What&apos;s Included?</h3>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Device fully tested and functional</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Written warranty terms, where applicable</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Original or compatible accessories</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Cleaned and sanitized</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Professional packaging</span>
-                </li>
+            <div className="lg:col-span-5 rounded-2xl border border-green-200 bg-green-50/50 p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">What&apos;s Included</h3>
+              <ul className="space-y-3 text-sm text-gray-700">
+                {includedItems.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
       <ServiceDetails slug="refurbished-products" />
       <ServiceCTA />
     </div>
-  )
+  );
 }
 
-export const metadata = pageMetadata("Refurbished Printers & Computers in Vadodara", "Enquire about refurbished printers, laptops and desktops in Vadodara. Confirm model availability, condition, configuration and written warranty terms before purchase.", "/services/refurbished-products");
+export const metadata = pageMetadata(
+  "Refurbished Printers & PCs in Vadodara",
+  "Enquire about refurbished printers, laptops and desktops in Vadodara. Confirm model availability, condition, configuration and written warranty terms before purchase.",
+  "/services/refurbished-products"
+);

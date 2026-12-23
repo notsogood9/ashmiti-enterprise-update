@@ -1,25 +1,22 @@
 "use client";
 
 import React from 'react';
-import Image from 'next/image';
 
 export default function MissionVision() {
   return (
     <section className="py-20 bg-white" id="profile">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Our Values Header */}
-        <div className="text-center mb-16">
-          <span className="text-sm font-medium text-green-600 bg-green-50 px-4 py-2 rounded-full mb-4 inline-block">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
             Our Values
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
             What Drives Us Forward
           </h2>
-          <div className="flex gap-2 mb-6 justify-center">
-            <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full"></div>
-            <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full"></div>
-            <div className="w-12 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
-          </div>
+          <p className="text-sm sm:text-base text-gray-600">
+            Practical engineering discipline and dependable support built over two decades in Vadodara.
+          </p>
         </div>
 
         {/* What Drives Us Forward */}
@@ -42,8 +39,8 @@ export default function MissionVision() {
                 </svg>
               ),
               title: "Commitment to Quality",
-              description: "From print clarity to durability—we hold uncompromising quality standards across products and services.",
-              color: "blue"
+              description: "From crisp text clarity to dependable page yield, every cartridge and printer is checked before dispatch.",
+              color: "green"
             },
             {
               icon: (
@@ -53,7 +50,7 @@ export default function MissionVision() {
               ),
               title: "Relationships Beyond Contracts",
               description: "Long‑term partnerships built on consistency, care, and transparency.",
-              color: "purple"
+              color: "green"
             },
             {
               icon: (
@@ -63,45 +60,32 @@ export default function MissionVision() {
               ),
               title: "Sustainability at the Core",
               description: "Remanufacturing and recycling initiatives that help clients adopt greener printing.",
-              color: "emerald"
+              color: "green"
             }
           ].map((value, index) => (
-            <div key={index} className="bg-white p-6 rounded-2xl border border-gray-200 hover:border-gray-300 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-              <div className={`w-16 h-16 bg-${value.color}-100 rounded-xl flex items-center justify-center mb-4`}>
-                <div className={`text-${value.color}-600`}>
+            <div key={index} className="bg-white p-6 rounded-2xl border border-gray-200 hover:border-green-400 hover:shadow-md transition-all duration-300">
+              <div className="w-14 h-14 bg-green-50 border border-green-100 rounded-xl flex items-center justify-center mb-4">
+                <div className="text-green-700">
                   {value.icon}
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">{value.title}</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{value.title}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">{value.description}</p>
             </div>
           ))}
         </div>
 
-        {/* Mission - Image Left */}
-        {/* done */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-          <div className="mb-6 lg:mb-0">
-            <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl">
-              <Image
-                src="/aboutImages/tech.png"
-                alt="Excellence in Sustainable Technology"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-          </div>
-
-          <div className="lg:pl-8">
-            <div className="max-w-xl mx-auto lg:mx-0">
+        {/* Mission & Vision (Text Only, No Images) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+          {/* Mission */}
+          <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
             <div className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-4">
               Our Mission
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-3xl font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
               Excellence in Sustainable Technology
             </h2>
-            <div className="space-y-4 text-gray-600">
+            <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 To deliver high-performance, eco-friendly toner cartridge solutions through our innovative recycling and refilling services, helping businesses save costs while protecting the environment.
               </p>
@@ -111,24 +95,21 @@ export default function MissionVision() {
             </div>
             <div className="mt-6 flex items-center space-x-4">
               <div className="flex -space-x-2">
-                <div className="w-8 h-8 sm:w-10 rounded-full bg-green-200 border-2 border-white"></div>
-                <div className="w-8 h-8 sm:w-10 rounded-full bg-blue-200 border-2 border-white"></div>
-                <div className="w-8 h-8 sm:w-10 rounded-full bg-purple-200 border-2 border-white"></div>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-200 border-2 border-white"></div>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-300 border-2 border-white"></div>
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-emerald-200 border-2 border-white"></div>
               </div>
               <span className="text-sm text-gray-600">Printing and IT support for businesses</span>
             </div>
-            </div>
           </div>
-        </div>
 
-        {/* Vision - Image Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+          {/* Vision */}
+          <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
+            <div className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-4">
               Our Vision
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-3xl font-bold text-gray-900 mb-6">Our Vision</h2>
-            <div className="space-y-4 text-gray-600">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Our Vision</h2>
+            <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>To be recognized as India’s most trusted and innovative service provider for complete printing solutions — setting new benchmarks in quality, reliability, environmental responsibility, and customer satisfaction.</p>
               <p>At Ashmiti, we aim to transform the casual “chalega, kya kare” attitude into a confident “arey, Ashmiti ko call kijiye — printer aur cartridge dono ka result top milega!” We believe printing should never be a compromise, but a standard of excellence.</p>
               <p className="font-semibold text-gray-800">We promise to maintain cartridge quality that ensures:</p>
@@ -138,22 +119,6 @@ export default function MissionVision() {
                 <li><strong>Smart Savings, Brighter Results</strong> – save more while maintaining professional print discipline.</li>
               </ul>
               <p>At Ashmiti, we don’t just print, we set the standard.</p>
-            </div>
-          </div>
-
-          <div>
-            <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl bg-gradient-to-br from-blue-100 to-purple-100">
-              <Image
-                src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8T3VyJTIwVmlzaW9ufGVufDB8fDB8fHww"
-                alt="Our Vision - sustainable technology"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-right">
-                <div className="text-sm font-medium mb-1 text-white/80">Where We&apos;re Going</div>
-                <div className="text-2xl font-bold text-white">Vision</div>
-              </div>
             </div>
           </div>
         </div>

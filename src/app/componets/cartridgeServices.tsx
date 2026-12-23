@@ -355,8 +355,8 @@ export default function CartridgeServices() {
   };
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-10 sm:py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Cartridge Catalog */}
         <div>
           <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
@@ -366,7 +366,7 @@ export default function CartridgeServices() {
             Browse our most popular ASHMITI remanufactured compatible cartridges with ready-to-ship inventory for HP, Canon, Brother, and Samsung printers.
           </p>
 
-          <div className="mt-12 space-y-12">
+          <div className="mt-6 space-y-7">
             {cartridgeCatalog.map((category) => (
               <div key={category.brand}>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
@@ -378,7 +378,7 @@ export default function CartridgeServices() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   {category.items.map((item) => {
                     const productName = createProductName(category.brand, item.models);
                     const compatibleModels = item.models.map(model => `${category.brand} ${model}`).join(', ');
@@ -391,29 +391,29 @@ export default function CartridgeServices() {
                     };
 
                     return (
-                      <div key={`${category.brand}-${item.code}`} className="border border-gray-200 rounded-2xl p-6 shadow-sm bg-white flex flex-col h-full">
+                      <div key={`${category.brand}-${item.code}`} className="border border-gray-200 rounded-xl sm:rounded-2xl p-2 sm:p-4 shadow-sm bg-white flex flex-col h-full min-w-0">
                         <button
                           type="button"
                           onClick={() => openProductModal(selection)}
                           aria-label={`Enquire about ${productName}`}
-                          className="w-full text-left cursor-pointer rounded-xl"
+                          className="w-full text-left cursor-pointer rounded-lg sm:rounded-xl"
                         >
-                          <ProductImage src={item.image} availability={item.availability} alt={`${category.brand} ${item.code} remanufactured cartridge`} />
+                          <ProductImage compact src={item.image} availability={item.availability} alt={`${category.brand} ${item.code} remanufactured cartridge`} />
                         </button>
 
-                        <div className="mt-5 space-y-4 flex-1 flex flex-col">
-                          <div className="flex flex-wrap gap-2 items-center justify-between">
-                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                        <div className="mt-2 sm:mt-3 space-y-1 sm:space-y-2 flex-1 flex flex-col min-w-0">
+                          <div className="flex flex-wrap gap-1 sm:gap-2 items-center justify-between">
+                            <span className="inline-flex items-center px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-green-100 text-green-700 truncate max-w-full">
                               {item.code}
                             </span>
-                            <span className="text-xs uppercase tracking-wider text-gray-500">
+                            <span className="hidden sm:inline text-xs uppercase tracking-wider text-gray-500">
                               {item.sku}
                             </span>
                           </div>
 
-                          <div>
-                            <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Product Name</div>
-                            <h5 className="text-base font-semibold text-gray-900 leading-snug">
+                          <div className="min-w-0">
+                            <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product Name</div>
+                            <h5 className="text-[11px] sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none break-words">
                               <button
                                 type="button"
                                 onClick={() => openProductModal(selection)}
@@ -424,25 +424,25 @@ export default function CartridgeServices() {
                             </h5>
                           </div>
 
-                          <div>
+                          <div className="hidden sm:block">
                             <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Category</div>
                             <p className="text-sm text-gray-700">{item.type}</p>
                           </div>
 
-                          <div>
-                            <div className="text-xs font-semibold text-gray-500 uppercase mb-2">Compatible Printers</div>
-                            <p className="text-sm text-gray-600 leading-relaxed">{compatibleModels}</p>
+                          <div className="min-w-0">
+                            <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-2">Compatible Printers</div>
+                            <p className="text-[10px] sm:text-sm text-gray-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none break-words">{compatibleModels}</p>
                           </div>
 
                           <div className="flex-1"></div>
 
-                          <div className="pt-4 border-t border-gray-100 mt-auto">
-                            <div className="flex gap-2">
-                                <button type="button" onClick={() => openProductModal(selection)} className="flex-1 bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                          <div className="pt-2 sm:pt-4 border-t border-gray-100 mt-auto">
+                            <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
+                                <button type="button" onClick={() => openProductModal(selection)} className="flex-1 bg-green-700 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-green-800 transition-colors cursor-pointer">
                                   Buy Now
                                 </button>
-                                <a href={business.phoneHref} className="flex-1 bg-green-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors text-center flex items-center justify-center">
-                                  Call Now
+                                <a href={business.phoneHref} className="flex-1 bg-green-50 border border-green-200 text-green-800 sm:bg-green-600 sm:border-transparent sm:text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-green-100 sm:hover:bg-green-700 transition-colors text-center flex items-center justify-center">
+                                  Call
                                 </a>
                               </div>
                           </div>
@@ -497,7 +497,7 @@ export default function CartridgeServices() {
         </div>
 
         {/* Cartridge Types - Moved to End */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           {cartridgeTypes.map((item, index) => (
             <div 
               key={index}

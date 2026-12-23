@@ -1,341 +1,202 @@
 import ServiceDetails from "@/app/componets/ServiceDetails";
-import { pageMetadata } from '@/lib/seo';
-import React from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import ServiceCTA from '@/app/componets/serviceCTA'
-import ServiceHeroCTA from '@/app/componets/serviceHeroCTA'
+import { pageMetadata } from "@/lib/seo";
+import React from "react";
+import OfferingHero from "@/app/componets/OfferingHero";
+import ServiceCTA from "@/app/componets/serviceCTA";
 
+const amcSolutions = [
+  {
+    title: "Printer Rental Plans",
+    summary: "Deploy commercial laser printers and MFPs with zero upfront capital cost and flexible monthly tenures.",
+    points: [
+      "Modern HP, Canon, and Brother models available",
+      "Cartridge supply and servicing can be bundled",
+      "Easy capacity upgrades as your team grows",
+    ],
+  },
+  {
+    title: "Annual Maintenance Contracts (AMC)",
+    summary: "Scheduled preventive servicing and priority breakdown support to keep existing office printers running smoothly.",
+    points: [
+      "Planned preventive maintenance visits",
+      "Comprehensive or non-comprehensive coverage options",
+      "Standby unit support where included in agreement",
+    ],
+  },
+  {
+    title: "Pay-Per-Print & Managed Print (MPS)",
+    summary: "Transparent per-page billing that brings equipment, consumables, and maintenance into one predictable invoice.",
+    points: [
+      "Pay strictly for actual pages printed",
+      "Fleet usage tracking and cost optimisation",
+      "Ideal for high-volume offices and multi-floor teams",
+    ],
+  },
+  {
+    title: "Doorstep On-Site Support",
+    summary: "Trained Vadodara field technicians who diagnose jams, print defects, and network issues directly at your office.",
+    points: [
+      "Prompt on-site visits across Vadodara & GIDC",
+      "Clear service logs and honest spare-part guidance",
+      "Reduced downtime for billing and admin desks",
+    ],
+  },
+  {
+    title: "Single-Partner Fleet Accountability",
+    summary: "One local partner managing hardware health, toner replenishment, and spare parts without vendor finger-pointing.",
+    points: [
+      "Single point of contact for all printing issues",
+      "Proactive component checks before breakdowns",
+      "Consistent quality across multi-branch locations",
+    ],
+  },
+];
+
+const workflowSteps = [
+  {
+    step: "01",
+    title: "Workload Consultation",
+    description: "We review your current printers, monthly print volume, and office locations.",
+  },
+  {
+    step: "02",
+    title: "Tailored Proposal",
+    description: "You receive a clear written plan covering rental, AMC scope, consumables, and response terms.",
+  },
+  {
+    step: "03",
+    title: "Setup & Onboarding",
+    description: "Our technicians install, network-configure, and test-print every device on site.",
+  },
+  {
+    step: "04",
+    title: "Ongoing Care",
+    description: "Scheduled preventive visits, cartridge supply, and prompt support keep your fleet online.",
+  },
+];
 
 export default function ManagedPrintingAndRentalServices() {
   return (
-    <div className='overflow-x-hidden'>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-purple-50 via-white to-violet-50 pt-24 pb-16">
+    <div className="overflow-x-hidden">
+      <OfferingHero
+        breadcrumbLabel="Printer & AMC Services"
+        badge="Rentals & Maintenance"
+        title="Printer & AMC Services"
+        subtitle="We manage your printing, so you can focus on your business"
+        description="Flexible printer rental and Annual Maintenance Contract (AMC) arrangements for office teams, with clear written coverage and prompt local service for continuous uptime. Discuss your print volume, service location, and required coverage with us."
+        imageSrc="/printer/HP LaserJet Pro M1536dnf MFP.jpg"
+        imageAlt="Managed Printer Rental and AMC Services"
+        imageCaption="Preventive maintenance · Standby support · Transparent SLAs"
+        highlights={[
+          {
+            label: "Predictable Monthly Costs",
+            detail: "Eliminate surprise repair bills with structured rental, AMC, or per-page plans.",
+          },
+          {
+            label: "Local Vadodara Engineers",
+            detail: "On-site troubleshooting and preventive care by our in-house service technicians.",
+          },
+          {
+            label: "Uptime-First Coverage",
+            detail: "Scheduled servicing and standby options designed to keep critical desks printing.",
+          },
+        ]}
+      />
+
+      {/* Service Solutions Grid */}
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <div className="text-sm text-gray-500 mb-8">
-            <Link href="/" className="hover:text-gray-700">Home</Link>
-            <span className="mx-2">/</span>
-            <Link href="/services" className="hover:text-gray-700">Services</Link>
-            <span className="mx-2">/</span>
-            <span className="text-gray-700">Printer & AMC Services</span>
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
+              Service Models
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Our Managed Printing &amp; AMC Solutions
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Choose the engagement model that fits your team size, print volume, and maintenance preference.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-                Printer & AMC Services
-              </h1>
-              <p className="text-xl text-gray-600 mb-4">
-                <strong>We manage your printing, so you can focus on your business</strong>
-              </p>
-              <p className="text-lg text-gray-700 mb-8">
-                Printer rental and maintenance arrangements for office teams. Discuss your print volume, service location and required coverage with us.
-              </p>
-
-              <ServiceHeroCTA />
-
-              {/* Key Benefits */}
-              <div className="space-y-3 mb-8">
-                <div className="flex items-center">
-                  <span className="mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span className="text-gray-700 font-medium">Rental options available</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span className="text-gray-700 font-medium">Maintenance coverage by agreement</span>
-                </div>
-                <div className="flex items-center">
-                  <span className="mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span className="text-gray-700 font-medium">Continuous uptime with prompt services</span>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {amcSolutions.map((sol) => (
+              <div
+                key={sol.title}
+                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-green-400 hover:shadow-md transition-all"
+              >
+                <div className="h-1.5 w-12 rounded-full bg-green-600 mb-4" />
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{sol.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mb-4">{sol.summary}</p>
+                <ul className="space-y-2 text-sm text-gray-700">
+                  {sol.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-green-600 shrink-0" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <p className="text-sm text-gray-600">Share your model, quantity and location. Availability, charges and service terms are confirmed in your quotation.</p>
-            </div>
-
-            <div className="hidden lg:block">
-              <div className="relative mx-auto w-full max-w-md">
-                <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                  <Image
-                    src="/printer/HP LaserJet Pro M1536dnf MFP.jpg"
-                    alt="Managed Printing Services"
-                    width={480}
-                    height={640}
-                    className="w-full h-full object-cover"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Products Section */}
-      <section className="py-16 bg-white">
+      {/* Financial & Operational Benefits */}
+      <section className="py-12 sm:py-16 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Product Range</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Comprehensive cartridge solutions for all major printer brands
-            </p>
-          </div> */}
-
-          {/* Product Image */}
-          {/* <div className="flex justify-center mb-8">
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200">
-                <Image
-                  src="/cartdige/HP 12A.jpg"
-                  alt="Ashmiti Cartridges"
-                  width={480}
-                  height={640}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div> */}
-
-          {/* Cartridges Section */}
-          {/* <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">Cartridges</h3>
-          </div> */}
-
-          {/* Bulk Orders Section */}
-          <div className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">About Bulk Orders</h3>
-            <p className="text-gray-700 mb-4">
-              Tailored bulk supply programs for corporate and institutional needs. We offer:
-            </p>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-700">
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Volume discounts for bulk orders</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Scheduled delivery programs</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Custom packaging and labeling</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                <span>Dedicated account management</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Service Solutions</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              End-to-end managed print services handled by Ashmiti&apos;s trained professionals
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
+              Business Advantage
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              Why Offices Choose Managed Print &amp; AMC
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Clear financial predictability paired with reliable day-to-day operational continuity.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Printer & Cartridge Rental */}
-            <div className="bg-gradient-to-br from-purple-50 to-violet-50 p-8 rounded-2xl border border-purple-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Printer & Cartridge Rental Services</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Flexible rental terms (monthly/yearly)</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xs">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">Financial Benefits</h3>
+              <ul className="space-y-3 text-sm text-gray-700">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Zero heavy upfront capital expenditure on rental plans</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Latest printer models available</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Predictable monthly or annual budgeting with GST invoicing</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Cartridge supply included</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Lower total cost of ownership through preventive upkeep</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Easy upgrade options</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Transparent quotation terms with no hidden callout fees</span>
                 </li>
               </ul>
             </div>
 
-            {/* Annual Maintenance Contracts */}
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Annual Maintenance Contracts (AMC)</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Preventive maintenance schedules</span>
+            <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xs">
+              <h3 className="text-lg font-bold text-gray-900 mb-4">Operational Benefits</h3>
+              <ul className="space-y-3 text-sm text-gray-700">
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Written maintenance scope tailored to your equipment list</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Priority support and service</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Continuous uptime backed by prompt local service visits</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Cost-effective annual plans</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Standby equipment arrangement during extended workshop repairs</span>
                 </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Standby equipment provided if needed</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Pay-per-Print & MPS */}
-            <div className="bg-gradient-to-br from-emerald-50 to-green-50 p-8 rounded-2xl border border-emerald-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-emerald-500 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Pay-per-Print & Managed Print Services (MPS)</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Pay only for what you print</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Comprehensive print fleet management</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Usage monitoring and reporting</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-emerald-500"></span>
-                  <span>Optimized print costs</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Doorstep Support */}
-            <div className="bg-gradient-to-br from-orange-50 to-red-50 p-8 rounded-2xl border border-orange-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-orange-500 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Doorstep Support & On-Site Maintenance</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-orange-500"></span>
-                  <span>On-site service visits</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-orange-500"></span>
-                  <span>Rapid response times</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-orange-500"></span>
-                  <span>Expert technicians</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-orange-500"></span>
-                  <span>Minimal downtime</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* End-to-End Management */}
-            <div className="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl border border-indigo-200 hover:shadow-lg transition-shadow">
-              <div className="w-16 h-16 bg-indigo-500 rounded-xl flex items-center justify-center mb-6">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">End-to-End Management</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-indigo-500"></span>
-                  <span>Handled by Ashmiti&apos;s trained professionals</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-indigo-500"></span>
-                  <span>Single point of contact</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-indigo-500"></span>
-                  <span>Proactive maintenance</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-2 h-2 w-2 rounded-full bg-indigo-500"></span>
-                  <span>Complete accountability</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose Managed Print Services?</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Focus on your core business while we handle all your printing needs
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white p-8 rounded-2xl border border-gray-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Financial Benefits</h3>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>No upfront capital investment required</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Predictable monthly costs</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Reduced total cost of ownership</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-purple-500"></span>
-                  <span>Budget-friendly payment plans</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-white p-8 rounded-2xl border border-gray-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Operational Benefits</h3>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Maintenance coverage by agreement</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Continuous uptime with prompt services</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Standby equipment provided during repairs</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mt-1 mr-3 h-2 w-2 rounded-full bg-blue-500"></span>
-                  <span>Support availability as agreed in your service plan</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="mt-1.5 h-2 w-2 rounded-full bg-green-600 shrink-0" />
+                  <span>Single team handling printers, spares, and compatible cartridges</span>
                 </li>
               </ul>
             </div>
@@ -344,56 +205,45 @@ export default function ManagedPrintingAndRentalServices() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-white">
+      <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Simple process to get started with managed print services
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-1 mb-3">
+              Simple Onboarding
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              How It Works
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Four straightforward steps to move your office onto dependable managed printing.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">1</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {workflowSteps.map((item) => (
+              <div
+                key={item.step}
+                className="bg-gray-50 rounded-xl border border-gray-200 p-5"
+              >
+                <span className="inline-block text-xs font-bold text-green-700 bg-green-50 border border-green-200 px-2.5 py-1 rounded-md mb-3">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-base font-bold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Consultation</h3>
-              <p className="text-sm text-gray-600">We assess your printing needs and requirements</p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">2</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Custom Plan</h3>
-              <p className="text-sm text-gray-600">We create a tailored solution for your business</p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-emerald-600">3</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Installation</h3>
-              <p className="text-sm text-gray-600">Equipment installed and configured at your location</p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-orange-600">4</span>
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Ongoing Support</h3>
-              <p className="text-sm text-gray-600">Continuous monitoring and maintenance</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
       <ServiceDetails slug="printer-amc" />
       <ServiceCTA />
     </div>
-  )
+  );
 }
 
-export const metadata = pageMetadata("Printer Rental & AMC in Vadodara", "Discuss printer rentals, annual maintenance contracts and office equipment support in Vadodara. Confirm coverage, consumables and response terms in your quotation.", "/services/printer-amc");
+export const metadata = pageMetadata(
+  "Printer Rental & AMC in Vadodara",
+  "Discuss printer rentals, annual maintenance contracts and office equipment support in Vadodara. Confirm coverage, consumables and response terms in your quotation.",
+  "/services/printer-amc"
+);

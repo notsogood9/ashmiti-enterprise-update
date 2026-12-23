@@ -3,7 +3,7 @@
 import React from 'react';
 import EnquiryForm from '@/app/componets/EnquiryForm';
 import SocialLinks from '@/app/componets/SocialLinks';
-import { business, mapUrl } from '@/lib/business';
+import { business, mapUrl, reviewUrl } from '@/lib/business';
 import Link from 'next/link';
 
 
@@ -55,35 +55,43 @@ export default function ContactPage() {
 
             {/* Email */}
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
-              <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
-                <svg className="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-4">
+                <svg className="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
               <h3 className="text-xl font-heading font-semibold text-gray-800 mb-2">Email Us</h3>
               <p className="text-gray-600 mb-3">Send us your requirements</p>
-              <a href="mailto:sales@ashmitienterprise.com" className="text-blue-600 font-medium hover:text-blue-700 block mb-1">
+              <a href="mailto:sales@ashmitienterprise.com" className="text-emerald-600 font-medium hover:text-emerald-700 block mb-1">
                 sales@ashmitienterprise.com
               </a>
-              <a href="mailto:info@ashmitienterprise.com" className="text-blue-600 font-medium hover:text-blue-700 block">
+              <a href="mailto:info@ashmitienterprise.com" className="text-emerald-600 font-medium hover:text-emerald-700 block">
                 info@ashmitienterprise.com
               </a>
             </div>
 
             {/* Location */}
             <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
-              <div className="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-4">
-                <svg className="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center mb-4">
+                <svg className="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
               <h3 className="text-xl font-heading font-semibold text-gray-800 mb-2">Visit Us</h3>
-              <p className="text-gray-600 mb-3">Our Head Office</p>
-              <p className="text-gray-700 font-medium leading-relaxed">
+              <p className="text-gray-600 mb-3">Our Vadodara Head Office</p>
+              <address className="not-italic text-gray-700 font-medium leading-relaxed mb-3">
                 Ashmiti Enterprise,<br />
                 {business.streetAddress},<br />{business.locality} - {business.postalCode}, {business.region}
-              </p>
+              </address>
+              <div className="flex flex-wrap gap-3 text-sm">
+                <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
+                  Google Maps
+                </a>
+                <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
+                  Leave a Review
+                </a>
+              </div>
             </div>
           </div>
 

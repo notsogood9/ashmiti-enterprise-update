@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { business } from "@/lib/business";
+import { business, mapUrl, reviewUrl } from "@/lib/business";
 import SocialLinks from "./SocialLinks";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,6 +11,7 @@ export default function Footer() {
   const quickLinks = [
     { href: "/", label: "Home" },
     { href: "/aboutus", label: "About Us" },
+    { href: "/careers", label: "Careers" },
     { href: "/services", label: "Services" },
     { href: "/services#products", label: "Products" },
     { href: "/contact", label: "Contact" },
@@ -35,9 +36,9 @@ export default function Footer() {
     <footer className="bg-gray-900 text-white font-sans border-t border-gray-800">
       
       {/* === MAIN FOOTER CONTENT === */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-9">
         {/* Grid: 1 col (Mobile) -> 2 cols (Tablet) -> 4 cols (Desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-10 sm:gap-y-12 sm:gap-x-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-6 sm:gap-y-7 sm:gap-x-8">
           
           {/* 1. COMPANY INFO */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
@@ -89,10 +90,20 @@ export default function Footer() {
                  <div className="shrink-0 p-2 bg-gray-800 rounded-lg group-hover:bg-green-900/30 transition-colors">
                     <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                  </div>
-                <address className="min-w-0 break-words not-italic text-sm text-gray-300 leading-relaxed">
-                  Ashmiti Enterprise,<br />
-                  {business.streetAddress},<br />{business.locality} - {business.postalCode}, {business.region}
-                </address>
+                <div className="min-w-0">
+                  <address className="break-words not-italic text-sm text-gray-300 leading-relaxed">
+                    Ashmiti Enterprise,<br />
+                    {business.streetAddress},<br />{business.locality} - {business.postalCode}, {business.region}
+                  </address>
+                  <div className="mt-2 flex flex-wrap gap-3 text-xs">
+                    <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:text-green-300 underline">
+                      Google Maps Directions
+                    </a>
+                    <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:text-green-300 underline">
+                      Review us on Google
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -160,6 +171,10 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="border-t border-gray-800 px-5 py-4 text-center text-xs sm:text-sm text-gray-400">
+        <span className="font-semibold text-gray-300">Serving Vadodara &amp; Industrial Belts: </span>
+        {business.vadodaraAreas.join(" · ")} — plus Ahmedabad, Surat, Rajkot, Mahesana &amp; enterprise clients across India.
+      </div>
       <div className="border-t border-gray-700 px-5 py-6 text-center text-sm text-gray-300"><strong>Visiting and support hours: </strong>{business.hoursNote}</div>
       {/* === BOTTOM BAR === */}
       <div className="bg-black py-6 border-t border-gray-800">
@@ -170,6 +185,15 @@ export default function Footer() {
              <span className="opacity-75">© {currentYear} Ashmiti Enterprise. All rights reserved.</span>
           </div>
           
+          <details className="text-xs text-gray-400">
+            <summary className="cursor-pointer">Image credits</summary>
+            <p className="mt-2 text-xs text-gray-300">
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Toner_Cartridge.jpg">Toner Cartridge by FairToner</a>
+          {" · Resized WebP · "}
+          <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </p>
+          </details>
+
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-400">
             {[{ label: "Contact", href: "/contact" }, { label: "Service FAQs", href: "/support/faq" }, { label: "Sitemap", href: "/sitemap.xml" }].map(item => <Link key={item.href} href={item.href} className="hover:text-green-400">{item.label}</Link>)}

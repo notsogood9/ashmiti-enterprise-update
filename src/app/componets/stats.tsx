@@ -36,14 +36,14 @@ function StatCard({ icon, value, suffix, label, start }: StatItem & { start: boo
   const animatedValue = useCountUp(value, 1200, start);
 
   return (
-    <div className="text-center text-white space-y-3 px-4 py-2">
+    <div className="text-center text-white space-y-0.5 sm:space-y-1 px-0.5 sm:px-4 py-1 sm:py-2">
       <div className="flex justify-center">{icon}</div>
 
-      <div className="text-3xl sm:text-4xl font-extrabold">
+      <div className="text-lg sm:text-3xl md:text-4xl font-extrabold leading-tight">
         {animatedValue}{suffix}
       </div>
 
-      <div className="text-base sm:text-lg text-green-100 opacity-90 leading-snug">
+      <div className="text-[10px] sm:text-sm md:text-base text-green-100 opacity-95 leading-tight">
         {label}
       </div>
     </div>
@@ -70,18 +70,18 @@ export default function Stats() {
   }, []);
 
   const baseStats: StatItem[] = [
-    { icon: <Award className="w-10 h-10 sm:w-12 sm:h-12 text-white stroke-white" />, value: years, suffix: "+", label: "Years of Excellence" },
-    { icon: <Users className="w-10 h-10 sm:w-12 sm:h-12 text-white stroke-white" />, value: 10, suffix: "+", label: "Team Members" },
-    { icon: <Globe className="w-10 h-10 sm:w-12 sm:h-12 text-white stroke-white" />, value: 2000, suffix: "+", label: "Projects Delivered" },
-    { icon: <MapPin className="w-10 h-10 sm:w-12 sm:h-12 text-white stroke-white" />, value: 5, suffix: "+", label: "States Served" },
+    { icon: <Award className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11 text-white stroke-white" />, value: years, suffix: "+", label: "Years of Excellence" },
+    { icon: <Users className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11 text-white stroke-white" />, value: 10, suffix: "+", label: "Team Members" },
+    { icon: <Globe className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11 text-white stroke-white" />, value: 2000, suffix: "+", label: "Projects Delivered" },
+    { icon: <MapPin className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11 text-white stroke-white" />, value: 5, suffix: "+", label: "States Served" },
   ];
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-20 bg-green-600">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={sectionRef} className="py-4 sm:py-7 bg-green-600">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
 
-        {/* Responsive grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-center">
+        {/* Single-row 4-column bar on mobile & desktop */}
+        <div className="grid grid-cols-4 gap-1 sm:gap-4 text-center">
           {baseStats.map((stat, index) => (
             <div
               key={index}

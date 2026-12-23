@@ -53,14 +53,14 @@ export default function TeamSection() {
             </div>
 
             {/* Technical Lead */}
-            <div className="border-l-4 border-blue-600 pl-6 py-4 bg-white rounded-r-lg shadow-sm hover:shadow-md transition-shadow">
+            <div className="border-l-4 border-green-600 pl-6 py-4 bg-white rounded-r-lg shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-start space-x-4">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-blue-600">SJ</span>
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl font-bold text-green-700">SJ</span>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">Subhash Jha</h3>
-                  <p className="text-blue-600 font-medium mb-2">Technical Lead</p>
+                  <p className="text-green-700 font-medium mb-2">Technical Lead</p>
                   <p className="text-gray-600">
                     Leads our technical operations with expertise in printer technology, cartridge recycling processes, and quality assurance. Ensures all products meet OEM standards and committed performance yields.
                   </p>
@@ -69,14 +69,14 @@ export default function TeamSection() {
             </div>
 
             {/* Marketing Lead */}
-            <div className="border-l-4 border-purple-600 pl-6 py-4 bg-white rounded-r-lg shadow-sm hover:shadow-md transition-shadow">
+            <div className="border-l-4 border-green-600 pl-6 py-4 bg-white rounded-r-lg shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-start space-x-4">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-purple-600">R</span>
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-2xl font-bold text-green-700">RM</span>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">Rishi Mishra</h3>
-                  <p className="text-purple-600 font-medium mb-2">Marketing Lead</p>
+                  <p className="text-green-700 font-medium mb-2">Marketing Lead</p>
                   <p className="text-gray-600">
                     Drives our marketing initiatives and client relationships across multiple states. Focuses on building long-term partnerships with businesses and promoting sustainable printing solutions.
                   </p>

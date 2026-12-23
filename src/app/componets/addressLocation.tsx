@@ -1,4 +1,4 @@
-import { business, mapUrl } from "@/lib/business";
+import { business, mapUrl, reviewUrl } from "@/lib/business";
 
 
 import React from 'react';
@@ -29,17 +29,28 @@ export default function AddressLocation() {
               
               <p className="text-gray-700 mb-4">{business.locality} - {business.postalCode}</p>
               <p className="text-gray-700 mb-1">{business.region}, India</p>
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-green-600 hover:text-green-700 font-medium inline-flex items-center mt-3"
-              >
-                View on Google Maps
-                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-6l6 6m0 0l-6 6m6-6H3" />
-                </svg>
-              </a>
+              <p className="text-sm text-gray-600 mt-2">{business.hoursNote}</p>
+              <div className="flex flex-wrap items-center gap-4 mt-4">
+                <a
+                  href={mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-green-700 hover:text-green-800 font-semibold inline-flex items-center"
+                >
+                  View on Google Maps
+                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-6l6 6m0 0l-6 6m6-6H3" />
+                  </svg>
+                </a>
+                <a
+                  href={reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
+                >
+                  Leave a Google Review
+                </a>
+              </div>
             </div>
 
             {/* Contact Details */}

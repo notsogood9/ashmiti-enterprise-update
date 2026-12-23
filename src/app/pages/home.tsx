@@ -6,26 +6,23 @@ import AboutUs from '../componets/about'
 import Stats from '../componets/stats'
 import Blogs from '../componets/blogs'
 import CTA from '../componets/cta'
-import TestimonialSection from '../componets/testimonialSection';
 import Industries from '../componets/industries'
+import GoogleReviewsSection from '../componets/GoogleReviewsSection'
 
-const home = () => {
+const Home = () => {
   return (
-    <div className='w-full overflow-x-hidden'>
+    <div className='homepage w-full overflow-x-hidden'>
       <Hero />
       <AboutUs />
       <Stats />
-      {/* <WhyChooseUs /> */}
       <ServicesOverview />
-      <Industries />
-      {/* <Process /> */}
-
       <FeaturedProducts />
-      <TestimonialSection />
-      <CTA />
+      <Industries />
+      <GoogleReviewsSection />
       <Blogs />
+      <CTA />
     </div>
   )
 }
 
-export default home
+export default Home

@@ -247,8 +247,8 @@ export default function PrinterServices() {
 
   return (
     <>
-      <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-16 bg-white">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <p className="text-sm text-gray-600 mb-6">Catalogue prices and configurations are indicative. Confirm current price, taxes, stock, specifications and service terms in your quotation before ordering.</p>
         {/* <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -263,7 +263,7 @@ export default function PrinterServices() {
 
 
         {/* Printer Catalog */}
-        <div className="mt-16">
+        <div className="mt-8">
           <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
             Printer Catalog - Rental & Purchase Options
           </h3>
@@ -271,7 +271,7 @@ export default function PrinterServices() {
             Browse our complete range of printers available for monthly rental or outright purchase. Installation, maintenance and support depend on the selected equipment and quotation.
           </p>
 
-          <div className="mt-12 space-y-12">
+          <div className="mt-6 space-y-7">
             {printerCatalog.map((category) => (
               <div key={category.brand}>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
@@ -283,35 +283,35 @@ export default function PrinterServices() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                   {category.items.map((item) => {
                     const productName = `${category.brand} ${item.model}`;
                     const prefilledModel = item.sku && item.sku !== item.model ? `${productName} (${item.sku})` : productName;
 
                     return (
-                    <div key={`${category.brand}-${item.model}`} className="border border-gray-200 rounded-2xl p-6 shadow-sm bg-white flex flex-col">
+                    <div key={`${category.brand}-${item.model}`} className="border border-gray-200 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 shadow-sm bg-white flex flex-col min-w-0">
                       <button
                         type="button"
                         onClick={() => openProductModal({ title: `${productName} Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
                         aria-label={`Enquire about ${productName}`}
-                        className="w-full text-left cursor-pointer rounded-xl"
+                        className="w-full text-left cursor-pointer rounded-lg sm:rounded-xl"
                       >
-                        <ProductImage src={item.image} alt={`${category.brand} ${item.model} printer`} />
+                        <ProductImage compact src={item.image} alt={`${category.brand} ${item.model} printer`} />
                       </button>
 
-                      <div className="mt-5 space-y-4 flex-1 flex flex-col">
-                        <div className="flex flex-wrap gap-2 items-center justify-between">
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+                      <div className="mt-2 sm:mt-3 space-y-1.5 sm:space-y-2 flex-1 flex flex-col min-w-0">
+                        <div className="flex flex-wrap gap-1 sm:gap-2 items-center justify-between">
+                          <span className="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-green-100 text-green-800 truncate max-w-full">
                             {item.model}
                           </span>
-                          <span className="text-xs uppercase tracking-wider text-gray-500">
+                          <span className="hidden sm:inline text-xs uppercase tracking-wider text-gray-500">
                             {item.sku}
                           </span>
                         </div>
 
-                        <div>
-                          <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Product</div>
-                          <h5 className="text-base font-semibold text-gray-900 leading-snug">
+                        <div className="min-w-0">
+                          <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product</div>
+                          <h5 className="text-xs sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
                             <button
                               type="button"
                               onClick={() => openProductModal({ title: `${productName} Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
@@ -322,12 +322,12 @@ export default function PrinterServices() {
                           </h5>
                         </div>
 
-                        <div>
+                        <div className="hidden sm:block">
                           <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Category</div>
                           <p className="text-sm text-gray-700">{item.type}</p>
                         </div>
 
-                        <div>
+                        <div className="hidden sm:block">
                           <div className="text-xs font-semibold text-gray-500 uppercase mb-2">Specifications</div>
                           <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside">
                             {item.specs.map((spec) => (
@@ -336,25 +336,25 @@ export default function PrinterServices() {
                           </ul>
                         </div>
 
-                        <div className="pt-4 border-t border-gray-100 mt-auto">
-                          <div className="grid grid-cols-2 gap-4">
+                        <div className="pt-2 sm:pt-4 border-t border-gray-100 mt-auto">
+                          <div className="grid grid-cols-2 gap-1.5 sm:gap-4">
                             <div>
-                              <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Rental</div>
-                              <div className="text-lg font-bold text-green-600">{item.rentalPrice}</div>
+                              <div className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase mb-0.5 sm:mb-1">Rental</div>
+                              <div className="text-xs sm:text-lg font-bold text-green-600">{item.rentalPrice}</div>
                             </div>
                             <div>
-                              <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Purchase</div>
-                              <div className="text-lg font-bold text-blue-600">{item.purchasePrice}</div>
+                              <div className="text-[10px] sm:text-xs font-semibold text-gray-500 uppercase mb-0.5 sm:mb-1">Purchase</div>
+                              <div className="text-xs sm:text-lg font-bold text-gray-800">{item.purchasePrice}</div>
                             </div>
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
                           <button
                             type="button"
                             onClick={() => openProductModal({ title: `${productName} — Rental Enquiry`, productName, printerModel: prefilledModel, service: 'Printer Rental' })}
                             aria-label={`Rent ${productName}`}
-                            className="bg-green-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors flex items-center justify-center"
+                            className="bg-green-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-green-700 transition-colors flex items-center justify-center cursor-pointer"
                           >
                             Rent Now
                           </button>
@@ -362,7 +362,7 @@ export default function PrinterServices() {
                             type="button"
                             onClick={() => openProductModal({ title: `${productName} — Purchase Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
                             aria-label={`Buy ${productName}`}
-                            className="flex items-center justify-center bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+                            className="flex items-center justify-center bg-gray-900 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-gray-800 transition-colors cursor-pointer"
                           >
                             Buy Now
                           </button>
@@ -378,7 +378,7 @@ export default function PrinterServices() {
         </div>
 
         {/* Cartridge Section */}
-        <div className="mt-16">
+        <div className="mt-8">
           <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
             Printer Cartridges & Supplies
           </h3>
@@ -386,9 +386,9 @@ export default function PrinterServices() {
             Original and compatible cartridges for all major printer brands. Fast delivery and competitive prices.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {cartridgeSupplyCards.map((supply) => (
-              <div key={supply.title} className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+              <div key={supply.title} className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
                 <div className="text-center mb-4">
                   <h4 className="text-lg font-semibold text-gray-900 mb-2">
                     <button
@@ -517,7 +517,7 @@ export default function PrinterServices() {
         </div>
 
         {/* Printer Types - Moved to End */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           {printerTypes.map((item, index) => (
             <div 
               key={index}

@@ -1,149 +1,60 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
+import PlanCard from "./PlanCard";
 import React from "react";
 
 export default function FeaturedPlans() {
   const featuredPlans = [
     {
       id: 1,
-      title: "Exchange Remanufacture Program",
-      description:
-        "Get better value for your printing costs with our remanufactured cartridge exchange service. Exchange your used cartridge for a new-like cartridge made with fresh internal parts and premium toner powder for sharper prints and higher page yield.",
-      image: "/cart.jpg",
-      features: [
-        "High Print Quality – clear, consistent, reliable output",
-        "Warranty terms – confirm in your quotation",
-        "Model-specific yield – confirm for your cartridge",
-        "Cost-Effective – save more without compromise",
-        "Service support – contact our team"
-      ],
-      price: "Get a custom quote",
-      popular: true,
+      title: "Toner Cartridge Exchange",
+      description: "Send us your printer model and cartridge number. We can match your empty cartridge with a remanufactured replacement.",
+      image: "/plan-toner.webp",
+      alt: "Black laser printer toner cartridge",
+      features: ["Replacement of worn parts", "Fresh toner for each cartridge", "Page yield and warranty details by model"],
+      price: "Pricing by cartridge model",
+      action: "Explore cartridge exchange",
       link: "/services/remanufactured-cartridge"
     },
     {
       id: 2,
-      title: "Printer Rental Services",
-      description:
-        "Rentals program for printer and copier machines. Save capital—no need to buy or maintain printers. AE provides complete service and support to keep your printing smooth and hassle-free.",
-      image: "/print.jpg",
-      features: [
-        "Branded Equipment – reliable and high-performance",
-        "Zero Capital Investment – no upfront purchase cost",
-        "Maintenance coverage – agreed in your plan",
-        "Consumable costs – confirm what the plan includes"
-      ],
-      price: "Flexible monthly plans",
-      popular: false,
-      link : "/services/printer-amc"
+      title: "Printer and Copier Rentals",
+      description: "Rent a printer or copier without paying the full purchase price upfront. Choose a monthly plan based on how much your office prints.",
+      image: "/plan-printer.webp",
+      alt: "Desktop printer with its paper tray extended",
+      features: ["Printer selection based on monthly page count", "Maintenance options for your equipment", "Toner and consumable costs specified in your quote"],
+      price: "Monthly rental plans",
+      action: "Explore printer rentals",
+      link: "/services/printer-it-equipment"
     },
     {
       id: 3,
-      title: "custom quote for pcs and laptops",
-      description:
-        "Avoid heavy investment in new systems. We provide ready-to-use, reliable PCs and laptops for sale or rent with complete service support.",
-      image: "/computer.png",
-      features: [
-        "Branded Systems – trusted, high-performance computers",
-        "No Capital Investment – save funds for core business",
-        "Servicing coverage – agreed in your plan",
-        "Basic software/setup done by AE"
-      ],
-      price: "Custom quotes available",
-      popular: false,
+      title: "Rent or Buy Desktops and Laptops",
+      description: "Tell us how many people need computers and which applications they use. We can recommend systems for everyday office work or more demanding tasks.",
+      image: "/plan-laptop.webp",
+      alt: "Laptop connected to an external monitor at an office desk",
+      features: ["Rental and purchase options", "Basic software installation and setup", "Service coverage tailored to your team"],
+      price: "Quotes based on configuration and quantity",
+      action: "Explore computer options",
       link: "/services/refurbished-products"
     }
   ];
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-10 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-6 sm:mb-7">
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">
             Featured Plans
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Top-selling plans for your business
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
+            Compare cartridge exchange, printer rentals and computer options for your office.
           </p>
         </div>
 
-        {/* Featured Plans - Alternating Layout */}
-        <div className="space-y-16">
-          {featuredPlans.map((plan, index) => (
-            <div key={plan.id} className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-12 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-              {/* Image Section */}
-              <div className="flex-1 lg:w-1/2">
-                <div className="relative rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
-                  <Image
-                    src={plan.image}
-                    alt={plan.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-80 lg:h-96 object-cover"
-                  />
-                  {plan.popular && (
-                    <div className="absolute top-4 right-4">
-                      <span className="bg-blue-600 text-white text-xs font-medium px-3 py-1 rounded-full">
-                        Popular
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Content Section */}
-              <div className="flex-1 lg:w-1/2">
-                <div className="max-w-lg">
-                  <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
-                    {plan.title}
-                  </h3>
-                  
-                  <p className="text-gray-600 text-lg mb-6 leading-relaxed">
-                    {plan.description}
-                  </p>
-
-                  {/* Features */}
-                  <div className="space-y-3 mb-8">
-                    {plan.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center">
-                        <div className="w-2 h-2 bg-green-500 rounded-full mr-4 flex-shrink-0"></div>
-                        <span className="text-gray-700 text-base">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Pricing and CTA */}
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-2xl font-bold text-gray-900">
-                        {plan.price}
-                      </p>
-                    </div>
-                    <Link href={plan.link ?? '/contact'} suppressHydrationWarning
-                        className="inline-block bg-green-600 text-white px-8 py-3 rounded-lg text-base font-medium hover:bg-green-800 transition-colors duration-200 w-full sm:w-auto"
-                      >
-                        Get Started
-                      </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPlans.map(plan => <PlanCard key={plan.id} plan={plan} />)}
         </div>
 
-        {/* Bottom Section */}
-        <div className="mt-12 text-center">
-          <p className="text-gray-600 mb-6">
-            Need a custom solution? We can help you design the perfect plan for your business.
-          </p>
-          <Link href="/contact" suppressHydrationWarning
-              className="inline-block border border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-medium hover:border-blue-600 hover:text-blue-600 transition-colors duration-200"
-            >
-              Contact Us for Custom Plans
-            </Link>
-        </div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./componets/Navbar";
 import Footer from "./componets/Footer";
-import { business } from "@/lib/business";
+import { business, mapUrl } from "@/lib/business";
 import { absoluteUrl, jsonLd, siteUrl } from "@/lib/seo";
 const poppins = localFont({
   src: [
@@ -16,16 +16,149 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: "Printer Rental & Cartridge Refilling in Vadodara | Ashmiti Enterprise", template: "%s | Ashmiti Enterprise" },
   description: "Printer rental, toner cartridge refilling, AMC and IT equipment from Ashmiti Enterprise in Vadodara. Discuss your office printing requirements with our team.",
+  keywords: [
+    "printer rental",
+    "toner refilling",
+    "cartridge refill",
+    "printer repair",
+    "printer AMC",
+    "toner cartridge",
+    "remanufactured cartridge",
+    "refurbished printers",
+    "laser printer",
+    "IT equipment",
+    "printer rental Vadodara",
+    "toner refilling Vadodara",
+    "toner refilling Baroda",
+    "printer repair Vadodara",
+    "printer repair Baroda",
+    "printer AMC Vadodara",
+    "HP 12A 88A 78A toner refilling Vadodara",
+    "laptop on rent Vadodara",
+    "computer rental Vadodara",
+    "photocopier MFP rental Vadodara",
+    "cartridge refilling Jetalpur Alkapuri Makarpura GIDC",
+  ],
+  other: {
+    "geo.region": "IN-GJ",
+    "geo.placename": "Vadodara, Gujarat",
+    "geo.position": `${business.geo.latitude};${business.geo.longitude}`,
+    ICBM: `${business.geo.latitude}, ${business.geo.longitude}`,
+  },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   robots: process.env.SITE_NOINDEX === "true" ? { index: false, follow: false } : { index: true, follow: true },
 };
 const organization = {
-  "@context": "https://schema.org", "@type": "LocalBusiness", "@id": absoluteUrl("/#business"),
-  name: business.name, url: siteUrl.origin, logo: absoluteUrl("/hero.png"), image: absoluteUrl("/hero.png"),
-  telephone: business.phone, email: business.email, foundingDate: business.foundingYear,
-  address: { "@type": "PostalAddress", streetAddress: business.streetAddress, addressLocality: business.locality, addressRegion: business.region, postalCode: business.postalCode, addressCountry: "IN" },
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "18:00" }, { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "00:00", closes: "00:00" }],
-  areaServed: { "@type": "City", name: business.locality },
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness"],
+      "@id": absoluteUrl("/#business"),
+      name: business.name,
+      url: siteUrl.origin,
+      logo: absoluteUrl("/hero.png"),
+      image: absoluteUrl("/aboutImages/signboard-1200.webp"),
+      hasMap: mapUrl,
+      telephone: business.phone,
+      email: business.email,
+      foundingDate: business.foundingYear,
+      priceRange: "₹₹",
+      founder: { "@type": "Person", name: "Ramnath Mishra" },
+      memberOf: { "@type": "Organization", name: "Baroda IT Association" },
+      knowsAbout: [
+        "Remanufactured Laser Toner Cartridges",
+        "Cartridge Refilling (HP 12A, 88A, 78A, Canon 337)",
+        "Office Printer, Photocopier & MFP Rental",
+        "Laptop & Computer Rental in Vadodara (Baroda)",
+        "Printer Annual Maintenance Contract (AMC)",
+        "Refurbished Printers and Computers",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Printing & IT Infrastructure Services in Vadodara",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Remanufactured Laser Toner Cartridges",
+              url: absoluteUrl("/services/remanufactured-cartridge"),
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Printer Rental & Annual Maintenance Contracts (AMC)",
+              url: absoluteUrl("/services/printer-amc"),
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Refurbished Printers, Laptops & Desktops",
+              url: absoluteUrl("/services/refurbished-products"),
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Commercial Printers & IT Equipment Supply",
+              url: absoluteUrl("/services/printer-it-equipment"),
+            },
+          },
+        ],
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: business.streetAddress,
+        addressLocality: business.locality,
+        addressRegion: business.region,
+        postalCode: business.postalCode,
+        addressCountry: "IN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: business.geo.latitude,
+        longitude: business.geo.longitude,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "10:00",
+          closes: "18:00",
+        },
+      ],
+      areaServed: [
+        { "@type": "City", name: "Vadodara" },
+        { "@type": "City", name: "Ahmedabad" },
+        { "@type": "City", name: "Surat" },
+        { "@type": "City", name: "Rajkot" },
+        { "@type": "City", name: "Mahesana" },
+        { "@type": "State", name: "Gujarat" },
+        { "@type": "State", name: "Maharashtra" },
+        { "@type": "State", name: "Madhya Pradesh" },
+        { "@type": "State", name: "Rajasthan" },
+        { "@type": "State", name: "Delhi" },
+        { "@type": "State", name: "Haryana" },
+        { "@type": "State", name: "Punjab" },
+      ],
+      sameAs: business.socialLinks
+        .filter((s) => !s.href.startsWith("https://wa.me"))
+        .map((s) => s.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      url: siteUrl.origin,
+      name: business.name,
+      publisher: { "@id": absoluteUrl("/#business") },
+      inLanguage: "en-IN",
+    },
+  ],
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en-IN"><body className={`${poppins.variable} antialiased`}>

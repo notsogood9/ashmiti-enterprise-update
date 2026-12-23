@@ -90,6 +90,7 @@ export default function Navbar() {
     { href: "/services", label: "Services", hasDropdown: true },
     { href: "/contact", label: "Contact" },
     { href: "/blog", label: "Blog" },
+    { href: "/careers", label: "Careers" },
   ];
 
   return (
@@ -104,16 +105,16 @@ export default function Navbar() {
       aria-label="Main Navigation"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-14 sm:h-16 items-center justify-between">
           {/* Logo / Brand */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative flex items-center h-20">
+            <div className="relative flex items-center h-14 sm:h-16">
               <Image
                 src="/hero.png"
                 alt="Ashmiti Enterprise Logo"
                 width={280}
                 height={80}
-                className="h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-12 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 style={{ width: "auto" }}
                 priority
               />
@@ -239,7 +240,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center space-x-4">
             <a
               href={business.phoneHref}
-              className="inline-flex items-center px-6 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-all duration-200 shadow-sm hover:shadow-md"
+              className="inline-flex items-center px-5 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-all duration-200 shadow-sm hover:shadow-md"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

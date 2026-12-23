@@ -49,7 +49,7 @@ export default function ComputerLaptopServices() {
 
         {/* Visual Cards (Inline SVG Illustrations) */}
         <div className="mb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Laptops */}
             <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mx-auto h-40 w-full flex items-center justify-center">
@@ -88,7 +88,7 @@ export default function ComputerLaptopServices() {
         </div>
 
         {computerTypes.map((type, typeIndex) => (
-          <div key={typeIndex} className="mb-16">
+          <div key={typeIndex} className="mb-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-8">{type.category}</h3>
             
             {/* Quality Range */}
@@ -100,7 +100,7 @@ export default function ComputerLaptopServices() {
                 <span className="ml-3 text-sm text-gray-600">Perfect for everyday use</span>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {type.quality.map((item, idx) => (
                   <div key={idx} className="border border-gray-200 rounded-lg p-5 hover:border-gray-400 hover:shadow-md transition-all">
                     <h4 className="font-bold text-gray-900 mb-2">{item.name}</h4>
@@ -123,7 +123,7 @@ export default function ComputerLaptopServices() {
                 <span className="ml-3 text-sm text-gray-600">High performance for professionals</span>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {type.premium.map((item, idx) => (
                   <div key={idx} className="border-2 border-green-500 bg-green-50 rounded-lg p-5 hover:shadow-lg transition-all">
                     <div className="flex justify-between items-start mb-2">
@@ -145,7 +145,7 @@ export default function ComputerLaptopServices() {
         {/* Additional Info */}
         <div className="mt-12 bg-gray-50 rounded-xl p-8">
           <h3 className="text-xl font-bold text-gray-900 mb-6">What&apos;s Included:</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="flex items-start space-x-3">
               <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
                 <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

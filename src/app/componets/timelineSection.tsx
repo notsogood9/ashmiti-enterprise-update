@@ -95,9 +95,7 @@ export default function TimelineSection() {
                     <span className={`${i === index ? 'w-2 h-2 rounded-full bg-green-600 animate-pulse' : 'w-2 h-2 rounded-full bg-gray-300'}`} />
                   </div>
                 </div>
-                <div
-                  className={`text-3xl font-bold bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent`}
-                >
+                <div className="text-3xl font-bold text-green-700">
                   {item.year}
                 </div>
 

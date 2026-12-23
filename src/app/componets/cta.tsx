@@ -6,7 +6,7 @@ import { business } from '@/lib/business';
 
 export default function CTA() {
   return (
-    <section className="relative py-20 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 overflow-hidden">
+    <section className="relative py-10 sm:py-20 bg-gradient-to-r from-green-600 via-emerald-600 to-blue-600 overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -20,27 +20,26 @@ export default function CTA() {
           <div className="text-white">
             <div className="inline-block mb-4">
               <span className="text-sm font-medium bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
-                Special Offer
+                Free consultation
               </span>
             </div>
             
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              Ready to Get Started?
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 leading-tight">
+              Request a quote for your office
             </h2>
             
-            <div className="flex gap-2 mb-6">
+            <div className="flex gap-2 mb-3">
               <div className="w-12 h-1 bg-white"></div>
               <div className="w-12 h-1 bg-cyan-300"></div>
               <div className="w-12 h-1 bg-yellow-300"></div>
             </div>
 
-            <p className="text-lg text-white/90 mb-8 leading-relaxed">
-              Contact us today for printer rentals, computer support, or maintenance services. 
-              We&apos;ll help you find the right solution for your business.
+            <p className="text-base sm:text-lg text-white/90 mb-4 leading-relaxed">
+              Tell us your location and the equipment you need. For a printer quote, include your monthly page count and whether you print in colour.
             </p>
 
             {/* Features List */}
-            <div className="space-y-3 mb-8">
+            <div className="space-y-2 mb-4">
               {[
                 "Free consultation - no obligation",
                 "Flexible rental and payment plans",
@@ -62,9 +61,9 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row gap-4">
               <a
                 href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 bg-white text-green-600 font-bold rounded-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-200 shadow-xl hover:shadow-2xl"
+                className="inline-flex items-center justify-center px-4 sm:px-8 py-3 sm:py-4 bg-white text-green-600 font-bold rounded-lg hover:bg-gray-100 transform hover:scale-105 transition-all duration-200 shadow-xl hover:shadow-2xl"
               >
-                Get Free Consultation
+                Request a Quote
                 <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -72,7 +71,7 @@ export default function CTA() {
               
               <a
                 href={business.phoneHref}
-                className="inline-flex items-center justify-center px-8 py-4 bg-transparent text-white font-bold rounded-lg border-2 border-white hover:bg-white/10 transition-all duration-200"
+                className="inline-flex items-center justify-center px-4 sm:px-8 py-3 sm:py-4 bg-transparent text-white font-bold rounded-lg border-2 border-white hover:bg-white/10 transition-all duration-200"
               >
                 <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -82,14 +81,9 @@ export default function CTA() {
             </div>
 
             {/* Trust Indicators */}
-            <div className="mt-8 pt-8 border-t border-white/20">
+            <div className="mt-5 pt-5 border-t border-white/20">
               <div className="flex flex-wrap items-center gap-6 text-white/80 text-sm">
-                <div className="flex items-center space-x-2">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                  <span>4.9/5 Rating</span>
-                </div>
+
                 <div className="flex items-center space-x-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -100,7 +94,7 @@ export default function CTA() {
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
-                  <span>Serving Since 2002</span>
+                  <span>Serving businesses since 2002</span>
                 </div>
               </div>
             </div>
@@ -136,7 +130,7 @@ export default function CTA() {
                     </div>
                     <div>
                       <div className="text-2xl font-bold text-gray-900">Support</div>
-                      <div className="text-xs text-gray-600">Support</div>
+                      <div className="text-xs text-gray-600">For office equipment</div>
                     </div>
                   </div>
                 </div>
@@ -149,8 +143,8 @@ export default function CTA() {
                       </svg>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-gray-900">Best</div>
-                      <div className="text-xs text-gray-600">Prices</div>
+                      <div className="text-2xl font-bold text-gray-900">Flexible</div>
+                      <div className="text-xs text-gray-600">Rental plans</div>
                     </div>
                   </div>
                 </div>

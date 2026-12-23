@@ -2,11 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import SocialLinks from "./SocialLinks";
 
 export default function AboutHero() {
   return (
-    <section className="relative bg-gray-50 pt-28 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <section className="relative bg-gray-50 pt-24 pb-7 lg:pt-28 lg:pb-10 overflow-hidden">
       
       {/* Decorative Background Elements (Subtle Tech Dots) */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 hidden lg:block">
@@ -81,16 +82,16 @@ export default function AboutHero() {
           {/* RIGHT CONTENT (Visual) - Spans 5 cols on desktop */}
           <div className="lg:col-span-5 relative order-1 lg:order-2">
             
-            {/* Main Video Container */}
+            {/* Main Image Container */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5] lg:aspect-[3/4] group">
               <div className="absolute inset-0 bg-gray-900/10 z-10 group-hover:bg-transparent transition-colors duration-500"></div>
-              <video
-                src="/aboutImages/heroVideoOfAbout.mp4"
-                className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
-                autoPlay loop preload="metadata"
-                muted
-                
-                playsInline
+              <Image
+                src="/aboutImages/about-hero-equipment.jpg"
+                alt="Enterprise laser printer, remanufactured toner cartridges, laptop and desktop workstation at Ashmiti Enterprise"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover transform transition-transform duration-700 group-hover:scale-105"
               />
               {/* Overlay Gradient at bottom for depth */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80 z-10"></div>

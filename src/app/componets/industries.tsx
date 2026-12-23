@@ -20,7 +20,7 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
       title: "Oil & Gas Corporations",
       img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1600&q=80",
       description:
-        "Robust IT & print infrastructure trusted in high-risk industrial environments.",
+        "Printer and computer support for site offices and operations teams.",
     },
     {
       title: "Educational Institutions",
@@ -32,7 +32,7 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
       title: "Hotels & Hospitality",
       img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80",
       description:
-        "Professional-grade IT support & printing for front-desk and operational departments.",
+        "Printing and IT support for reception desks, reservations and billing.",
     },
     {
       title: "Hospitals & Healthcare",
@@ -44,7 +44,7 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
       title: "Banks & Financial Services",
       img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
       description:
-        "Ultra-secure and compliant printing solutions for banking operations.",
+        "Printing support for branch offices, account statements and customer forms.",
     },
   ];
 
@@ -125,19 +125,19 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
   };
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-10 sm:py-20 bg-gray-50">
       {/* HEADER */}
-      <div className="max-w-7xl mx-auto px-6 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-7">
         <h2 className="text-4xl font-bold text-gray-900 text-center">
           Industries We Serve
         </h2>
         <p className="text-lg text-gray-600 text-center mt-3 max-w-3xl mx-auto">
-          Trusted IT & printing solutions powering businesses across diverse sectors.
+          From billing counters to school offices, each workplace has different printing needs.
         </p>
       </div>
 
       {/* SLIDER */}
-      <div className="max-w-7xl mx-auto px-6 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         <div
           className="overflow-hidden"
           onTouchStart={handleTouchStart}
@@ -153,7 +153,7 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
             {industries.map((industry, index) => (
               <div
                 key={index}
-                className={`flex-shrink-0 px-4 ${
+                className={`flex min-w-0 shrink-0 sm:px-4 ${
                   itemsPerView === 1
                     ? "w-full"
                     : itemsPerView === 2
@@ -161,16 +161,16 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
                     : "w-1/3"
                 }`}
               >
-                <div className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200">
-                  <div className="relative h-64 w-full overflow-hidden">
+                <div className="w-full bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200">
+                  <div className="relative h-40 sm:h-48 w-full overflow-hidden">
                     <Image fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       src={industry.img}
                       alt={industry.title}
                       className="w-full h-full object-cover hover:scale-110 transition duration-500"
                     />
                   </div>
-                  <div className="p-7">
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+                  <div className="p-4 sm:p-5">
+                    <h3 className="text-2xl font-semibold text-gray-900 mb-1">
                       {industry.title}
                     </h3>
                     <p className="text-gray-600 text-base leading-relaxed">
@@ -200,7 +200,7 @@ export default function Industries({ themeColor = "green-600" }: IndustriesProps
         </button>
 
         {/* DOTS */}
-        <div className="flex justify-center mt-8 space-x-2">
+        <div className="flex justify-center mt-4 space-x-2">
           {Array.from(
             { length: Math.max(1, totalItems - itemsPerView + 1) },
             (_, i) => (
