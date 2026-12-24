@@ -14,6 +14,7 @@ const featuredClients: ClientItem[] = [
   { name: "L&T", category: "Engineering & Infrastructure", logo: "/clients/OIP.webp" },
   { name: "Sisecam", category: "Glass & Manufacturing", logo: "/clients/SISE.IS_BIG.png" },
   { name: "Torrent Power", category: "Energy & Utilities", logo: "/clients/torrent.png" },
+  { name: "Diamond Power", category: "Power & Infrastructure", logo: "/clients/diamond-power.png" },
   { name: "ONGC", category: "Oil & Gas PSU", logo: "/clients/ongc.svg" },
   { name: "GAIL", category: "Natural Gas PSU", logo: "/clients/gail.svg" },
   { name: "Indian Oil", category: "Oil & Gas PSU", logo: "/clients/iocl.gif" },

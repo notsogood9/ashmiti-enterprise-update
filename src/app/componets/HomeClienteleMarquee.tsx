@@ -1,10 +1,15 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const clienteleLogos = [
   { name: "DMart", logo: "/clients/dmart.jpg" },
   { name: "L&T", logo: "/clients/OIP.webp" },
   { name: "Sisecam", logo: "/clients/SISE.IS_BIG.png" },
   { name: "Torrent Power", logo: "/clients/torrent.png" },
+  { name: "Diamond Power", logo: "/clients/diamond-power.png" },
   { name: "ONGC", logo: "/clients/ongc.svg" },
   { name: "GAIL", logo: "/clients/gail.svg" },
   { name: "Indian Oil", logo: "/clients/iocl.gif" },
@@ -21,54 +26,172 @@ const clienteleLogos = [
 ];
 
 export default function HomeClienteleMarquee() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const pauseUntilRef = useRef(0);
+  const dragStartXRef = useRef(0);
+  const dragStartScrollRef = useRef(0);
+  const [dragging, setDragging] = useState(false);
+
+  // Seamless continuous auto-scroll with automatic pause during manual drag/touch/hover
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 52;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        if (!isHoveredRef.current && !isDraggingRef.current && now >= pauseUntilRef.current) {
+          el.scrollLeft += speedPxPerSec * dt;
+        }
+        // Keep infinite loop seamless in both directions
+        if (el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        } else if (el.scrollLeft < 0) {
+          el.scrollLeft += halfWidth;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const stepScroll = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const halfWidth = el.scrollWidth / 2;
+    pauseUntilRef.current = performance.now() + 1800;
+
+    if (direction === -1 && el.scrollLeft < 240 && halfWidth > 0) {
+      el.scrollLeft += halfWidth;
+    }
+    el.scrollBy({ left: direction * 260, behavior: "smooth" });
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    isDraggingRef.current = true;
+    setDragging(true);
+    dragStartXRef.current = e.clientX;
+    dragStartScrollRef.current = el.scrollLeft;
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const delta = e.clientX - dragStartXRef.current;
+    el.scrollLeft = dragStartScrollRef.current - delta;
+  };
+
+  const onPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    setDragging(false);
+    pauseUntilRef.current = performance.now() + 1200;
+    try {
+      scrollerRef.current?.releasePointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture already released
+    }
+  };
+
   return (
     <section
       aria-labelledby="home-clientele-heading"
       className="py-10 sm:py-14 bg-white overflow-hidden"
     >
       <style>{`
-        @keyframes clienteleScroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+        .clientele-scroller {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
         }
-        .clientele-track {
-          display: flex;
-          width: max-content;
-          animation: clienteleScroll 42s linear infinite;
-        }
-        .clientele-marquee:hover .clientele-track {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .clientele-track {
-            animation: none !important;
-          }
+        .clientele-scroller::-webkit-scrollbar {
+          display: none;
         }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8">
-        <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
-          Our Clientele
-        </p>
-        <h2
-          id="home-clientele-heading"
-          className="font-heading font-normal text-gray-950"
-        >
-          Trusted by leading enterprises and PSUs
-        </h2>
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
+            Our Clientele
+          </p>
+          <h2
+            id="home-clientele-heading"
+            className="font-heading font-normal text-gray-950"
+          >
+            Trusted by leading enterprises and PSUs
+          </h2>
+        </div>
+
+        {/* Manual Left / Right Slide Controls */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => stepScroll(-1)}
+            aria-label="Slide clientele left"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 hover:border-emerald-600/50 hover:text-emerald-700 transition cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => stepScroll(1)}
+            aria-label="Slide clientele right"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 hover:border-emerald-600/50 hover:text-emerald-700 transition cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      <div className="clientele-marquee relative w-full overflow-hidden">
+      <div className="relative w-full">
         {/* Subtle edge fades */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
-        <div className="clientele-track">
+        <div
+          ref={scrollerRef}
+          onMouseEnter={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false;
+          }}
+          onTouchStart={() => {
+            pauseUntilRef.current = performance.now() + 2000;
+          }}
+          onTouchEnd={() => {
+            pauseUntilRef.current = performance.now() + 1400;
+          }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          className={`clientele-scroller flex overflow-x-auto select-none touch-pan-x ${
+            dragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
+        >
           {[0, 1].map((dup) => (
             <div
               key={dup}
               aria-hidden={dup === 1}
-              className="flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12"
+              className="flex shrink-0 items-center gap-8 sm:gap-12 pr-8 sm:pr-12"
             >
               {clienteleLogos.map((client) => (
                 <div
@@ -82,7 +205,8 @@ export default function HomeClienteleMarquee() {
                         alt={dup === 0 ? `${client.name} logo` : ""}
                         fill
                         sizes="112px"
-                        className="object-contain mix-blend-multiply"
+                        className="object-contain mix-blend-multiply pointer-events-none"
+                        draggable={false}
                         unoptimized={client.logo.endsWith(".gif")}
                       />
                     </div>

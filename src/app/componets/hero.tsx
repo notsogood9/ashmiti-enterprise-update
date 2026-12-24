@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import EnquiryDialog from "./EnquiryDialog";
 
 const SLIDES = [
@@ -59,9 +59,10 @@ const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const touchStart = useRef<number | null>(null);
-  const touchEnd = useRef<number | null>(null);
+  const dragStartX = useRef<number | null>(null);
+  const dragEndX = useRef<number | null>(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -71,27 +72,34 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-play slides (paused when reduced motion is enabled or quote popup is open)
+  // Auto-play slides (resets cleanly whenever currentSlide changes; paused on hover, quote modal, or reduced motion)
   useEffect(() => {
-    if (prefersReducedMotion || quoteOpen) return;
-    const interval = setInterval(nextSlide, 5600);
-    return () => clearInterval(interval);
-  }, [nextSlide, prefersReducedMotion, quoteOpen]);
+    if (prefersReducedMotion || quoteOpen || isPaused) return;
+    const timeout = setTimeout(nextSlide, 5600);
+    return () => clearTimeout(timeout);
+  }, [currentSlide, nextSlide, prefersReducedMotion, quoteOpen, isPaused]);
 
-  const minSwipeDistance = 50;
+  const minSwipeDistance = 45;
 
-  const onTouchStart = (e: React.TouchEvent) => {
-    touchEnd.current = null;
-    touchStart.current = e.targetTouches[0].clientX;
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    dragEndX.current = null;
+    dragStartX.current = e.clientX;
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
-    touchEnd.current = e.targetTouches[0].clientX;
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (dragStartX.current === null) return;
+    dragEndX.current = e.clientX;
   };
 
-  const onTouchEnd = () => {
-    if (!touchStart.current || !touchEnd.current) return;
-    const distance = touchStart.current - touchEnd.current;
+  const onPointerUp = () => {
+    if (dragStartX.current === null || dragEndX.current === null) {
+      dragStartX.current = null;
+      return;
+    }
+    const distance = dragStartX.current - dragEndX.current;
+    dragStartX.current = null;
+    dragEndX.current = null;
     if (distance > minSwipeDistance) nextSlide();
     if (distance < -minSwipeDistance) prevSlide();
   };
@@ -113,10 +121,13 @@ export default function Hero() {
     <section
       data-hero-section
       aria-label="Featured services"
-      className="relative w-full min-h-[400px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
+      className="relative w-full min-h-[400px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y cursor-grab active:cursor-grabbing"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
       {/* Visually stable full-bleed photography background with gentle mobile rescale/pan */}
       <div className="absolute inset-0 z-0 select-none">
@@ -223,23 +234,44 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Slide Indicators (always visible and accessible) */}
-        <div className="mt-5 sm:mt-8 flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
-          {SLIDES.map((slide, index) => (
+        {/* Slide Indicators & Manual Prev/Next Controls */}
+        <div className="mt-5 sm:mt-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+            {SLIDES.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={index === currentSlide}
+                aria-label={`Show slide ${index + 1}: ${slide.heading}`}
+                onClick={() => setCurrentSlide(index)}
+                className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-y-3 after:-inset-x-1 cursor-pointer ${
+                  index === currentSlide
+                    ? "w-8 bg-[#1fa947]"
+                    : "w-2 bg-white/45 hover:bg-white/75"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
             <button
-              key={slide.id}
               type="button"
-              role="tab"
-              aria-selected={index === currentSlide}
-              aria-label={`Show slide ${index + 1}: ${slide.heading}`}
-              onClick={() => setCurrentSlide(index)}
-              className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-y-3 after:-inset-x-1 cursor-pointer ${
-                index === currentSlide
-                  ? "w-8 bg-[#1fa947]"
-                  : "w-2 bg-white/45 hover:bg-white/75"
-              }`}
-            />
-          ))}
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm hover:bg-white/20 transition cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm hover:bg-white/20 transition cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 

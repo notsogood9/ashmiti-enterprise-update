@@ -20,65 +20,101 @@ type Plan = {
 
 export default function PlanCard({ plan }: { plan: Plan }) {
   const [open, setOpen] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
-  const manualOverride = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const manualPauseUntilRef = useRef(0);
+  const dragStartX = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
 
+  // Track visibility so auto-rotate only runs when card is on screen
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-
-    const isMobileOrTouch = window.matchMedia("(hover: none), (max-width: 767px)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!isMobileOrTouch.matches || reducedMotion.matches) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        if (timerRef.current) {
-          clearTimeout(timerRef.current);
-          timerRef.current = null;
-        }
-        if (entry.isIntersecting) {
-          if (!manualOverride.current) {
-            timerRef.current = setTimeout(() => {
-              setOpen(true);
-            }, 350);
-          }
-        } else {
-          manualOverride.current = false;
-          setOpen(false);
-        }
+        setInView(entry.isIntersecting);
       },
-      { threshold: 0.6, rootMargin: "-14% 0px -14% 0px" }
+      { threshold: 0.45 }
     );
 
     observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    return () => observer.disconnect();
   }, []);
+
+  // Gentle staggered auto-rotate (pauses on hover, reduced motion, or after manual toggle/swipe)
+  useEffect(() => {
+    if (!inView || isHovered) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const initialOffset = (plan.id - 1) * 1400;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+
+    const startTimeout = setTimeout(() => {
+      intervalId = setInterval(() => {
+        if (Date.now() < manualPauseUntilRef.current) return;
+        setOpen((prev) => !prev);
+      }, 6500);
+    }, 2600 + initialOffset);
+
+    return () => {
+      clearTimeout(startTimeout);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [inView, isHovered, plan.id]);
+
+  const toggleManual = () => {
+    manualPauseUntilRef.current = Date.now() + 12000;
+    setOpen((prev) => !prev);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    dragStartX.current = e.clientX;
+    didSwipeRef.current = false;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (dragStartX.current === null || didSwipeRef.current) return;
+    const delta = Math.abs(e.clientX - dragStartX.current);
+    if (delta >= 32) {
+      didSwipeRef.current = true;
+      toggleManual();
+    }
+  };
+
+  const handlePointerUp = () => {
+    dragStartX.current = null;
+  };
 
   return (
     <article className="flex min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-3">
       <div
         ref={stageRef}
-        className={styles.stage}
+        className={`${styles.stage} touch-pan-y select-none`}
         data-open={open}
         onPointerEnter={(event) => {
           if (event.pointerType === "mouse") {
-            manualOverride.current = false;
-            setOpen(true);
+            setIsHovered(true);
+            if (Date.now() >= manualPauseUntilRef.current) {
+              setOpen(true);
+            }
           }
         }}
         onPointerLeave={(event) => {
           if (event.pointerType === "mouse") {
-            manualOverride.current = false;
-            setOpen(false);
+            setIsHovered(false);
+            if (Date.now() >= manualPauseUntilRef.current) {
+              setOpen(false);
+            }
           }
         }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
       >
         <div className={styles.faces}>
           <div
@@ -94,14 +130,14 @@ export default function PlanCard({ plan }: { plan: Plan }) {
               sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
               className={
                 plan.id === 1 || plan.id === 2
-                  ? "object-contain p-4 pb-16 mix-blend-multiply"
-                  : "object-cover"
+                  ? "object-contain p-4 pb-16 mix-blend-multiply pointer-events-none"
+                  : "object-cover pointer-events-none"
               }
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-gray-950/90 via-gray-950/75 to-transparent px-5 pb-5 pt-16 text-white">
               <h3 className="text-white">{plan.title}</h3>
               <span className="mt-2 flex items-center gap-2 text-xs sm:text-sm text-emerald-200">
-                <RotateCw size={15} aria-hidden="true" /> View details
+                <RotateCw size={15} aria-hidden="true" /> Tap or swipe to rotate
               </span>
             </div>
           </div>
@@ -124,15 +160,17 @@ export default function PlanCard({ plan }: { plan: Plan }) {
           aria-expanded={open}
           aria-controls={`plan-details-${plan.id}`}
           aria-label={`${open ? "Show photo" : "View details"} for ${plan.title}`}
-          className="absolute inset-0 cursor-pointer rounded-xl"
+          className="absolute inset-0 cursor-grab active:cursor-grabbing rounded-xl"
           onClick={() => {
-            manualOverride.current = true;
-            if (timerRef.current) clearTimeout(timerRef.current);
-            setOpen((prev) => !prev);
+            if (didSwipeRef.current) {
+              didSwipeRef.current = false;
+              return;
+            }
+            toggleManual();
           }}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
-              manualOverride.current = true;
+              manualPauseUntilRef.current = Date.now() + 12000;
               setOpen(false);
             }
           }}

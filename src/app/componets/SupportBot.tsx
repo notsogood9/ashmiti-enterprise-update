@@ -404,9 +404,52 @@ export default function SupportBot({
     location: "",
     contact: "",
   });
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragOriginRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const handleClose = () => {
+    setPos({ x: 0, y: 0 });
+    setIsDragging(false);
+    dragOriginRef.current = null;
+    onClose();
+  };
+
+  const handleHeaderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    dragOriginRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: pos.x,
+      origY: pos.y,
+    };
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleHeaderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragOriginRef.current) return;
+    const dx = e.clientX - dragOriginRef.current.startX;
+    const dy = e.clientY - dragOriginRef.current.startY;
+    setPos({
+      x: dragOriginRef.current.origX + dx,
+      y: dragOriginRef.current.origY + dy,
+    });
+  };
+
+  const handleHeaderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragOriginRef.current) return;
+    dragOriginRef.current = null;
+    setIsDragging(false);
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture already released
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -436,6 +479,7 @@ export default function SupportBot({
     setIntakeStep("idle");
     setIntake({ need: "", model: "", location: "", contact: "" });
     setInput("");
+    setPos({ x: 0, y: 0 });
   };
 
   const startIntake = () => {
@@ -596,17 +640,30 @@ export default function SupportBot({
   return (
     <AnimatePresence>
       {open && (
-        <motion.aside
-          role="dialog"
-          aria-label="Ash — Ashmiti Help Assistant"
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14, scale: prefersReducedMotion ? 1 : 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.97 }}
-          transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-[5.5rem] right-3 sm:right-5 md:bottom-5 md:right-[5rem] z-50 flex flex-col w-[calc(100vw-1.5rem)] max-w-[360px] h-[min(70dvh,490px)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--foreground)] shadow-2xl overflow-hidden"
+        <div
+          style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }}
+          className="fixed bottom-[5.5rem] right-3 sm:right-5 md:bottom-5 md:right-[5rem] z-[65] w-[calc(100vw-1.5rem)] max-w-[360px] will-change-transform"
         >
-          {/* Minimal Clean Header */}
-          <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] shrink-0">
+          <motion.aside
+            role="dialog"
+            aria-label="Ash — Ashmiti Help Assistant"
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14, scale: prefersReducedMotion ? 1 : 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.97 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col w-full h-[min(70dvh,490px)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--foreground)] shadow-2xl overflow-hidden"
+          >
+            {/* Minimal Clean Draggable Header */}
+            <div
+              onPointerDown={handleHeaderPointerDown}
+              onPointerMove={handleHeaderPointerMove}
+              onPointerUp={handleHeaderPointerUp}
+              onPointerCancel={handleHeaderPointerUp}
+              title="Drag to move Ash anywhere on screen"
+              className={`flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--surface-card)] shrink-0 select-none touch-none ${
+                isDragging ? "cursor-grabbing" : "cursor-grab"
+              }`}
+            >
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white font-semibold text-base shadow-xs"
@@ -638,7 +695,7 @@ export default function SupportBot({
               </button>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 title="Close help assistant"
                 aria-label="Close help assistant"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
@@ -811,33 +868,36 @@ export default function SupportBot({
             )}
           </div>
 
-          {/* Slim Input & Subtle Quick Links */}
-          <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 pt-2.5 pb-2 shrink-0">
-            <form onSubmit={handleSend} className="flex items-center gap-2">
-              <input
-                ref={inputRef}
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                disabled={intakeStep === "submitting"}
-                placeholder={placeholder}
-                aria-label="Ask the help assistant"
-                className="flex-1 min-w-0 h-10 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 text-xs sm:text-[13px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--accent)]"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || intakeStep === "submitting"}
-                aria-label="Send message"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-45 transition cursor-pointer"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </form>
-            <div className="mt-1.5 flex items-center justify-between px-1 text-[10.5px] text-[var(--foreground-muted)]">
+            {/* Clearly Bounded Input Box */}
+            <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-3 py-2.5 shrink-0">
+              <form onSubmit={handleSend} className="flex items-center gap-2">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  disabled={intakeStep === "submitting"}
+                  placeholder={placeholder}
+                  aria-label="Ask the help assistant"
+                  className="flex-1 min-w-0 h-10 rounded-full border-[1.5px] border-gray-300 bg-[var(--surface-subtle)] px-3.5 text-xs sm:text-[13px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] shadow-2xs focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 transition"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || intakeStep === "submitting"}
+                  aria-label="Send message"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] disabled:opacity-45 transition cursor-pointer"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+
+            {/* Distinct Lower Action Strip */}
+            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3.5 py-2 text-[11px] text-[var(--foreground-muted)] shrink-0">
               <Link
                 href="/blog"
-                onClick={onClose}
-                className="inline-flex items-center gap-1 hover:text-[var(--accent-text)] transition"
+                onClick={handleClose}
+                className="inline-flex items-center gap-1 font-medium hover:text-[var(--accent-text)] transition"
               >
                 <BookOpen className="h-3 w-3" aria-hidden="true" />
                 <span>All Guides</span>
@@ -845,7 +905,7 @@ export default function SupportBot({
               <div className="flex items-center gap-3">
                 <a
                   href={business.techSupportPhoneHref}
-                  className="inline-flex items-center gap-1 hover:text-[var(--accent-text)] transition"
+                  className="inline-flex items-center gap-1 font-medium hover:text-[var(--accent-text)] transition"
                 >
                   <Phone className="h-3 w-3" aria-hidden="true" />
                   <span>Tech Support</span>
@@ -854,15 +914,15 @@ export default function SupportBot({
                   href={business.ctaWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[var(--accent-text)] transition"
+                  className="inline-flex items-center gap-1 font-medium hover:text-[var(--accent-text)] transition"
                 >
                   <MessageCircle className="h-3 w-3" aria-hidden="true" />
                   <span>WhatsApp</span>
                 </a>
               </div>
             </div>
-          </div>
-        </motion.aside>
+          </motion.aside>
+        </div>
       )}
     </AnimatePresence>
   );
