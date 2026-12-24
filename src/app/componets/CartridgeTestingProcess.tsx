@@ -36,8 +36,8 @@ function CollectionStageArt() {
     <svg viewBox="0 0 240 130" className="w-full h-full" aria-hidden="true">
       <defs>
         <linearGradient id="c1-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f0fdf4" />
-          <stop offset="100%" stopColor="#ffffff" />
+          <stop offset="0%" stopColor="var(--accent-soft)" />
+          <stop offset="100%" stopColor="var(--surface-card)" />
         </linearGradient>
         <linearGradient id="c1-cart" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#1e293b" />
@@ -51,9 +51,9 @@ function CollectionStageArt() {
 
       {/* Collection crate on right */}
       <g transform="translate(150 56)">
-        <rect x="0" y="14" width="66" height="34" rx="6" fill="#16a34a" />
-        <rect x="4" y="18" width="58" height="26" rx="4" fill="#15803d" />
-        <path d="M-4 14 L8 4 H58 L70 14 Z" fill="#22c55e" />
+        <rect x="0" y="14" width="66" height="34" rx="6" fill="var(--accent)" />
+        <rect x="4" y="18" width="58" height="26" rx="4" fill="var(--accent-hover)" />
+        <path d="M-4 14 L8 4 H58 L70 14 Z" fill="var(--accent-bright)" />
         <text x="33" y="35" textAnchor="middle" fontSize="9" fontWeight="700" fill="#ffffff" letterSpacing="0.8">
           PICKUP
         </text>
@@ -62,20 +62,20 @@ function CollectionStageArt() {
       {/* Animated cartridges gliding into the crate */}
       <g className="ct-glide-1">
         <rect x="26" y="76" width="44" height="18" rx="4" fill="url(#c1-cart)" />
-        <rect x="34" y="81" width="18" height="4" rx="2" fill="#22c55e" />
-        <circle cx="64" cy="85" r="3" fill="#86efac" />
+        <rect x="34" y="81" width="18" height="4" rx="2" fill="var(--accent-bright)" />
+        <circle cx="64" cy="85" r="3" fill="var(--accent-text)" />
       </g>
 
       <g className="ct-glide-2">
         <rect x="26" y="76" width="44" height="18" rx="4" fill="url(#c1-cart)" />
-        <rect x="34" y="81" width="18" height="4" rx="2" fill="#22c55e" />
-        <circle cx="64" cy="85" r="3" fill="#86efac" />
+        <rect x="34" y="81" width="18" height="4" rx="2" fill="var(--accent-bright)" />
+        <circle cx="64" cy="85" r="3" fill="var(--accent-text)" />
       </g>
 
       {/* Location pulse pin */}
       <g transform="translate(46 34)">
-        <circle cx="0" cy="0" r="12" fill="#22c55e" opacity="0.2" className="ct-pulse-ring" />
-        <circle cx="0" cy="0" r="6" fill="#16a34a" />
+        <circle cx="0" cy="0" r="12" fill="var(--accent-bright)" opacity="0.22" className="ct-pulse-ring" />
+        <circle cx="0" cy="0" r="6" fill="var(--accent)" />
         <circle cx="0" cy="0" r="2.5" fill="#ffffff" />
       </g>
     </svg>
@@ -87,8 +87,8 @@ function HandpickStageArt() {
     <svg viewBox="0 0 240 130" className="w-full h-full" aria-hidden="true">
       <defs>
         <linearGradient id="c2-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f0fdf4" />
-          <stop offset="100%" stopColor="#ffffff" />
+          <stop offset="0%" stopColor="var(--accent-soft)" />
+          <stop offset="100%" stopColor="var(--surface-card)" />
         </linearGradient>
       </defs>
       <rect width="240" height="130" fill="url(#c2-bg)" />
@@ -106,9 +106,9 @@ function HandpickStageArt() {
       {/* Shell 2 (selected & lifted) */}
       <g className="ct-lift">
         <g transform="translate(97 70)">
-          <rect x="0" y="0" width="48" height="24" rx="5" fill="#0f172a" stroke="#16a34a" strokeWidth="2" />
-          <rect x="8" y="6" width="24" height="4.5" rx="2" fill="#22c55e" />
-          <circle cx="40" cy="12" r="4" fill="#16a34a" />
+          <rect x="0" y="0" width="48" height="24" rx="5" fill="#0f172a" stroke="var(--accent-bright)" strokeWidth="2" />
+          <rect x="8" y="6" width="24" height="4.5" rx="2" fill="var(--accent-bright)" />
+          <circle cx="40" cy="12" r="4" fill="var(--accent)" />
           <path d="M38.2 12 L39.5 13.3 L42 10.6" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </g>
@@ -116,14 +116,14 @@ function HandpickStageArt() {
       {/* Shell 3 (waiting) */}
       <g transform="translate(166 74)" opacity="0.65">
         <rect x="0" y="0" width="46" height="22" rx="4" fill="#334155" />
-        <rect x="8" y="6" width="22" height="4" rx="2" fill="#86efac" />
+        <rect x="8" y="6" width="22" height="4" rx="2" fill="var(--accent-text)" />
       </g>
 
       {/* Scanning inspection reticle */}
       <g className="ct-inspect">
-        <circle cx="121" cy="56" r="19" fill="#dcfce7" fillOpacity="0.45" stroke="#16a34a" strokeWidth="2.5" />
-        <line x1="135" y1="70" x2="146" y2="81" stroke="#15803d" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M114 56 L119 61 L129 50" fill="none" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="121" cy="56" r="19" fill="var(--accent-soft)" fillOpacity="0.65" stroke="var(--accent-bright)" strokeWidth="2.5" />
+        <line x1="135" y1="70" x2="146" y2="81" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M114 56 L119 61 L129 50" fill="none" stroke="var(--accent-text)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );
@@ -134,13 +134,13 @@ function TestingStageArt() {
     <svg viewBox="0 0 240 130" className="w-full h-full" aria-hidden="true">
       <defs>
         <linearGradient id="c3-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f0fdf4" />
-          <stop offset="100%" stopColor="#ffffff" />
+          <stop offset="0%" stopColor="var(--accent-soft)" />
+          <stop offset="100%" stopColor="var(--surface-card)" />
         </linearGradient>
         <linearGradient id="c3-drum" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#047857" />
-          <stop offset="45%" stopColor="#34d399" />
-          <stop offset="100%" stopColor="#065f46" />
+          <stop offset="0%" stopColor="var(--accent-hover)" />
+          <stop offset="45%" stopColor="var(--accent-bright)" />
+          <stop offset="100%" stopColor="var(--accent)" />
         </linearGradient>
       </defs>
       <rect width="240" height="130" fill="url(#c3-bg)" />
@@ -151,11 +151,11 @@ function TestingStageArt() {
         <rect x="-8" y="20" width="192" height="6" rx="3" fill="#94a3b8" opacity="0.55" />
         {/* Gear rotating on left */}
         <g transform="translate(12 23)">
-          <circle r="10" fill="#0f172a" stroke="#22c55e" strokeWidth="3" strokeDasharray="4 3" className="ct-spin" />
-          <circle r="3.5" fill="#86efac" />
+          <circle r="10" fill="#0f172a" stroke="var(--accent-bright)" strokeWidth="3" strokeDasharray="4 3" className="ct-spin" />
+          <circle r="3.5" fill="var(--accent-text)" />
         </g>
         {/* Laser diagnostic scan bar */}
-        <rect x="24" y="4" width="4" height="38" rx="2" fill="#22c55e" className="ct-scan-x" />
+        <rect x="24" y="4" width="4" height="38" rx="2" fill="var(--accent-bright)" className="ct-scan-x" />
       </g>
 
       {/* Test print page sliding out */}
@@ -164,9 +164,9 @@ function TestingStageArt() {
         <rect x="78" y="74" width="56" height="4" rx="2" fill="#1e293b" />
         <rect x="78" y="83" width="84" height="3" rx="1.5" fill="#64748b" />
         <rect x="78" y="91" width="72" height="3" rx="1.5" fill="#94a3b8" />
-        <rect x="78" y="99" width="44" height="3" rx="1.5" fill="#16a34a" />
-        <circle cx="158" cy="100" r="6" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.5" />
-        <path d="M155.5 100 L157.3 101.8 L160.8 98.2" fill="none" stroke="#15803d" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="78" y="99" width="44" height="3" rx="1.5" fill="var(--accent)" />
+        <circle cx="158" cy="100" r="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
+        <path d="M155.5 100 L157.3 101.8 L160.8 98.2" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );
@@ -177,33 +177,33 @@ function UpgradeStageArt() {
     <svg viewBox="0 0 240 130" className="w-full h-full" aria-hidden="true">
       <defs>
         <linearGradient id="c4-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f0fdf4" />
-          <stop offset="100%" stopColor="#ffffff" />
+          <stop offset="0%" stopColor="var(--accent-soft)" />
+          <stop offset="100%" stopColor="var(--surface-card)" />
         </linearGradient>
       </defs>
       <rect width="240" height="130" fill="url(#c4-bg)" />
 
       {/* Center glow */}
-      <circle cx="120" cy="70" r="44" fill="#22c55e" opacity="0.12" className="ct-pulse-ring" />
+      <circle cx="120" cy="70" r="44" fill="var(--accent-bright)" opacity="0.14" className="ct-pulse-ring" />
 
       {/* Top Hopper snapping down */}
       <g className="ct-snap-top">
         <rect x="58" y="42" width="124" height="24" rx="6" fill="#0f172a" />
         <rect x="96" y="35" width="48" height="9" rx="3" fill="#334155" />
-        <rect x="74" y="51" width="60" height="5" rx="2.5" fill="#22c55e" />
+        <rect x="74" y="51" width="60" height="5" rx="2.5" fill="var(--accent-bright)" />
       </g>
 
-      {/* Upgraded Emerald OPC Drum snapping up */}
+      {/* Upgraded OPC Drum snapping up */}
       <g className="ct-snap-bottom">
-        <rect x="64" y="70" width="112" height="16" rx="8" fill="#10b981" />
-        <rect x="72" y="74" width="96" height="3" rx="1.5" fill="#a7f3d0" opacity="0.8" />
+        <rect x="64" y="70" width="112" height="16" rx="8" fill="var(--accent)" />
+        <rect x="72" y="74" width="96" height="3" rx="1.5" fill="var(--accent-text)" opacity="0.8" />
         {/* Smart gold chip */}
         <rect x="164" y="68" width="14" height="14" rx="2.5" fill="#facc15" stroke="#ca8a04" strokeWidth="1" />
       </g>
 
       {/* 2.5x Life badge */}
       <g transform="translate(174 22)" className="ct-badge-pop">
-        <rect x="-26" y="-12" width="52" height="22" rx="11" fill="#16a34a" />
+        <rect x="-26" y="-12" width="52" height="22" rx="11" fill="var(--accent)" />
         <text x="0" y="2.5" textAnchor="middle" fontSize="10" fontWeight="800" fill="#ffffff">
           2.5× LIFE
         </text>

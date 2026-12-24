@@ -140,7 +140,7 @@ export default function ServiceAreas() {
                             key={`route-${loc.name}`}
                             d={arcPath(HQ.x, HQ.y, loc.x, loc.y)}
                             fill="none"
-                            stroke={highlighted ? "#16a34a" : "#cbd5e1"}
+                            stroke={highlighted ? "var(--accent-bright)" : "#cbd5e1"}
                             strokeWidth={highlighted ? 2.2 : 1.1}
                             strokeOpacity={highlighted ? 0.65 : 0.25}
                             className={highlighted ? "india-flow" : ""}
@@ -170,7 +170,7 @@ export default function ServiceAreas() {
                             y1={loc.y}
                             x2={lineEndX}
                             y2={lineEndY}
-                            stroke={highlighted ? "#15803d" : "#cbd5e1"}
+                            stroke={highlighted ? "var(--accent)" : "#cbd5e1"}
                             strokeWidth={highlighted ? 1.4 : 0.9}
                             strokeOpacity={highlighted ? 0.65 : 0.35}
                           />
@@ -180,7 +180,7 @@ export default function ServiceAreas() {
                               cx={loc.x}
                               cy={loc.y}
                               r={loc.isHQ ? 13 : 8.5}
-                              fill={loc.isHQ ? "#15803d" : "#22c55e"}
+                              fill={loc.isHQ ? "var(--accent)" : "var(--accent-bright)"}
                               className="india-pulse"
                               style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
                             />
@@ -190,7 +190,7 @@ export default function ServiceAreas() {
                             cx={loc.x}
                             cy={loc.y}
                             r={loc.isHQ ? 7.5 : highlighted ? 5.2 : 3.8}
-                            fill={loc.isHQ ? "#15803d" : highlighted ? "#16a34a" : "#94a3b8"}
+                            fill={loc.isHQ ? "var(--accent)" : highlighted ? "var(--accent-bright)" : "#94a3b8"}
                             stroke="#ffffff"
                             strokeWidth={loc.isHQ ? 2.4 : 1.8}
                           />

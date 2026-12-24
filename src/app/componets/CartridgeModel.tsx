@@ -27,7 +27,7 @@ export default function CartridgeModel() {
             <path fill="#101724" d="M279 61h17l22 16v62h-24l-15-14z"/>
             <path fill="#455568" d="M279 61h17l22 16h-23z"/>
             <path fill="#303d4c" d="M295 77h23v62h-23z"/>
-            <rect x="299" y="86" width="15" height="19" rx="2" fill="#065f46"/>
+            <rect x="299" y="86" width="15" height="19" rx="2" fill="var(--accent)"/>
             {[301,305,309].map(x => <rect key={x} x={x} y="90" width="3" height="10" fill="#edbd62"/>)}
             <circle cx="306" cy="122" r="7" fill="#111827" stroke="#637287"/>
             <circle cx="306" cy="122" r="3" fill="#b1bdc9"/>
