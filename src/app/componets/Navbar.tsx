@@ -209,18 +209,18 @@ export default function Navbar() {
           className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8"
         >
           <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
-            {/* Brand Logo */}
+            {/* Brand Logo anchored cleanly at the leftmost edge */}
             <Link
               href="/"
               onClick={closeMenu}
-              className="flex items-center shrink-0 focus-visible:rounded-md"
+              className="flex items-center shrink-0 -ml-3 sm:-ml-4 focus-visible:rounded-md"
             >
               <Image
                 src={logoSrc}
                 alt="Ashmiti Enterprise Logo"
-                width={320}
-                height={96}
-                className="h-14 sm:h-16 w-auto object-contain scale-[1.15] origin-left saturate-[1.22] contrast-[1.06] transition-transform duration-200 hover:scale-[1.18]"
+                width={260}
+                height={78}
+                className="h-12 sm:h-14 w-auto object-contain object-left saturate-[1.18] contrast-[1.05] transition-transform duration-200 hover:scale-[1.03]"
                 style={{ width: "auto" }}
                 priority
               />
