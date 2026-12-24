@@ -62,15 +62,17 @@ export default function ClienteleSection() {
               key={client.name}
               className="group flex flex-col items-center justify-center text-center min-w-0 px-1"
             >
-              <div className="relative w-full h-14 sm:h-16 mb-2 rounded-lg border border-gray-200/80 p-2">
-                <Image
-                  src={client.logo}
-                  alt={`${client.name} logo`}
-                  fill
-                  sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 180px"
-                  className="object-contain p-1.5 group-hover:scale-105 transition-transform duration-300"
-                  unoptimized={client.logo.endsWith(".gif")}
-                />
+              <div className="client-logo-box w-full h-16 sm:h-[72px] mb-2 rounded-lg p-2.5 sm:p-3">
+                <div className="relative h-full w-full">
+                  <Image
+                    src={client.logo}
+                    alt={`${client.name} logo`}
+                    fill
+                    sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 180px"
+                    className="object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                    unoptimized={client.logo.endsWith(".gif")}
+                  />
+                </div>
               </div>
               <span className="text-[11px] sm:text-xs font-medium text-gray-600 leading-tight truncate max-w-full">
                 {client.name}

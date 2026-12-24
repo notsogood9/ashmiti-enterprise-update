@@ -50,6 +50,17 @@ html.dark {
   box-shadow: var(--product-stage-shadow);
 }
 
+/* Uniform client logo container (mix-blend-multiply dissolves white JPG boxes seamlessly in dark mode) */
+.client-logo-box {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+html.dark .client-logo-box {
+  background-color: #cbd5e4 !important;
+  border-color: rgba(147, 197, 253, 0.22) !important;
+}
+
 /* Light/dark footer logo swap (green+white in light mode, blue+white in dark mode) */
 .logo-dark {
   display: none;
