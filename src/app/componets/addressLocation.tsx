@@ -78,7 +78,7 @@ export default function AddressLocation() {
                   Phone
                 </h4>
                 <p className="text-gray-700 mb-2"><a href={business.ctaPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.ctaPhone}</a> / <a href={business.phoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.phone}</a></p>
-                <p className="text-gray-700 text-sm">Support: <a href={business.ctaPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.ctaPhone}</a></p>
+                <p className="text-gray-700 text-sm">Technical Support: <a href={business.techSupportPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.techSupportPhone}</a></p>
               </div>
             </div>
           </div>

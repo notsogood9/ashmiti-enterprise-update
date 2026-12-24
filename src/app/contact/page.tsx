@@ -56,6 +56,10 @@ export default function ContactPage() {
                 <a href={business.phoneHref} className="text-emerald-700 hover:text-emerald-800 block">
                   {business.phone}
                 </a>
+                <a href={business.techSupportPhoneHref} className="text-emerald-700 hover:text-emerald-800 block pt-1">
+                  <span className="text-gray-600 font-normal">Technical Support: </span>
+                  {business.techSupportPhone}
+                </a>
               </div>
             </article>
 
@@ -139,15 +143,23 @@ export default function ContactPage() {
                 <p className="text-sm text-gray-600 mb-5 leading-relaxed">
                   Need immediate assistance with a printer fault, cartridge refill, or urgent delivery? Call our Vadodara desk directly.
                 </p>
-                <a
-                  href={business.ctaPhoneHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors min-h-11"
-                >
-                  <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span>Call Now: {business.ctaPhone}</span>
-                </a>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={business.ctaPhoneHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors min-h-11"
+                  >
+                    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>Call Now: {business.ctaPhone}</span>
+                  </a>
+                  <a
+                    href={business.techSupportPhoneHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 hover:border-gray-900 transition-colors min-h-11"
+                  >
+                    <span>Technical Support: {business.techSupportPhone}</span>
+                  </a>
+                </div>
               </div>
 
               <div className="rounded-2xl border border-gray-200 bg-white p-6">

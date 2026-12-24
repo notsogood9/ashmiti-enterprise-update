@@ -7,6 +7,8 @@ export const business = {
   phoneHref: "tel:+919824541183",
   secondaryPhone: "+91 98980 55058",
   secondaryPhoneHref: "tel:+919898055058",
+  techSupportPhone: "+91 98245 41188",
+  techSupportPhoneHref: "tel:+919824541188",
   ctaPhone: "+91 98980 55058",
   ctaPhoneHref: "tel:+919898055058",
   ctaWhatsappHref: "https://wa.me/919898055058",
