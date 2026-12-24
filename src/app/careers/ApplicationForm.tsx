@@ -42,6 +42,8 @@ const openings: Opening[] = [
     experience: "0–1 Year",
     type: "Full-time · Vadodara",
     vacancies: "1 vacancy",
+    externalUrl: "https://in.indeed.com/viewjob?jk=713294b10e79c1be&from=shareddesktop_copy",
+    externalLabel: "Indeed",
     summary:
       "Repair, upgrade, and prepare desktop PCs and business laptops for rental, AMC, and refurbished deployments.",
     responsibilities: [
@@ -56,6 +58,8 @@ const openings: Opening[] = [
     experience: "0–1 Year",
     type: "Full-time · Vadodara (Field & Workshop)",
     vacancies: "1 vacancy",
+    externalUrl: "https://in.indeed.com/viewjob?jk=93d31fd3dba1a70d&from=shareddesktop_copy",
+    externalLabel: "Indeed",
     summary:
       "Handle laser toner cartridge rebuilding, refilling, print-testing, and on-site cartridge exchange and checks across Vadodara (training provided).",
     responsibilities: [

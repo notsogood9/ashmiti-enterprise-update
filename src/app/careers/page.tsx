@@ -19,12 +19,14 @@ const jobPostings = [
   {
     title: "Computer Repair Technician (0–1 Year Experience)",
     vacancies: 1,
+    externalUrl: "https://in.indeed.com/viewjob?jk=713294b10e79c1be&from=shareddesktop_copy",
     description:
       "Diagnose and repair desktop PCs and business laptops, perform RAM/SSD upgrades, install Windows OS and drivers, and run pre-delivery quality checks.",
   },
   {
     title: "Field Toner Cartridge Technician (0–1 Year Experience)",
     vacancies: 1,
+    externalUrl: "https://in.indeed.com/viewjob?jk=93d31fd3dba1a70d&from=shareddesktop_copy",
     description:
       "Handle laser toner cartridge inspection, remanufacturing (OPC drum, wiper blade, PCR), refilling, multi-print testing, and client-site cartridge exchange across Vadodara. Training provided.",
   },
