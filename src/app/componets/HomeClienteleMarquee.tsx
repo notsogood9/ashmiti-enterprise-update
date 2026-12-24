@@ -75,13 +75,13 @@ export default function HomeClienteleMarquee() {
                   key={`${dup}-${client.name}`}
                   className="flex flex-col items-center justify-center px-2 py-1 min-w-[104px] sm:min-w-[132px]"
                 >
-                  <div className="product-stage relative h-12 sm:h-14 w-24 sm:w-28 rounded-lg">
+                  <div className="relative h-11 sm:h-14 w-24 sm:w-28">
                     <Image
                       src={client.logo}
                       alt={dup === 0 ? `${client.name} logo` : ""}
                       fill
                       sizes="112px"
-                      className="object-contain p-1.5"
+                      className="object-contain p-0.5"
                       unoptimized={client.logo.endsWith(".gif")}
                     />
                   </div>
