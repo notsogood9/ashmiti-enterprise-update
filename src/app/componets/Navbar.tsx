@@ -82,6 +82,10 @@ export default function Navbar() {
   const toggleNightMode = useCallback(() => {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
+    const favicon = document.getElementById("ashmiti-favicon");
+    if (favicon) {
+      favicon.setAttribute("href", nextDark ? "/icon-dark.svg" : "/icon-light.svg");
+    }
     try {
       localStorage.setItem("ashmiti-theme", nextDark ? "dark" : "light");
     } catch {

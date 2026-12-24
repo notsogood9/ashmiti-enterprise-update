@@ -233,12 +233,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
       <head>
+        <link id="ashmiti-favicon" rel="icon" type="image/svg+xml" href="/icon-light.svg" />
+        <link rel="icon" type="image/svg+xml" href="/icon-dark.svg" media="(prefers-color-scheme: dark)" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />
       </head>
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('ashmiti-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('ashmiti-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');}catch(e){}})();`,
           }}
         />
         <a
