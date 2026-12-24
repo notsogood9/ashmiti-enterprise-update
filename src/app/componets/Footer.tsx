@@ -75,12 +75,13 @@ export default function Footer() {
                   <a href={business.ctaPhoneHref} className="text-gray-300 hover:text-green-400 transition-colors block">
                     {business.ctaPhone}
                   </a>
-                  <a href={business.phoneHref} className="text-gray-300 hover:text-green-400 transition-colors block mt-1">
-                    {business.phone}
-                  </a>
                   <a href={business.techSupportPhoneHref} className="text-gray-300 hover:text-green-400 transition-colors block mt-1 text-sm">
                     <span className="text-gray-400">Technical Support: </span>
                     {business.techSupportPhone}
+                  </a>
+                  <a href={business.bulkEnquiryPhoneHref} className="text-gray-300 hover:text-green-400 transition-colors block mt-1 text-sm">
+                    <span className="text-gray-400">For Bulk Enquiry: </span>
+                    {business.bulkEnquiryPhone}
                   </a>
                 </div>
               </div>

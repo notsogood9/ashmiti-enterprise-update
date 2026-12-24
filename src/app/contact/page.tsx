@@ -53,12 +53,13 @@ export default function ContactPage() {
                 <a href={business.ctaPhoneHref} className="text-emerald-700 hover:text-emerald-800 block">
                   {business.ctaPhone}
                 </a>
-                <a href={business.phoneHref} className="text-emerald-700 hover:text-emerald-800 block">
-                  {business.phone}
-                </a>
-                <a href={business.techSupportPhoneHref} className="text-emerald-700 hover:text-emerald-800 block pt-1">
+                <a href={business.techSupportPhoneHref} className="text-emerald-700 hover:text-emerald-800 block pt-0.5">
                   <span className="text-gray-600 font-normal">Technical Support: </span>
                   {business.techSupportPhone}
+                </a>
+                <a href={business.bulkEnquiryPhoneHref} className="text-emerald-700 hover:text-emerald-800 block pt-0.5">
+                  <span className="text-gray-600 font-normal">For Bulk Enquiry: </span>
+                  {business.bulkEnquiryPhone}
                 </a>
               </div>
             </article>
@@ -158,6 +159,12 @@ export default function ContactPage() {
                     className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 hover:border-gray-900 transition-colors min-h-11"
                   >
                     <span>Technical Support: {business.techSupportPhone}</span>
+                  </a>
+                  <a
+                    href={business.bulkEnquiryPhoneHref}
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 hover:border-gray-900 transition-colors min-h-11"
+                  >
+                    <span>For Bulk Enquiry: {business.bulkEnquiryPhone}</span>
                   </a>
                 </div>
               </div>
