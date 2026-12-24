@@ -52,11 +52,11 @@ const SERVICES = [
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/aboutus", label: "About" },
   { href: "/services", label: "Solutions", desktopLabel: "Solutions", hasDropdown: true },
-  { href: "/contact", label: "Contact" },
-  { href: "/blog", label: "Blog" },
+  { href: "/aboutus", label: "About Us" },
+  { href: "/blog", label: "Blogs" },
   { href: "/careers", label: "Careers" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export default function Navbar() {
