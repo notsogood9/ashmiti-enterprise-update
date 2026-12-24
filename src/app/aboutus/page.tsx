@@ -3,13 +3,12 @@ import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import AboutHero from '../componets/aboutHero'
-import MissionVision from '../componets/missionVision'
 import TimelineSection from '../componets/timelineSection'
 import TeamSection from '../componets/teamSection'
 import ServiceAreas from '../componets/serviceAreas'
 import ClienteleSection from '../componets/clienteleSection'
+import OurPromises from '../componets/ourPromises'
 import TestimonialSection from '../componets/testimonialSection'
-import WhatWeDo from '../componets/whatWeDo'
 import AddressLocation from '../componets/addressLocation'
 import CartridgeTestingProcess from '../componets/CartridgeTestingProcess'
 
@@ -167,14 +166,13 @@ function AboutUs() {
         </div>
       </section>
 
-      <WhatWeDo />
-      <MissionVision />
       <TimelineSection />
       <TeamSection />
-
-      <AddressLocation />
       <ServiceAreas />
       <ClienteleSection />
+      <OurPromises />
+
+      <AddressLocation />
       <TestimonialSection />
     </div>
   )
