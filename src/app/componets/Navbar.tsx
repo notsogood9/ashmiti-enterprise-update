@@ -220,7 +220,7 @@ export default function Navbar() {
                 alt="Ashmiti Enterprise Logo"
                 width={260}
                 height={78}
-                className="h-12 sm:h-14 w-auto object-contain object-left saturate-[1.18] contrast-[1.05] transition-transform duration-200 hover:scale-[1.03]"
+                className="h-[54px] sm:h-[62px] w-auto object-contain object-left scale-[1.06] origin-left saturate-[1.18] contrast-[1.05] transition-transform duration-200 hover:scale-[1.08]"
                 style={{ width: "auto" }}
                 priority
               />
