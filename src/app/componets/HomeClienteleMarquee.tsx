@@ -75,7 +75,7 @@ export default function HomeClienteleMarquee() {
                   key={`${dup}-${client.name}`}
                   className="flex flex-col items-center justify-center px-2 py-1 min-w-[104px] sm:min-w-[132px]"
                 >
-                  <div className="product-stage relative h-12 sm:h-14 w-24 sm:w-28 rounded-lg border border-gray-200/70">
+                  <div className="product-stage relative h-12 sm:h-14 w-24 sm:w-28 rounded-lg">
                     <Image
                       src={client.logo}
                       alt={dup === 0 ? `${client.name} logo` : ""}

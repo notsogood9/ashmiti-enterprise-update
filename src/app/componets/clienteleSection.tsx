@@ -62,7 +62,7 @@ export default function ClienteleSection() {
               key={client.name}
               className="group flex flex-col items-center justify-center text-center min-w-0 px-1"
             >
-              <div className="product-stage relative w-full h-14 sm:h-16 mb-2 rounded-lg border border-gray-200/70">
+              <div className="product-stage relative w-full h-14 sm:h-16 mb-2 rounded-lg">
                 <Image
                   src={client.logo}
                   alt={`${client.name} logo`}

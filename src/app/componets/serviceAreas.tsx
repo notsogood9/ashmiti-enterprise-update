@@ -37,16 +37,6 @@ const locations: LocationPin[] = [
   { name: "Pune", state: "Maharashtra", x: 136.7, y: 483.0, labelX: 168, labelY: 488, anchor: "start" },
 ];
 
-const stateGroups = [
-  { name: "Gujarat", badge: "Headquarters", cities: ["Vadodara (HQ)", "Ahmedabad", "Surat", "Rajkot", "Mahesana"] },
-  { name: "Maharashtra", cities: ["Mumbai", "Pune", "Nashik"] },
-  { name: "Madhya Pradesh", cities: ["Bhopal", "Indore"] },
-  { name: "Rajasthan", cities: ["Udaipur", "Jaipur"] },
-  { name: "Delhi", cities: ["Delhi NCR"] },
-  { name: "Haryana", cities: ["Haryana"] },
-  { name: "Punjab", cities: ["Punjab"] },
-];
-
 function arcPath(x1: number, y1: number, x2: number, y2: number) {
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
@@ -103,31 +93,29 @@ export default function ServiceAreas() {
           </p>
         </div>
 
-        {/* Map (8 cols) + State Directory (4 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Large Animated India Map */}
-          <div className="lg:col-span-8">
-            <div className="rounded-2xl border border-gray-200 bg-gradient-to-b from-green-50/50 to-white p-4 sm:p-6 shadow-sm overflow-x-auto">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200">
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-800">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-600 animate-pulse" />
-                  Live Service Network from Vadodara HQ
-                </div>
-                {activeState ? (
-                  <button
-                    type="button"
-                    onClick={() => setActiveState(null)}
-                    className="text-xs font-semibold text-green-700 hover:text-green-800 underline"
-                  >
-                    Show all states
-                  </button>
-                ) : (
-                  <span className="text-xs text-gray-500">Hover or click any state or city</span>
-                )}
+        {/* Full-Width Expanded Animated India Map */}
+        <div className="w-full">
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-800">
+                <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-600 animate-pulse" />
+                Live Service Network from Vadodara HQ
               </div>
+              {activeState ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveState(null)}
+                  className="text-xs font-medium text-green-700 hover:text-green-800 underline cursor-pointer"
+                >
+                  Show all states
+                </button>
+              ) : (
+                <span className="text-xs text-gray-500">Hover or tap any city pin</span>
+              )}
+            </div>
 
-              <div className="product-stage rounded-xl px-2 sm:px-10 py-3">
-                <div className="relative mx-auto w-full min-w-[260px] max-w-[680px] aspect-[666.67/777.33]">
+            <div className="product-stage rounded-xl px-2 sm:px-10 py-4">
+              <div className="relative mx-auto w-full min-w-[260px] max-w-[820px] aspect-[666.67/777.33]">
                   {/* Accurate India Outline Base */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -227,60 +215,14 @@ export default function ServiceAreas() {
                   </svg>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Right: 7 States & Cities Directory */}
-          <div className="lg:col-span-4 space-y-3">
-            {stateGroups.map((group) => {
-              const isSelected = activeState === group.name;
-              return (
-                <div
-                  key={group.name}
-                  onMouseEnter={() => setActiveState(group.name)}
-                  onMouseLeave={() => setActiveState(null)}
-                  onClick={() =>
-                    setActiveState((prev) => (prev === group.name ? null : group.name))
-                  }
-                  className={`rounded-xl border p-3.5 transition-all cursor-pointer ${
-                    isSelected
-                      ? "border-green-600 bg-green-50/70 shadow-sm"
-                      : "border-gray-200 bg-gray-50/60 hover:border-green-400 hover:bg-white"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <h3 className="font-bold text-gray-900 text-sm sm:text-base">{group.name}</h3>
-                    {group.badge && (
-                      <span className="text-[11px] font-semibold uppercase tracking-wide text-green-800 bg-green-100 px-2 py-0.5 rounded-full">
-                        {group.badge}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.cities.map((city) => (
-                      <span
-                        key={city}
-                        className={`text-xs px-2.5 py-1 rounded-md border ${
-                          isSelected
-                            ? "bg-white border-green-200 text-green-900 font-medium"
-                            : "bg-white border-gray-200 text-gray-700"
-                        }`}
-                      >
-                        {city}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200">
+            <div className="mt-5 pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200">
               <p className="text-xs sm:text-sm text-gray-600">
-                Need service in another city? We&apos;re expanding.
+                Need service in another city? We&apos;re expanding across India.
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
+                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#16803c] text-white text-sm font-medium hover:bg-[#136c33] transition-colors"
               >
                 Contact Us
               </Link>
