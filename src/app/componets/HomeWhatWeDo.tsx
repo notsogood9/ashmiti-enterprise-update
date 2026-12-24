@@ -219,7 +219,7 @@ function PrinterAnimationSnippet() {
 
 export default function HomeWhatWeDo() {
   return (
-    <section aria-labelledby="what-we-do-heading" className="py-12 sm:py-16 bg-white">
+    <section aria-labelledby="what-we-do-heading" className="what-we-do-surface py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">

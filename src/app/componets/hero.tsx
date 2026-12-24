@@ -113,7 +113,7 @@ export default function Hero() {
     <section
       data-hero-section
       aria-label="Featured services"
-      className="relative w-full min-h-[24rem] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
+      className="relative w-full min-h-[min(82svh,520px)] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -128,7 +128,7 @@ export default function Hero() {
               index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
-            <div className="relative h-full w-full aspect-[3/2] min-h-full">
+            <div className="relative h-full w-full">
               <Image
                 src={slide.image}
                 alt={slide.alt}
@@ -136,7 +136,7 @@ export default function Hero() {
                 priority={index === 0}
                 className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
                 sizes="100vw"
-                quality={85}
+                quality={90}
               />
             </div>
             {/* Layered editorial shading (softly dimmed on mobile for calm readability, unchanged on sm+) */}
@@ -147,13 +147,13 @@ export default function Hero() {
       </div>
 
       {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-28 sm:pb-16">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-20 pb-7 sm:pt-28 sm:pb-16">
         <div key={activeSlide.id} className="max-w-2xl text-left">
           <motion.p
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.05)}
-            className="hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-3 sm:mb-4"
+            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
           >
             {activeSlide.eyebrow}
           </motion.p>
@@ -162,7 +162,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.18)}
-            className="font-heading font-normal text-[#f4f3ee] mb-4 sm:mb-4"
+            className="font-heading font-normal text-[#f4f3ee] mb-2.5 sm:mb-4"
           >
             {activeSlide.heading}
           </motion.h1>
@@ -171,7 +171,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.32)}
-            className="hidden sm:block text-sm sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-5 sm:mb-7"
+            className="text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
           >
             {activeSlide.subtitle}
           </motion.p>

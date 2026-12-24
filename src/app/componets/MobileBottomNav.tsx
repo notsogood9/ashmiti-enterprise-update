@@ -43,7 +43,7 @@ const navItems: NavItem[] = [
     label: "Home",
     match: (p: string) => p === "/",
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -59,7 +59,7 @@ const navItems: NavItem[] = [
     hasSolutionsMenu: true,
     match: (p: string) => p === "/services" || p.startsWith("/services/"),
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -74,7 +74,7 @@ const navItems: NavItem[] = [
     label: "About Us",
     match: (p: string) => p === "/aboutus" || p.startsWith("/aboutus/"),
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -89,7 +89,7 @@ const navItems: NavItem[] = [
     label: "Contact",
     match: (p: string) => p === "/contact" || p.startsWith("/contact/"),
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -104,7 +104,7 @@ const navItems: NavItem[] = [
     label: "Blog",
     match: (p: string) => p === "/blog" || p.startsWith("/blog/"),
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -119,7 +119,7 @@ const navItems: NavItem[] = [
     label: "Careers",
     match: (p: string) => p === "/careers" || p.startsWith("/careers/"),
     icon: (
-      <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -191,7 +191,7 @@ export default function MobileBottomNav() {
                   duration: prefersReducedMotion ? 0.01 : 0.22,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mobile-bottom-solutions absolute bottom-full inset-x-0 mb-2.5 rounded-2xl border p-2 origin-bottom"
+                className="mobile-bottom-solutions absolute bottom-full inset-x-0 mb-2.5 rounded-3xl border p-2 origin-bottom"
               >
                 <div className="flex items-center justify-between px-2.5 pt-1 pb-2 border-b border-[var(--border-subtle)]/70">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
@@ -248,12 +248,12 @@ export default function MobileBottomNav() {
             )}
           </AnimatePresence>
 
-          {/* Floating Glassmorphic Pill Navbar */}
+          {/* Floating Opaque Pill Navbar */}
           <nav
             aria-label="Mobile bottom navigation"
-            className="mobile-bottom-nav rounded-[22px] border p-1.5"
+            className="mobile-bottom-nav rounded-full border px-2 py-1.5"
           >
-            <ul className="grid grid-cols-6 gap-0.5 h-[54px]">
+            <ul className="grid grid-cols-6 gap-0.5 h-[50px]">
               {navItems.map((item) => {
                 const isActive = item.match(pathname);
 
@@ -268,7 +268,7 @@ export default function MobileBottomNav() {
                         aria-expanded={isSolutionsOpen}
                         aria-controls="mobile-bottom-solutions-menu"
                         aria-haspopup="true"
-                        className={`relative flex flex-col items-center justify-center w-full h-full gap-1 px-0.5 rounded-2xl transition-all cursor-pointer ${
+                        className={`relative flex flex-col items-center justify-center w-full h-full min-h-[44px] gap-1 px-0.5 rounded-full transition-all cursor-pointer ${
                           highlighted
                             ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
                             : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
@@ -283,7 +283,7 @@ export default function MobileBottomNav() {
                             aria-hidden="true"
                           />
                         </span>
-                        <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
+                        <span className="text-[9.5px] leading-none tracking-tight truncate max-w-full">
                           {item.label}
                         </span>
                       </button>
@@ -297,14 +297,14 @@ export default function MobileBottomNav() {
                       href={item.href}
                       onClick={closeSolutions}
                       aria-current={isActive ? "page" : undefined}
-                      className={`relative flex flex-col items-center justify-center h-full gap-1 px-0.5 rounded-2xl transition-all ${
+                      className={`relative flex flex-col items-center justify-center w-full h-full min-h-[44px] gap-1 px-0.5 rounded-full transition-all ${
                         isActive
                           ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
                           : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
                       }`}
                     >
                       <span className="shrink-0">{item.icon}</span>
-                      <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
+                      <span className="text-[9.5px] leading-none tracking-tight truncate max-w-full">
                         {item.label}
                       </span>
                     </Link>

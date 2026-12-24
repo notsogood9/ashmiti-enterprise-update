@@ -1,18 +1,33 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { business } from "@/lib/business";
 import { submitEnquiry } from "@/lib/submit-enquiry";
 
 const endpoint = process.env.NEXT_PUBLIC_CAREERS_FORMSPREE_ENDPOINT?.trim() || business.formEndpoint;
 const field = "mt-1.5 block w-full rounded-lg border border-gray-300 bg-white px-3 py-3 font-normal";
 
-const openings = [
+type Opening = {
+  title: string;
+  experience: string;
+  type: string;
+  vacancies: string;
+  summary: string;
+  responsibilities: string[];
+  skills: string;
+  externalUrl?: string;
+  externalLabel?: string;
+};
+
+const openings: Opening[] = [
   {
     title: "Tally Accountant",
     experience: "0–1 Year",
     type: "Full-time · Vadodara",
     vacancies: "1 vacancy",
+    externalUrl: "https://in.indeed.com/job/accounts-executive-finance-accounts-4adbb710b78e2aec",
+    externalLabel: "Indeed",
     summary:
       "Handle daily accounting entries, GST billing, and invoice tracking for B2B printing and IT equipment contracts.",
     responsibilities: [
@@ -111,31 +126,75 @@ export default function ApplicationForm() {
       <section aria-labelledby="openings">
         <h2 id="openings" className="mb-4">Current openings (0–1 Year Experience)</h2>
         <div className="space-y-4">
-          {openings.map(job => (
-            <article key={job.title} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800 border border-emerald-200">
-                  Exp: {job.experience}
-                </span>
-                <span className="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">
-                  {job.vacancies}
-                </span>
-                <span className="text-gray-500 font-medium">{job.type}</span>
-              </div>
-              <h3 className="my-2 text-lg font-bold text-gray-900">{job.title}</h3>
-              <p className="text-sm leading-relaxed text-gray-700">{job.summary}</p>
-              <ul className="mt-2.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
-                {job.responsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm leading-relaxed text-gray-700"><strong>Useful skills</strong> · {job.skills}</p>
-              <button type="button" disabled={status === "sending"} onClick={() => chooseRole(job.title)}
-                className="mt-3 min-h-11 rounded-lg bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer">
-                Apply for this role<span className="sr-only"> – {job.title}</span>
-              </button>
-            </article>
-          ))}
+          {openings.map((job) => {
+            const hasLink = Boolean(job.externalUrl);
+            return (
+              <article
+                key={job.title}
+                className={`group relative rounded-2xl border border-gray-200 bg-white p-5 shadow-xs ${
+                  hasLink
+                    ? "cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600/50 hover:shadow-md focus-within:ring-2 focus-within:ring-emerald-600/40"
+                    : ""
+                }`}
+              >
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800 border border-emerald-200">
+                    Exp: {job.experience}
+                  </span>
+                  <span className="rounded-full bg-gray-100 px-2.5 py-1 text-gray-700">
+                    {job.vacancies}
+                  </span>
+                  <span className="text-gray-500 font-medium">{job.type}</span>
+                </div>
+                <h3 className="my-2 text-lg font-bold text-gray-900">
+                  {job.externalUrl ? (
+                    <a
+                      href={job.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 transition-colors group-hover:text-emerald-700 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                    >
+                      <span>{job.title}</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-emerald-700 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ) : (
+                    job.title
+                  )}
+                </h3>
+                <p className="text-sm leading-relaxed text-gray-700">{job.summary}</p>
+                <ul className="mt-2.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-700">
+                  {job.responsibilities.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm leading-relaxed text-gray-700">
+                  <strong>Useful skills</strong> · {job.skills}
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  {job.externalUrl && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#16803c] px-4 text-sm font-semibold text-white transition-colors group-hover:bg-[#136c33]"
+                    >
+                      <span>View on {job.externalLabel ?? "Job Board"}</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    disabled={status === "sending"}
+                    onClick={() => chooseRole(job.title)}
+                    className="relative z-10 min-h-11 rounded-lg bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+                  >
+                    Apply for this role<span className="sr-only"> – {job.title}</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
       <form ref={formRef} id="application" action={endpoint} method="post" onSubmit={submit}

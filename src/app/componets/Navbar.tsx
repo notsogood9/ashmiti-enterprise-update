@@ -427,7 +427,7 @@ export default function Navbar() {
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
-                className={`relative inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-[600ms] ${
+                className={`relative hidden md:inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-[600ms] ${
                   isOverHero
                     ? "text-white hover:bg-white/15"
                     : "text-gray-900 hover:bg-gray-100"

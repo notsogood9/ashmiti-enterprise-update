@@ -12,6 +12,7 @@ const jobPostings = [
   {
     title: "Tally Accountant (0–1 Year Experience)",
     vacancies: 1,
+    externalUrl: "https://in.indeed.com/job/accounts-executive-finance-accounts-4adbb710b78e2aec",
     description:
       "Handle daily accounting entries in TallyPrime, bank reconciliation, GST billing, and invoice tracking for B2B printing and IT contracts in Vadodara.",
   },
@@ -42,6 +43,7 @@ const careersSchema = {
     validThrough: "2027-06-30T23:59:59+05:30",
     employmentType: "FULL_TIME",
     experienceRequirements: "0 to 1 year experience; freshers welcome",
+    ...(job.externalUrl ? { url: job.externalUrl } : {}),
     hiringOrganization: {
       "@type": "Organization",
       "@id": absoluteUrl("/#business"),

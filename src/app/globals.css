@@ -50,6 +50,27 @@ html.dark {
   box-shadow: var(--product-stage-shadow);
 }
 
+/* Soft light-gradient surface for the homepage What We Do section (between Hero and Stats) */
+.what-we-do-surface {
+  background: linear-gradient(
+    160deg,
+    #edf9f1 0%,
+    #f7fcf9 44%,
+    #ffffff 70%,
+    #eef9f2 100%
+  );
+}
+
+html.dark .what-we-do-surface {
+  background: linear-gradient(
+    160deg,
+    #0e1a30 0%,
+    #111c32 48%,
+    #0c1628 76%,
+    #10213d 100%
+  );
+}
+
 /* Uniform client logo container (mix-blend-multiply dissolves white JPG boxes seamlessly in dark mode) */
 .client-logo-box {
   background-color: #ffffff;
@@ -61,45 +82,37 @@ html.dark .client-logo-box {
   border-color: rgba(147, 197, 253, 0.28) !important;
 }
 
-/* Mobile floating bottom navigation bar (glassmorphic) */
+/* Mobile floating bottom navigation bar (opaque pill) */
 .mobile-bottom-nav {
-  background-color: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border-color: rgba(15, 23, 42, 0.1);
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
   box-shadow:
-    0 10px 30px -8px rgba(15, 23, 42, 0.18),
-    0 2px 8px -2px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    0 10px 28px -8px rgba(15, 23, 42, 0.2),
+    0 2px 8px -2px rgba(15, 23, 42, 0.08);
 }
 
 html.dark .mobile-bottom-nav {
-  background-color: rgba(15, 22, 37, 0.62);
+  background-color: #0f1625;
   border-color: rgba(147, 197, 253, 0.22);
   box-shadow:
-    0 12px 32px -8px rgba(0, 0, 0, 0.65),
-    0 2px 10px -2px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 12px 32px -8px rgba(0, 0, 0, 0.72),
+    0 2px 10px -2px rgba(0, 0, 0, 0.45);
 }
 
 .mobile-bottom-solutions {
-  background-color: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px) saturate(170%);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  border-color: rgba(15, 23, 42, 0.1);
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
   box-shadow:
-    0 16px 38px -10px rgba(15, 23, 42, 0.22),
-    0 4px 12px -4px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    0 16px 36px -10px rgba(15, 23, 42, 0.24),
+    0 4px 12px -4px rgba(15, 23, 42, 0.1);
 }
 
 html.dark .mobile-bottom-solutions {
-  background-color: rgba(15, 22, 37, 0.76);
+  background-color: #0f1625;
   border-color: rgba(147, 197, 253, 0.24);
   box-shadow:
-    0 18px 40px -10px rgba(0, 0, 0, 0.72),
-    0 4px 14px -4px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 18px 40px -10px rgba(0, 0, 0, 0.76),
+    0 4px 14px -4px rgba(0, 0, 0, 0.48);
 }
 
 .mobile-bottom-item-hover:hover {

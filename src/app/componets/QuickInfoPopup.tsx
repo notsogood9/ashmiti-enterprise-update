@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { HelpCircle } from "lucide-react";
 import { business } from "@/lib/business";
 import { submitEnquiry } from "@/lib/submit-enquiry";
+import SupportBot from "./SupportBot";
 
 export const OPEN_QUICK_INFO_EVENT = "ashmiti:open-quick-info";
 
@@ -68,6 +70,7 @@ export function WhatsAppChatButton({
 
 export default function QuickInfoPopup() {
   const [open, setOpen] = useState(false);
+  const [botOpen, setBotOpen] = useState(false);
   const [mode, setMode] = useState<"info" | "updates">("info");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -143,29 +146,74 @@ export default function QuickInfoPopup() {
 
   return (
     <>
-      {/* Floating Spherical WhatsApp & Bell Triggers */}
-      <div className="fixed bottom-[5.5rem] right-4 md:bottom-5 md:right-5 z-40 flex items-center gap-3">
-        <WhatsAppChatButton
-          iconOnly
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
-        />
-        <button
-          type="button"
-          onClick={() => openQuickInfoPopup("updates")}
-          title="Latest Updates & Quick Info"
-          aria-label="Latest Updates and Quick Info"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700 hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
-        >
-          <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+      {/* Floating Spherical Triggers in Vertical Orientation (Ash, Wasup, Notifications) */}
+      <div className="fixed bottom-[5.5rem] right-3.5 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5">
+        <div className="group relative flex items-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-gray-900/95 px-3 py-1 text-xs font-medium text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+          >
+            Ash
+          </span>
+          <button
+            type="button"
+            onClick={() => setBotOpen((prev) => !prev)}
+            title="Ash"
+            aria-label={botOpen ? "Close Ash help assistant" : "Open Ash help assistant"}
+            aria-expanded={botOpen}
+            className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-lg hover:bg-[var(--accent-hover)] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
+          >
+            <HelpCircle className="w-6 h-6 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+            <span
+              className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-300 ring-2 ring-white"
+              aria-hidden="true"
             />
-          </svg>
-        </button>
+          </button>
+        </div>
+
+        <div className="group relative flex items-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-gray-900/95 px-3 py-1 text-xs font-medium text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+          >
+            Wasup
+          </span>
+          <WhatsAppChatButton
+            iconOnly
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
+          />
+        </div>
+
+        <div className="group relative flex items-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-gray-900/95 px-3 py-1 text-xs font-medium text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+          >
+            Notifications
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setBotOpen(false);
+              openQuickInfoPopup("updates");
+            }}
+            title="Notifications"
+            aria-label="Notifications and Latest Updates"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700 hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
+          >
+            <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <SupportBot open={botOpen} onClose={() => setBotOpen(false)} />
 
       {/* Popup Dialog */}
       <dialog
