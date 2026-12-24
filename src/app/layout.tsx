@@ -131,6 +131,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
       <head>
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+        <link rel="shortcut icon" href="/icon-192.png" />
         <link id="ashmiti-favicon" rel="icon" type="image/svg+xml" href="/icon-light.svg" />
         <link rel="icon" type="image/svg+xml" href="/icon-dark.svg" media="(prefers-color-scheme: dark)" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />
