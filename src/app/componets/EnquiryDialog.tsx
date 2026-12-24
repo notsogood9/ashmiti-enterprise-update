@@ -38,14 +38,14 @@ export default function EnquiryDialog({
       aria-labelledby={id}
       onCancel={onClose}
       onClose={onClose}
-      className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-2xl overflow-y-auto rounded-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs"
+      className="fixed inset-0 m-auto max-h-[90dvh] w-[94vw] max-w-xl overflow-y-auto overflow-x-hidden rounded-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-xs"
     >
-      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-200 bg-white/95 backdrop-blur-sm px-5 sm:px-6 py-4">
-        <div>
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-200 bg-white/95 backdrop-blur-sm px-5 py-3.5">
+        <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-green-700">
             Ashmiti Enterprise · Vadodara
           </p>
-          <h2 id={id} className="text-lg sm:text-xl font-bold text-gray-900">
+          <h2 id={id} className="text-base sm:text-lg font-bold text-gray-900 truncate">
             {title}
           </h2>
         </div>
@@ -54,13 +54,13 @@ export default function EnquiryDialog({
           autoFocus
           onClick={onClose}
           aria-label="Close enquiry"
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition cursor-pointer"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition cursor-pointer"
         >
           ✕
         </button>
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-5">
         {open && (
           <EnquiryForm
             key={`${title}-${defaultService}-${defaultProduct}-${defaultModel}`}

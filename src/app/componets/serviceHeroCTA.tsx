@@ -19,7 +19,7 @@ export default function ServiceHeroCTA() {
         </button>
 
         <a
-          href={business.phoneHref}
+          href={business.ctaPhoneHref}
           className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-800 rounded-lg font-semibold hover:border-gray-400 transition"
         >
           Call Now

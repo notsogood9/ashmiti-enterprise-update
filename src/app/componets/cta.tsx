@@ -70,7 +70,7 @@ export default function CTA() {
               </a>
               
               <a
-                href={business.phoneHref}
+                href={business.ctaPhoneHref}
                 className="inline-flex items-center justify-center px-4 sm:px-8 py-3 sm:py-4 bg-transparent text-white font-bold rounded-lg border-2 border-white hover:bg-white/10 transition-all duration-200"
               >
                 <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

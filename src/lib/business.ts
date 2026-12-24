@@ -6,6 +6,9 @@ export const business = {
   phone: "+91 98245 41183",
   phoneHref: "tel:+919824541183",
   secondaryPhone: "+91 98245 41188",
+  ctaPhone: "+91-9898055058",
+  ctaPhoneHref: "tel:+919898055058",
+  ctaWhatsappHref: "https://wa.me/919898055058",
   email: "sales@ashmitienterprise.com",
   secondaryEmail: "info@ashmitienterprise.com",
   streetAddress: "403/A Lalita Tower, Dinesh Mill Road, Jetalpur",
@@ -28,7 +31,7 @@ export const business = {
   ],
   formEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/xovgwkeq",
   socialLinks: [
-    { name: "WhatsApp", href: "https://wa.me/919824541188" },
+    { name: "WhatsApp", href: "https://wa.me/919898055058" },
     { name: "X", href: "https://x.com/ashmitionline" },
     { name: "Facebook", href: "https://www.facebook.com/share/1CxG9TBUFA/" },
     { name: "LinkedIn", href: "https://www.linkedin.com/company/ashmiti-enterprise/" },

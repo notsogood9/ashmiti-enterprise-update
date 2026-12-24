@@ -190,7 +190,7 @@ export default function ServicesOverview() {
                   Get Quote
                 </Link>
                 <a
-                  href={business.phoneHref}
+                  href={business.ctaPhoneHref}
                   className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 transition-colors"
                 >
                   Call

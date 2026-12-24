@@ -27,7 +27,7 @@ export default function ServiceCTA() {
               Request Custom Quote
             </button>
             <a
-              href={business.phoneHref}
+              href={business.ctaPhoneHref}
               className="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:border-gray-400 transition-colors inline-flex items-center justify-center"
             >
               Call Now

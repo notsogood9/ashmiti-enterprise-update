@@ -239,7 +239,7 @@ export default function Navbar() {
           {/* Right side actions - Desktop */}
           <div className="hidden lg:flex items-center space-x-4">
             <a
-              href={business.phoneHref}
+              href={business.ctaPhoneHref}
               className="inline-flex items-center px-5 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-all duration-200 shadow-sm hover:shadow-md"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -378,7 +378,7 @@ export default function Navbar() {
             {/* Contact Section */}
             <div className="mt-4 pt-4 border-t border-gray-200">
               <a
-                href={business.phoneHref}
+                href={business.ctaPhoneHref}
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center w-full px-4 py-3 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition-colors duration-200"
               >

@@ -601,8 +601,7 @@ code, pre, kbd, samp {
 *, *::before, *::after { box-sizing: border-box; }
 fieldset, .enquiry-form .grid > * { min-width: 0; }
 a[href^="mailto:"] { overflow-wrap: anywhere; }
-.enquiry-form input:not([type="hidden"]), .enquiry-form select, .enquiry-form textarea { width: 100%; min-width: 0; border: 1px solid #d1d5db; border-radius: .5rem; padding: .75rem; }
-.enquiry-form input:not([type="hidden"]), .enquiry-form select { height: 3.25rem; }
-.enquiry-form textarea { min-height: 8rem; resize: vertical; }
-.enquiry-form .grid label { min-height: 2.75rem; display: flex; align-items: flex-end; }
-@media (max-width: 639px) { .enquiry-form .grid label { min-height: 0; } }
+.enquiry-form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), .enquiry-form select, .enquiry-form textarea { width: 100%; min-width: 0; border: 1px solid #d1d5db; border-radius: .5rem; padding: .625rem .75rem; }
+.enquiry-form input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), .enquiry-form select { height: 2.75rem; }
+.enquiry-form textarea { min-height: 4.5rem; resize: vertical; }
+.enquiry-form .grid label { min-height: 0; display: block; }

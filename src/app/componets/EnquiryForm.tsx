@@ -27,14 +27,6 @@ const SERVICE_OPTIONS = [
   "Other",
 ];
 
-const REQUIREMENT_CHIPS = [
-  "Cartridge refill",
-  "New toner",
-  "Printer rental",
-  "Refurbished hardware",
-  "Bulk order",
-];
-
 export default function EnquiryForm({
   source = "Contact",
   defaultService = "",
@@ -53,8 +45,11 @@ export default function EnquiryForm({
   const [requirement, setRequirement] = useState("");
   const [selectedService, setSelectedService] = useState(defaultService);
   const [rentalTenure, setRentalTenure] = useState("");
-  const [productName, setProductName] = useState(defaultProduct);
   const [printerModels, setPrinterModels] = useState(defaultModel);
+  const [updatesOptIn, setUpdatesOptIn] = useState(false);
+
+  const hasPreselectedProduct = Boolean(defaultProduct);
+  const hasPreselectedService = Boolean(defaultService && isProductForm);
 
   useEffect(() => {
     const refresh = () => setNow(new Date());
@@ -92,16 +87,19 @@ export default function EnquiryForm({
       setNow(new Date());
       return;
     }
-    data.set(
-      "preferredCallbackTime",
-      validDay
-        ? `${validDay}${
-            validSlot
-              ? ` ${callbackSlots.find((s) => s.value === validSlot)?.label}`
-              : " — time flexible"
-          } (IST)`
-        : "No preference"
-    );
+    if (validDay) {
+      data.set(
+        "preferredCallbackTime",
+        `${validDay}${
+          validSlot
+            ? ` ${callbackSlots.find((s) => s.value === validSlot)?.label}`
+            : " — time flexible"
+        } (IST)`
+      );
+    }
+    if (updatesOptIn) {
+      data.set("updateEmails", "Yes — occasional updates only (no daily emails)");
+    }
     pending.current = true;
     setStatus("sending");
     setMessage("");
@@ -109,7 +107,7 @@ export default function EnquiryForm({
       await submitEnquiry(business.formEndpoint, data);
       setStatus("success");
       setMessage(
-        "Your enquiry has been received. Our Vadodara team will review your requirements and get in touch shortly."
+        "Thank you! Your enquiry has been received. Our Vadodara team will get in touch shortly."
       );
       form.reset();
       setDay("");
@@ -117,8 +115,8 @@ export default function EnquiryForm({
       setRequirement("");
       setSelectedService(defaultService);
       setRentalTenure("");
-      setProductName(defaultProduct);
       setPrinterModels(defaultModel);
+      setUpdatesOptIn(false);
       window.dispatchEvent(new CustomEvent("ashmiti:enquiry-success", { detail: { source } }));
     } catch (error) {
       setStatus("error");
@@ -137,15 +135,25 @@ export default function EnquiryForm({
       action={business.formEndpoint}
       method="POST"
       onSubmit={handleSubmit}
-      className="enquiry-form space-y-5"
+      className="enquiry-form space-y-4"
     >
       <input type="hidden" name="source" value={source} />
+      {/* Pre-selected product metadata: submitted to us only, not displayed as a client-side field */}
+      {hasPreselectedProduct && (
+        <input type="hidden" name="productName" value={defaultProduct} />
+      )}
+      {hasPreselectedService && (
+        <input type="hidden" name="service" value={selectedService} />
+      )}
+      {defaultModel && (
+        <input type="hidden" name="preselectedModel" value={defaultModel} />
+      )}
       <input
         type="hidden"
         name="_subject"
         value={
-          productName
-            ? `Website enquiry: ${source} — ${productName}`
+          defaultProduct
+            ? `Website enquiry: ${source} — ${defaultProduct}`
             : `Website enquiry: ${source}`
         }
       />
@@ -177,7 +185,6 @@ export default function EnquiryForm({
                 setMessage("");
                 setSelectedService(defaultService);
                 setRentalTenure("");
-                setProductName(defaultProduct);
                 setPrinterModels(defaultModel);
               }}
             >
@@ -189,90 +196,102 @@ export default function EnquiryForm({
 
       <fieldset
         disabled={status === "sending" || status === "success"}
-        className="space-y-5 disabled:opacity-70"
+        className="space-y-4 disabled:opacity-70"
       >
-        {/* Selected Product Highlight */}
-        {(isProductForm || productName) && (
-          <div className="rounded-xl border border-green-200 bg-green-50/70 p-4">
-            <label
-              htmlFor={`${id}-product`}
-              className="block text-xs font-bold uppercase tracking-wider text-green-900 mb-1.5"
-            >
-              Selected Product
+        {/* Fast Essential Fields */}
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${id}-name`} className={labelClass}>
+              Full name *
             </label>
             <input
               className={inputClass}
-              id={`${id}-product`}
-              name="productName"
-              value={productName}
-              onChange={(e) => setProductName(e.target.value)}
-              maxLength={250}
-              placeholder="Product or cartridge name"
+              id={`${id}-name`}
+              name="name"
+              required
+              maxLength={120}
+              autoComplete="name"
+              placeholder="Your name"
             />
-            <p className="mt-1.5 text-xs text-green-800">
-              {defaultProduct
-                ? "Pre-filled from your selected item — edit anytime if needed."
-                : "Enter the product or cartridge you are enquiring about."}
-            </p>
           </div>
-        )}
-
-        {/* Section 1: Contact Details */}
-        <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-200 pb-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800">
-              1. Contact Details
-            </h3>
-            <span className="text-[11px] text-gray-500">* Required</span>
+          <div>
+            <label htmlFor={`${id}-phone`} className={labelClass}>
+              Phone number *
+            </label>
+            <input
+              className={inputClass}
+              id={`${id}-phone`}
+              name="phone"
+              type="tel"
+              required
+              minLength={7}
+              maxLength={30}
+              autoComplete="tel"
+              defaultValue={defaultPhone}
+              placeholder="+91 98980 55058"
+            />
+          </div>
+          <div className={hasPreselectedService ? "sm:col-span-2" : ""}>
+            <label htmlFor={`${id}-email`} className={labelClass}>
+              Email <span className="font-normal text-gray-400">(optional)</span>
+            </label>
+            <input
+              className={inputClass}
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              maxLength={254}
+              autoComplete="email"
+              placeholder="name@company.com"
+            />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          {!hasPreselectedService && (
             <div>
-              <label htmlFor={`${id}-name`} className={labelClass}>
-                Full name *
+              <label htmlFor={`${id}-service`} className={labelClass}>
+                Service needed
               </label>
-              <input
+              <select
                 className={inputClass}
-                id={`${id}-name`}
-                name="name"
-                required
-                maxLength={120}
-                autoComplete="name"
-                placeholder="Your full name"
-              />
+                id={`${id}-service`}
+                name="service"
+                value={selectedService}
+                onChange={(e) => setSelectedService(e.target.value)}
+              >
+                <option value="">Choose a service (optional)</option>
+                {SERVICE_OPTIONS.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
+              </select>
             </div>
-            <div>
-              <label htmlFor={`${id}-phone`} className={labelClass}>
-                Phone number *
-              </label>
-              <input
-                className={inputClass}
-                id={`${id}-phone`}
-                name="phone"
-                type="tel"
-                required
-                minLength={7}
-                maxLength={30}
-                autoComplete="tel"
-                defaultValue={defaultPhone}
-                placeholder="+91 98245 41183"
-              />
-            </div>
-            <div>
-              <label htmlFor={`${id}-email`} className={labelClass}>
-                Email address *
-              </label>
-              <input
-                className={inputClass}
-                id={`${id}-email`}
-                name="email"
-                type="email"
-                required
-                maxLength={254}
-                autoComplete="email"
-                placeholder="name@company.com"
-              />
-            </div>
+          )}
+        </div>
+
+        {/* Quick Requirement Note */}
+        <div>
+          <label htmlFor={`${id}-message`} className={labelClass}>
+            Quick note <span className="font-normal text-gray-400">(optional)</span>
+          </label>
+          <textarea
+            className={textareaClass}
+            id={`${id}-message`}
+            name="message"
+            rows={2}
+            maxLength={300}
+            value={requirement}
+            onChange={(e) => setRequirement(e.target.value)}
+            placeholder="Quantity, printer model, or delivery area — or skip and discuss on call"
+          />
+        </div>
+
+        {/* Collapsible Extra Details (for users who want to share more) */}
+        <details className="rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm">
+          <summary className="cursor-pointer select-none text-xs font-semibold text-gray-700 hover:text-green-700">
+            + Add more details (company, quantity, preferred callback time)
+          </summary>
+          <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
             <div>
               <label htmlFor={`${id}-company`} className={labelClass}>
                 Company / Office name
@@ -286,54 +305,6 @@ export default function EnquiryForm({
                 placeholder="Company or organisation"
               />
             </div>
-          </div>
-        </div>
-
-        {/* Section 2: Service & Equipment */}
-        <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:p-5 space-y-4">
-          <div className="border-b border-gray-200 pb-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800">
-              2. Service &amp; Equipment
-            </h3>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label htmlFor={`${id}-service`} className={labelClass}>
-                Service required *
-              </label>
-              <select
-                className={inputClass}
-                id={`${id}-service`}
-                name="service"
-                required
-                value={selectedService}
-                onChange={(e) => setSelectedService(e.target.value)}
-              >
-                <option value="">Choose a service</option>
-                {SERVICE_OPTIONS.map((service) => (
-                  <option key={service} value={service}>
-                    {service}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor={`${id}-models`} className={labelClass}>
-                Printer / equipment model
-              </label>
-              <input
-                className={inputClass}
-                id={`${id}-models`}
-                name="printerModels"
-                maxLength={250}
-                value={printerModels}
-                onChange={(e) => setPrinterModels(e.target.value)}
-                placeholder="e.g. HP 1020 / 12A cartridge"
-              />
-            </div>
-
             <div>
               <label htmlFor={`${id}-quantity`} className={labelClass}>
                 Quantity / monthly volume
@@ -346,7 +317,22 @@ export default function EnquiryForm({
                 placeholder="e.g. 25 cartridges / month"
               />
             </div>
-
+            {!defaultModel && (
+              <div className="sm:col-span-2">
+                <label htmlFor={`${id}-models`} className={labelClass}>
+                  Printer / equipment model
+                </label>
+                <input
+                  className={inputClass}
+                  id={`${id}-models`}
+                  name="printerModels"
+                  maxLength={250}
+                  value={printerModels}
+                  onChange={(e) => setPrinterModels(e.target.value)}
+                  placeholder="e.g. HP 1020 / 12A cartridge"
+                />
+              </div>
+            )}
             {selectedService === "Printer Rental" && (
               <div className="sm:col-span-2">
                 <label htmlFor={`${id}-tenure`} className={labelClass}>
@@ -370,136 +356,83 @@ export default function EnquiryForm({
                 </select>
               </div>
             )}
-          </div>
-        </div>
-
-        {/* Section 3: Callback & Requirement (Optional) */}
-        <div className="rounded-xl border border-gray-200 bg-gray-50/60 p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-200 pb-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800">
-              3. Callback &amp; Notes
-            </h3>
-            <span className="text-[11px] text-gray-500">Optional</span>
-          </div>
-
-          <fieldset className="space-y-2.5">
-            <legend className="text-xs font-semibold text-gray-700">
-              Preferred callback time (IST)
-            </legend>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor={`${id}-day`} className={labelClass}>
-                  Day
-                </label>
-                <select
-                  id={`${id}-day`}
-                  name="callbackDay"
-                  className={inputClass}
-                  value={validDay}
-                  onChange={(e) => {
-                    setDay(e.target.value);
-                    setSlot("");
-                    setNow(new Date());
-                  }}
-                >
-                  <option value="">No preference</option>
-                  {days.map((d) => (
-                    <option key={d.value} value={d.value}>
-                      {d.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label htmlFor={`${id}-slot`} className={labelClass}>
-                  Time slot
-                </label>
-                <select
-                  id={`${id}-slot`}
-                  name="callbackSlot"
-                  className={inputClass}
-                  value={validSlot}
-                  disabled={!validDay}
-                  onChange={(e) => setSlot(e.target.value)}
-                >
-                  <option value="">Any available time</option>
-                  {callbackSlots.map((s) => (
-                    <option
-                      key={s.value}
-                      value={s.value}
-                      disabled={!now || !callbackValid(validDay, s.value, now)}
-                    >
-                      {s.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label htmlFor={`${id}-day`} className={labelClass}>
+                Callback day (IST)
+              </label>
+              <select
+                id={`${id}-day`}
+                name="callbackDay"
+                className={inputClass}
+                value={validDay}
+                onChange={(e) => {
+                  setDay(e.target.value);
+                  setSlot("");
+                  setNow(new Date());
+                }}
+              >
+                <option value="">No preference</option>
+                {days.map((d) => (
+                  <option key={d.value} value={d.value}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
             </div>
-            <p className="text-xs text-gray-500">
-              Mon–Sat, 10 AM–6 PM IST (Sunday closed). Callback preferences are subject to confirmation.
-            </p>
-            {validDay && now && !callbackSlots.some((s) => callbackValid(validDay, s.value, now)) && (
-              <p role="status" className="text-xs font-medium text-amber-800">
-                No slots remain on this day. Choose another day or leave the time flexible.
-              </p>
-            )}
-          </fieldset>
-
-          <div>
-            <label htmlFor={`${id}-message`} className={labelClass}>
-              Requirement details
-            </label>
-            <div
-              className="flex flex-wrap gap-1.5 mb-2.5"
-              role="group"
-              aria-label="Requirement suggestions"
-            >
-              {REQUIREMENT_CHIPS.map((chip) => (
-                <button
-                  type="button"
-                  key={chip}
-                  disabled={(requirement ? requirement.length + 2 : 0) + chip.length > 300}
-                  className="rounded-full border border-gray-300 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-green-600 hover:bg-green-50 hover:text-green-800 transition disabled:opacity-45 cursor-pointer"
-                  onClick={() =>
-                    setRequirement((current) => (current ? `${current}; ${chip}` : chip))
-                  }
-                >
-                  + {chip}
-                </button>
-              ))}
-            </div>
-            <textarea
-              className={textareaClass}
-              id={`${id}-message`}
-              name="message"
-              rows={3}
-              maxLength={300}
-              value={requirement}
-              onChange={(e) => setRequirement(e.target.value)}
-              aria-describedby={`${id}-helper ${id}-count`}
-              placeholder="Share model, cartridge number, quantity, delivery area, or rental duration"
-            />
-            <div className="mt-1 flex flex-wrap justify-between gap-2 text-xs text-gray-500">
-              <span id={`${id}-helper`}>Skip this if you&apos;d rather discuss on the call.</span>
-              <span id={`${id}-count`}>{requirement.length}/300</span>
+            <div>
+              <label htmlFor={`${id}-slot`} className={labelClass}>
+                Time slot
+              </label>
+              <select
+                id={`${id}-slot`}
+                name="callbackSlot"
+                className={inputClass}
+                value={validSlot}
+                disabled={!validDay}
+                onChange={(e) => setSlot(e.target.value)}
+              >
+                <option value="">Any available time</option>
+                {callbackSlots.map((s) => (
+                  <option
+                    key={s.value}
+                    value={s.value}
+                    disabled={!now || !callbackValid(validDay, s.value, now)}
+                  >
+                    {s.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
-        </div>
+        </details>
 
-        {/* Submit & Privacy Note */}
-        <div className="space-y-3">
+        {/* Occasional Updates Opt-in */}
+        <label className="flex items-start gap-2.5 text-xs text-gray-600 cursor-pointer min-w-0">
+          <input
+            type="checkbox"
+            checked={updatesOptIn}
+            onChange={(e) => setUpdatesOptIn(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-green-600 accent-green-600"
+          />
+          <span className="min-w-0 flex-1 leading-relaxed">
+            Send me occasional product &amp; offer updates by email <strong className="font-medium text-gray-700">(no daily emails)</strong>.
+          </span>
+        </label>
+
+        {/* Submit */}
+        <div className="space-y-2">
           <button
             type="submit"
-            className="w-full rounded-xl bg-green-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-green-700 transition cursor-pointer disabled:opacity-60"
+            className="w-full rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-green-700 transition cursor-pointer disabled:opacity-60"
           >
             {status === "sending"
-              ? "Sending enquiry…"
+              ? "Sending…"
               : status === "success"
                 ? "Enquiry received"
-                : "Send Enquiry"}
+                : "Get Quick Response"}
           </button>
-          <p className="text-xs text-gray-500 text-center">
-            Sent securely via our enquiry service. Do not include passwords or payment details.
+          <p className="text-[11px] text-gray-500 text-center">
+            Takes under 20 seconds · No spam, no daily emails.
           </p>
         </div>
       </fieldset>
@@ -507,8 +440,8 @@ export default function EnquiryForm({
       {/* Quick Direct Contact Footer */}
       <div className="pt-3 border-t border-gray-200 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs sm:text-sm text-gray-600">
         <span>Prefer talking directly?</span>
-        <a href={business.phoneHref} className="font-semibold text-green-700 hover:underline">
-          Call {business.phone}
+        <a href={business.ctaPhoneHref} className="font-semibold text-green-700 hover:underline">
+          Call {business.ctaPhone}
         </a>
         <span className="text-gray-300">|</span>
         <a href={`mailto:${business.email}`} className="font-semibold text-green-700 hover:underline">

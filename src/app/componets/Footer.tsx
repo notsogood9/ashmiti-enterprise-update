@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { business, mapUrl, reviewUrl } from "@/lib/business";
 import SocialLinks from "./SocialLinks";
+import { LatestUpdatesButton, WhatsAppChatButton } from "./QuickInfoPopup";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -151,7 +152,16 @@ export default function Footer() {
 
           {/* 4. NEWSLETTER & SUPPORT */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
-             <div className="mb-8"><h3 className="text-lg font-bold mb-3">Need a quotation?</h3><p className="text-sm text-gray-400 mb-4">Share your printer model, quantity and location.</p><Link href="/contact" className="inline-block rounded-lg bg-green-700 px-5 py-3 text-white">Send an enquiry</Link></div>
+             <div className="mb-6">
+               <h3 className="text-lg font-bold mb-3">Need a quotation?</h3>
+               <p className="text-sm text-gray-400 mb-4">Share your printer model, quantity and location.</p>
+               <div className="flex flex-wrap gap-2.5">
+                 <Link href="/contact" className="inline-block rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-600 transition-colors">Send an enquiry</Link>
+                 <LatestUpdatesButton mode="updates" label="Latest Updates" />
+                 <WhatsAppChatButton label="WhatsApp" />
+               </div>
+               <p className="mt-2 text-xs text-gray-400">Occasional product &amp; offer emails only — no daily emails.</p>
+             </div>
             {/* Support Links */}
             <div>
                  <h4 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-3">Support</h4>

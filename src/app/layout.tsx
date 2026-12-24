@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./componets/Navbar";
 import Footer from "./componets/Footer";
+import QuickInfoPopup from "./componets/QuickInfoPopup";
 import { business, mapUrl } from "@/lib/business";
 import { absoluteUrl, jsonLd, siteUrl } from "@/lib/seo";
 const poppins = localFont({
@@ -164,6 +165,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en-IN"><body className={`${poppins.variable} antialiased`}>
     <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:p-3 focus:text-green-800">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
-    <Navbar /><main id="main-content" tabIndex={-1}>{children}</main><Footer />
+    <Navbar /><main id="main-content" tabIndex={-1}>{children}</main><Footer /><QuickInfoPopup />
   </body></html>;
 }

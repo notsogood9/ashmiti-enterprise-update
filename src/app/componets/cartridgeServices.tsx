@@ -441,7 +441,7 @@ export default function CartridgeServices() {
                                 <button type="button" onClick={() => openProductModal(selection)} className="flex-1 bg-blue-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer">
                                   Buy Now
                                 </button>
-                                <a href={business.phoneHref} className="flex-1 bg-green-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-green-700 transition-colors text-center flex items-center justify-center">
+                                <a href={business.ctaPhoneHref} className="flex-1 bg-green-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-green-700 transition-colors text-center flex items-center justify-center">
                                   Call
                                 </a>
                               </div>
