@@ -14,7 +14,7 @@ export default function AddressLocation() {
         </div>
 
         {/* Address Information */}
-        <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-lg p-8 border border-green-200">
+        <div className="bg-[#f8f9f8] rounded-2xl p-6 sm:p-8 border border-gray-200">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Address */}
             <div>
