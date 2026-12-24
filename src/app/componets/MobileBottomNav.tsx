@@ -1,10 +1,43 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ChevronUp } from "lucide-react";
 
-const navItems = [
+const SOLUTION_OPTIONS = [
+  {
+    href: "/services/remanufactured-cartridge",
+    name: "Ashmiti Remanufactured Cartridge",
+    shortDesc: "In-house 2.5x laser toner rebuilding & exchange",
+  },
+  {
+    href: "/services/printer-it-equipment",
+    name: "Printers, IT Equipment & Accessories",
+    shortDesc: "Commercial printers, copiers & monthly rentals",
+  },
+  {
+    href: "/services/refurbished-products",
+    name: "Refurbished Products",
+    shortDesc: "Tested business laptops, desktops & printers",
+  },
+  {
+    href: "/services/printer-amc",
+    name: "AMC Services",
+    shortDesc: "Preventive maintenance & on-site Vadodara repair",
+  },
+] as const;
+
+type NavItem = {
+  href: string;
+  label: string;
+  hasSolutionsMenu?: boolean;
+  match: (p: string) => boolean;
+  icon: React.ReactNode;
+};
+
+const navItems: NavItem[] = [
   {
     href: "/",
     label: "Home",
@@ -23,6 +56,7 @@ const navItems = [
   {
     href: "/services",
     label: "Solutions",
+    hasSolutionsMenu: true,
     match: (p: string) => p === "/services" || p.startsWith("/services/"),
     icon: (
       <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -99,41 +133,188 @@ const navItems = [
 
 export default function MobileBottomNav() {
   const pathname = usePathname() || "/";
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const solutionsTriggerRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const isSolutionsOpen = openForPath === pathname;
+
+  useEffect(() => {
+    if (!isSolutionsOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenForPath(null);
+        solutionsTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isSolutionsOpen]);
+
+  const closeSolutions = () => setOpenForPath(null);
+
+  const toggleSolutions = () => {
+    setOpenForPath((prev) => (prev === pathname ? null : pathname));
+  };
 
   return (
-    <nav
-      aria-label="Mobile bottom navigation"
-      className="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 border-t pb-[env(safe-area-inset-bottom)]"
-    >
-      <ul className="grid grid-cols-6 h-16 max-w-screen-sm mx-auto px-0.5">
-        {navItems.map((item) => {
-          const isActive = item.match(pathname);
-          return (
-            <li key={item.href} className="min-w-0">
-              <Link
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`relative flex flex-col items-center justify-center h-full gap-1 px-0.5 transition-colors ${
-                  isActive
-                    ? "text-[var(--accent-text)] font-semibold"
-                    : "text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
-                }`}
+    <>
+      {/* Tap-outside backdrop when Solutions options are open */}
+      <AnimatePresence>
+        {isSolutionsOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.01 : 0.18 }}
+            aria-hidden="true"
+            onClick={closeSolutions}
+            className="md:hidden fixed inset-0 z-[44] bg-black/15 backdrop-blur-[1px]"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Floating Bottom Navigation Wrapper */}
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-[45] pointer-events-none px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="relative mx-auto max-w-md pointer-events-auto">
+          {/* Floating Solutions Options Menu */}
+          <AnimatePresence>
+            {isSolutionsOpen && (
+              <motion.div
+                id="mobile-bottom-solutions-menu"
+                role="region"
+                aria-label="Solutions options"
+                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12, scale: prefersReducedMotion ? 1 : 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.97 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.01 : 0.22,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="mobile-bottom-solutions absolute bottom-full inset-x-0 mb-2.5 rounded-2xl border p-2 origin-bottom"
               >
-                {isActive && (
-                  <span
-                    className="absolute top-0 inset-x-3 h-[2.5px] rounded-b-full bg-[var(--accent)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="shrink-0">{item.icon}</span>
-                <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
-                  {item.label}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                <div className="flex items-center justify-between px-2.5 pt-1 pb-2 border-b border-[var(--border-subtle)]/70">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
+                    Solutions
+                  </span>
+                  <Link
+                    href="/services"
+                    onClick={closeSolutions}
+                    aria-current={pathname === "/services" ? "page" : undefined}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] hover:underline"
+                  >
+                    <span>All Solutions</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <ul className="mt-1.5 space-y-1">
+                  {SOLUTION_OPTIONS.map((option) => {
+                    const isOptionActive = pathname === option.href;
+                    return (
+                      <li key={option.href}>
+                        <Link
+                          href={option.href}
+                          onClick={closeSolutions}
+                          aria-current={isOptionActive ? "page" : undefined}
+                          className={`group flex items-start justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                            isOptionActive
+                              ? "bg-[var(--accent-soft)] text-[var(--accent-text)]"
+                              : "mobile-bottom-item-hover text-[var(--foreground)]"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="text-[13px] font-semibold leading-snug">
+                              {option.name}
+                            </div>
+                            <div className="text-[11px] text-[var(--foreground-muted)] mt-0.5 leading-snug">
+                              {option.shortDesc}
+                            </div>
+                          </div>
+                          <ArrowUpRight
+                            className={`h-4 w-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                              isOptionActive
+                                ? "text-[var(--accent-text)]"
+                                : "text-[var(--foreground-muted)]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Floating Glassmorphic Pill Navbar */}
+          <nav
+            aria-label="Mobile bottom navigation"
+            className="mobile-bottom-nav rounded-[22px] border p-1.5"
+          >
+            <ul className="grid grid-cols-6 gap-0.5 h-[54px]">
+              {navItems.map((item) => {
+                const isActive = item.match(pathname);
+
+                if (item.hasSolutionsMenu) {
+                  const highlighted = isActive || isSolutionsOpen;
+                  return (
+                    <li key={item.href} className="min-w-0">
+                      <button
+                        ref={solutionsTriggerRef}
+                        type="button"
+                        onClick={toggleSolutions}
+                        aria-expanded={isSolutionsOpen}
+                        aria-controls="mobile-bottom-solutions-menu"
+                        aria-haspopup="true"
+                        className={`relative flex flex-col items-center justify-center w-full h-full gap-1 px-0.5 rounded-2xl transition-all cursor-pointer ${
+                          highlighted
+                            ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
+                            : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
+                        }`}
+                      >
+                        <span className="relative shrink-0">
+                          {item.icon}
+                          <ChevronUp
+                            className={`absolute -top-1 -right-2 h-2.5 w-2.5 transition-transform duration-200 ${
+                              isSolutionsOpen ? "rotate-180" : "rotate-0"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
+                          {item.label}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={item.href} className="min-w-0">
+                    <Link
+                      href={item.href}
+                      onClick={closeSolutions}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`relative flex flex-col items-center justify-center h-full gap-1 px-0.5 rounded-2xl transition-all ${
+                        isActive
+                          ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
+                          : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
+                      }`}
+                    >
+                      <span className="shrink-0">{item.icon}</span>
+                      <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
+                        {item.label}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </>
   );
 }

@@ -134,14 +134,14 @@ export default function Hero() {
                 alt={slide.alt}
                 fill
                 priority={index === 0}
-                className="object-cover object-center saturate-[1.18] contrast-[1.06] brightness-[1.05] sm:saturate-100 sm:contrast-100 sm:brightness-100"
+                className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
                 sizes="100vw"
                 quality={85}
               />
             </div>
-            {/* Layered editorial shading (lighter on mobile for vibrant imagery, unchanged on sm+) */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/75 via-gray-950/35 to-gray-950/15 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/45 via-gray-950/15 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
+            {/* Layered editorial shading (softly dimmed on mobile for calm readability, unchanged on sm+) */}
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/88 via-gray-950/55 to-gray-950/35 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/68 via-gray-950/30 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
           </div>
         ))}
       </div>
