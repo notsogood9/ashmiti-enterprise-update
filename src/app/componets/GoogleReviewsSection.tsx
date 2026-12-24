@@ -140,13 +140,13 @@ export default function GoogleReviewsSection() {
           </div>
         </div>
 
-        {/* Structured Compact Review Grid */}
+        {/* Structured Compact Review Grid (2 per row on mobile, 3 on desktop) */}
         {gbpReviews.length > 0 && (
-          <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="mt-5 sm:mt-6 grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
             {gbpReviews.map((review) => (
               <article
                 key={`${review.author}-${review.date ?? ""}`}
-                className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 sm:px-3.5 sm:py-3 flex flex-col justify-between min-w-0"
+                className="rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 sm:px-3.5 sm:py-3 flex flex-col justify-between min-w-0"
               >
                 <div>
                   <div
@@ -164,14 +164,14 @@ export default function GoogleReviewsSection() {
                       </svg>
                     ))}
                   </div>
-                  <p className="text-[13px] sm:text-sm text-gray-700 leading-snug">
+                  <p className="text-xs sm:text-sm text-gray-700 leading-snug">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
+                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-1 text-[11px] sm:text-xs">
                   <span className="font-medium text-gray-950 truncate">{review.author}</span>
-                  {review.role && <span className="text-gray-500 shrink-0 text-[11px]">{review.role}</span>}
+                  {review.role && <span className="hidden sm:inline text-gray-500 shrink-0 text-[11px]">{review.role}</span>}
                 </div>
               </article>
             ))}
