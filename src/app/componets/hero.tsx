@@ -113,13 +113,13 @@ export default function Hero() {
     <section
       data-hero-section
       aria-label="Featured services"
-      className="relative w-full sm:min-h-[680px] lg:min-h-[760px] flex flex-col sm:justify-end overflow-hidden bg-gray-950 touch-pan-y"
+      className="relative w-full min-h-[24rem] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
-      {/* Mobile: full-width 3:2 end-to-end uncropped photograph; Desktop (sm+): full-bleed background */}
-      <div className="relative w-full aspect-[3/2] mt-16 sm:mt-0 sm:aspect-auto sm:absolute sm:inset-0 z-0 select-none bg-gray-950">
+      {/* Visually stable full-bleed 3:2 photography background */}
+      <div className="absolute inset-0 z-0 select-none">
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
@@ -128,24 +128,26 @@ export default function Hero() {
               index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={index === 0}
-              className="object-contain sm:object-cover object-center"
-              sizes="100vw"
-              quality={85}
-            />
-            {/* Seamless bottom fade on mobile; layered editorial shading on tablet/desktop */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/20 to-transparent sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
-            <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent" />
+            <div className="relative h-full w-full aspect-[3/2] min-h-full">
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={index === 0}
+                className="object-cover object-center"
+                sizes="100vw"
+                quality={85}
+              />
+            </div>
+            {/* Layered editorial shading for both light and dark modes */}
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/92 via-gray-950/60 to-gray-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent" />
           </div>
         ))}
       </div>
 
-      {/* Editorial content: sits cleanly below the full 3:2 image on mobile, bottom-left overlay on sm+ */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-28 sm:pb-16">
+      {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-28 sm:pb-16">
         <div key={activeSlide.id} className="max-w-2xl text-left">
           <motion.p
             initial={revealInitial}
