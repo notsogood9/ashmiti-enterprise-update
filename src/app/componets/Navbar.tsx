@@ -388,11 +388,6 @@ export default function Navbar() {
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Get Support</span>
               </a>
-
-              <WhatsAppChatButton
-                iconOnly
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
-              />
             </div>
 
             {/* Mobile Right Controls: Night Mode Switch + Tablet Hamburger + WhatsApp at corner */}
@@ -463,7 +458,7 @@ export default function Navbar() {
 
               <WhatsAppChatButton
                 iconOnly
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
+                className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
               />
             </div>
           </div>
