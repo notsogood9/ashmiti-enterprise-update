@@ -214,7 +214,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-gray-700 px-5 py-6 text-center text-sm text-gray-300"><strong>Visiting and support hours: </strong>{business.hoursNote}</div>
       {/* === BOTTOM BAR === */}
-      <div className="bg-black py-6 border-t border-gray-800">
+      <div className="bg-black pt-6 pb-24 md:pb-6 border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row justify-between items-center gap-4">
           
           {/* Copyright */}

@@ -144,7 +144,7 @@ export default function QuickInfoPopup() {
   return (
     <>
       {/* Floating Spherical WhatsApp & Bell Triggers */}
-      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3">
+      <div className="fixed bottom-20 right-4 md:bottom-5 md:right-5 z-40 flex items-center gap-3">
         <WhatsAppChatButton
           iconOnly
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"

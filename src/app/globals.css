@@ -61,6 +61,21 @@ html.dark .client-logo-box {
   border-color: rgba(147, 197, 253, 0.28) !important;
 }
 
+/* Mobile fixed bottom navigation bar */
+.mobile-bottom-nav {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--border-subtle);
+  box-shadow: 0 -4px 18px -6px rgba(15, 23, 42, 0.12);
+}
+
+html.dark .mobile-bottom-nav {
+  background-color: rgba(15, 22, 37, 0.92);
+  border-color: rgba(147, 197, 253, 0.18);
+  box-shadow: 0 -6px 22px -6px rgba(0, 0, 0, 0.55);
+}
+
 /* Light/dark footer logo swap (green+white in light mode, blue+white in dark mode) */
 .logo-dark {
   display: none;
