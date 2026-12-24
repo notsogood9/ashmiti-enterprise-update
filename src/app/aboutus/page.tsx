@@ -1,4 +1,4 @@
-import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl, jsonLd, pageMetadata } from '@/lib/seo';
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -53,9 +53,22 @@ const facilityPhotos = [
   },
 ];
 
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name: "About Us", item: absoluteUrl("/aboutus") },
+  ],
+};
+
 function AboutUs() {
   return (
     <div className='w-full overflow-x-hidden'>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(aboutSchema) }}
+      />
       <AboutHero />
 
       {/* Credentials Strip */}

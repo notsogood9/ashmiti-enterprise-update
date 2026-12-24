@@ -41,7 +41,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
         </ul>}
       </section>
     ))}</div>
-    <aside className="bg-green-50 rounded-xl p-6 my-10"><h2 className="mb-3">Discuss your office requirements</h2><p className="text-gray-700 mb-4">Share your equipment model, location and requirements with our team.</p><div className="flex flex-wrap gap-5"><Link href={post.service} className="text-emerald-800 underline">Explore the related service</Link><Link href="/contact" className="text-emerald-800 underline">Send an enquiry</Link></div></aside>
+    <aside className="bg-green-50 rounded-xl p-6 my-10"><h2 className="mb-3">Discuss your office requirements</h2><p className="text-gray-700 mb-4">Share your <strong className="font-medium text-gray-900">printer model, cartridge code, and Vadodara location</strong> with our team for a tailored quotation.</p><div className="flex flex-wrap gap-5"><Link href={post.service} className="text-emerald-800 underline">Explore the related service</Link><Link href="/contact" className="text-emerald-800 underline">Send an enquiry</Link></div></aside>
     <nav aria-label="Related guides" className="mb-8">
       <h2 className="mb-3">Related printer guides</h2>
       <ul className="space-y-3">

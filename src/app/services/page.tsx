@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import ServiceHero from "../componets/serviceHero";
@@ -27,9 +27,22 @@ const bulkHighlights = [
   },
 ];
 
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: absoluteUrl("/services") },
+  ],
+};
+
 function OurOfferingsPage() {
   return (
     <div className="overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(servicesSchema) }}
+      />
       <ServiceHero />
       <ServicesOverview />
 

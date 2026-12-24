@@ -32,6 +32,18 @@ const faqs = [
     q: "How do I report a printer problem?",
     a: "Send the model, serial number if available, exact error message and a description of the issue. Keep a sample print or photo where relevant, and tell us your location.",
   },
+  {
+    q: "Which toner cartridge models do you support in Vadodara?",
+    a: "We supply and refill popular office laser toner cartridges including HP 12A, 88A, 78A, 05A, 36A, Canon 303, 325, 337, Brother TN-2365, and Samsung MLT series. Share your exact printer model so our team can confirm compatibility and stock.",
+  },
+  {
+    q: "Do you provide GST invoices for corporate, school, and GIDC orders?",
+    a: "Yes. Ashmiti Enterprise is a GST-registered, MSME (Udyam), and GeM-registered enterprise in Vadodara. All B2B cartridge supplies, printer rentals, AMC plans, and IT equipment orders include compliant GST invoicing.",
+  },
+  {
+    q: "Can offices rent laptops and desktop computers along with printers?",
+    a: "Yes. Share the number of systems needed, required processor/RAM configuration, software setup preferences, and rental duration. We prepare a combined quotation for laptops, desktops, and commercial printers.",
+  },
 ];
 
 const faqSchema = {
@@ -71,9 +83,12 @@ export default function Page() {
         <span aria-current="page" className="text-gray-900 font-medium">Support FAQs</span>
       </nav>
       <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Support · Vadodara</p>
-      <h1 className="font-heading font-normal mb-8 text-gray-950">
+      <h1 className="font-heading font-normal mb-4 text-gray-950">
         Printer and IT service FAQs
       </h1>
+      <p className="text-gray-600 mb-8 leading-relaxed">
+        Common questions about <strong className="font-medium text-gray-800">toner cartridge refilling, printer rentals, AMC support, and refurbished IT equipment</strong> in <strong className="font-medium text-gray-800">Vadodara</strong>.
+      </p>
       <div className="space-y-4">
         {faqs.map((item) => (
           <section key={item.q} className="rounded-xl border border-gray-200 bg-white p-5">

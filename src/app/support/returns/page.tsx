@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Returns & Exchange Enquiries",
@@ -7,35 +7,55 @@ export const metadata = pageMetadata(
   "/support/returns"
 );
 
+const returnsSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Returns & Exchange", item: absoluteUrl("/support/returns") },
+  ],
+};
+
 const sections = [
   {
     title: "Contact us about the item",
-    body: "If an item appears damaged, incorrect or unsuitable, contact us with your invoice reference, delivery date, product model and a description of the concern. Include photographs where useful.",
+    body: "If a supplied printer, computer, spare part, or compatible toner cartridge arrives damaged, incorrect, or unsuitable for your printer model, contact our Vadodara desk with your GST invoice number, delivery date, exact model or cartridge code, and a brief note describing the concern. Attaching a clear photograph of the package label or a sample test print helps our technicians assess the request faster.",
   },
   {
-    title: "Confirm the applicable terms",
-    body: "Return, replacement and exchange arrangements depend on the order and applicable terms. Ask the team to confirm the process for your specific item; this page does not promise a universal return period or automatic refund.",
+    title: "Confirm the applicable order terms",
+    body: "Return, replacement, and exchange arrangements depend on the specific product category, supplier policy, and written terms agreed on your quotation or invoice. Because commercial IT hardware, sealed OEM consumables, and custom-configured office systems follow different handling rules, please ask our team to confirm the exact process for your order. This page provides enquiry guidance and does not promise a universal return period or automatic refund.",
   },
   {
-    title: "Before sending equipment back",
-    body: "Contact the team to confirm the destination and handling instructions. Keep the packaging and accessories available. Avoid sending equipment to an unconfirmed address.",
+    title: "Before sending equipment or cartridges back",
+    body: "Always confirm the return destination, pickup schedule, and handling instructions with our Jetalpur, Vadodara office before dispatching any hardware or supplies. Keep the original box, protective foam, power cables, and accessories together. For toner cartridges, seal the unit in its protective bag to prevent powder leakage during transit, and avoid shipping equipment to an unconfirmed address.",
   },
   {
-    title: "Cartridge exchange enquiries",
-    body: "An empty-cartridge exchange is a separate service arrangement. Confirm the cartridge model, condition requirements, quantities and collection or delivery arrangements before proceeding.",
+    title: "Empty-cartridge exchange enquiries",
+    body: "An empty-cartridge exchange is a separate commercial service arrangement for offices using HP, Canon, Brother, or Samsung laser printers. Share your cartridge codes (such as 12A, 88A, 78A, or 337), shell condition, and approximate quantities so our team can confirm eligibility, inspection steps, and local pickup or delivery across Vadodara and nearby GIDC estates.",
+  },
+  {
+    title: "Inspection and follow-up timeline",
+    body: "Once an item is received at our Vadodara service desk, our technicians verify the serial number, physical condition, and reported fault against the invoice record. We share the inspection outcome and next steps—such as replacement, adjustment, or technical servicing—during regular working hours (Monday to Saturday, 10:00 AM to 6:00 PM IST).",
   },
 ];
 
 export default function Page() {
   return (
     <div className="max-w-4xl mx-auto pt-24 sm:pt-28 pb-14 px-5 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(returnsSchema) }}
+      />
       <nav className="text-xs sm:text-sm mb-6 text-gray-500 flex items-center gap-2" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
         <span className="text-gray-300">/</span>
         <span aria-current="page" className="text-gray-900 font-medium">Returns &amp; Exchange</span>
       </nav>
       <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Support · Vadodara</p>
-      <h1 className="font-heading font-normal mb-8 text-gray-950">Returns and exchange enquiries</h1>
+      <h1 className="font-heading font-normal mb-4 text-gray-950">Returns and exchange enquiries</h1>
+      <p className="text-gray-600 mb-8 leading-relaxed">
+        Guidance for <strong className="font-medium text-gray-800">returns, replacements, and empty-cartridge exchange</strong> enquiries at Ashmiti Enterprise in <strong className="font-medium text-gray-800">Vadodara</strong>.
+      </p>
       <div className="space-y-4">
         {sections.map((item) => (
           <section key={item.title} className="rounded-xl border border-gray-200 bg-white p-5">
