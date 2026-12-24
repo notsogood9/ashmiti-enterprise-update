@@ -16,7 +16,7 @@ type OfferingCard = {
 const offerings: OfferingCard[] = [
   {
     badge: "In-House Facility",
-    title: "Ashmiti Remanufactured Cartridge",
+    title: "Compatible Cartridge",
     summary:
       "Fully rebuilt laser toner cartridges for HP, Canon, Brother, and Samsung office printers — print-tested before dispatch.",
     options: [
@@ -133,9 +133,9 @@ export default function ServicesOverview() {
 
               {/* Options */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
                   Available Options
-                </h4>
+                </p>
                 <ul className="space-y-1.5 text-sm text-gray-700">
                   {item.options.map((opt) => (
                     <li key={opt} className="flex items-start gap-2">
@@ -148,9 +148,9 @@ export default function ServicesOverview() {
 
               {/* Benefits */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
                   Key Benefits
-                </h4>
+                </p>
                 <ul className="space-y-1.5 text-sm text-gray-700">
                   {item.benefits.map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2">

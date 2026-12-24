@@ -530,7 +530,7 @@ export default function PrinterServices() {
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">{item.category}</h3>
+                  <h3 className="text-xl font-bold text-gray-900">{item.category} — {item.range}</h3>
                   <span className={`inline-block mt-2 px-3 py-1 rounded-full text-sm font-medium ${
                     item.range === "Premium Range"
                       ? "bg-green-600 text-white"

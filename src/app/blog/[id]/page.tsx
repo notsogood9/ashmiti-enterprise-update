@@ -10,8 +10,14 @@ export function generateStaticParams() { return blogPosts.map(post => ({ id: pos
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params; const post = findPost(id);
   if (!post) return { title: "Guide not found", robots: { index: false, follow: false } };
-  const metadata = pageMetadata(post.title, post.excerpt, `/blog/${post.id}`);
-  return { ...metadata, openGraph: { ...metadata.openGraph, type: "article", publishedTime: post.publishedDate, modifiedTime: post.modifiedDate, images: [{ url: absoluteUrl(post.image), alt: post.title }] }, twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [absoluteUrl(post.image)] } };
+  const seoTitle = post.title.length > 58 ? `${post.title.slice(0, 57).trimEnd()}…` : post.title;
+  const metadata = pageMetadata(seoTitle, post.excerpt, `/blog/${post.id}`);
+  return {
+    ...metadata,
+    title: post.title.length > 38 ? { absolute: seoTitle } : seoTitle,
+    openGraph: { ...metadata.openGraph, type: "article", publishedTime: post.publishedDate, modifiedTime: post.modifiedDate, images: [{ url: absoluteUrl(post.image), width: 1200, height: 630, alt: post.title }] },
+    twitter: { card: "summary_large_image", title: seoTitle, description: post.excerpt, images: [absoluteUrl(post.image)] },
+  };
 }
 export default async function BlogPostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params; const post = findPost(id); if (!post) notFound();
