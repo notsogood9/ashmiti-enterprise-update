@@ -43,7 +43,7 @@ export default function AshmitiRemanufacturedCartridge() {
 }
 
 export const metadata = pageMetadata(
-  "Remanufactured Toner Cartridges in Vadodara",
-  "Remanufactured laser toner cartridges and cartridge refilling for HP, Canon, Brother and Samsung office printers in Vadodara. Check compatibility and request a quotation.",
+  "Toner Cartridge Refilling in Vadodara",
+  "Remanufactured laser toner cartridges and refilling for HP 12A, 88A, 78A, Canon & Brother printers in Vadodara. Check compatibility and get a quote.",
   "/services/remanufactured-cartridge"
 );

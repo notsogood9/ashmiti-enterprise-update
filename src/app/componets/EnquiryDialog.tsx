@@ -45,9 +45,9 @@ export default function EnquiryDialog({
           <p className="text-[11px] font-semibold uppercase tracking-wider text-green-700">
             Ashmiti Enterprise · Vadodara
           </p>
-          <h2 id={id} className="text-base sm:text-lg font-bold text-gray-900 truncate">
+          <p id={id} className="font-heading text-base sm:text-lg font-normal text-gray-900 truncate">
             {title}
-          </h2>
+          </p>
         </div>
         <button
           type="button"

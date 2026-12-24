@@ -22,10 +22,13 @@ const STATIC_ROUTES: Array<{
   { path: "/support/returns", changeFrequency: "yearly", priority: 0.6 },
 ];
 
+const SITE_LAST_MODIFIED = "2026-12-24";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_ROUTES.map(({ path, changeFrequency, priority }) => ({
       url: absoluteUrl(path),
+      lastModified: SITE_LAST_MODIFIED,
       changeFrequency,
       priority,
     })),

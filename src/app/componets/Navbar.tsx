@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Phone, ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { business } from "@/lib/business";
 import { WhatsAppChatButton } from "./QuickInfoPopup";
@@ -70,7 +69,6 @@ export default function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
   const wasOpenRef = useRef(false);
-  const prefersReducedMotion = useReducedMotion();
 
   const isHomePage = pathname === "/";
 
@@ -180,12 +178,6 @@ export default function Navbar() {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname?.startsWith(`${href}/`);
   };
-
-  // Animation timings (500ms overlay fade, 60ms link stagger)
-  const overlayDuration = prefersReducedMotion ? 0.01 : 0.5;
-  const itemDuration = prefersReducedMotion ? 0.01 : 0.42;
-  const staggerStep = prefersReducedMotion ? 0 : 0.06;
-  const initialDelay = prefersReducedMotion ? 0 : 0.1;
 
   const isOverHero = isHomePage && !isPastHero && !isOpen;
   const logoSrc = isDark
@@ -466,169 +458,138 @@ export default function Navbar() {
       </header>
 
       {/* Full-Screen Mobile Navigation Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-navigation-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile Navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: overlayDuration, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-white flex flex-col pt-16"
-          >
-            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-7 flex flex-col justify-between">
-              {/* Primary Links with 60ms stagger */}
-              <nav aria-label="Mobile primary links" className="space-y-1">
-                {NAV_LINKS.map((link, index) => {
-                  const active = isRouteActive(link.href);
-                  const isFirst = index === 0;
+      {isOpen && (
+        <div
+          id="mobile-navigation-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="overlay-fade-in lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-white flex flex-col pt-16"
+        >
+          <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-7 flex flex-col justify-between">
+            {/* Primary Links with 60ms stagger */}
+            <nav aria-label="Mobile primary links" className="space-y-1">
+              {NAV_LINKS.map((link, index) => {
+                const active = isRouteActive(link.href);
+                const isFirst = index === 0;
 
-                  return (
-                    <motion.div
-                      key={link.href}
-                      initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-                      transition={{
-                        duration: itemDuration,
-                        delay: initialDelay + index * staggerStep,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="border-b border-gray-100 last:border-b-0"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <Link
-                          ref={isFirst ? firstMenuLinkRef : undefined}
-                          href={link.href}
-                          onClick={closeMenu}
-                          aria-current={active ? "page" : undefined}
-                          className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
-                            active ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
-                          }`}
-                        >
-                          <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
-                            {active && (
-                              <span
-                                className="inline-block h-2 w-2 rounded-full bg-[#1fa947]"
-                                aria-hidden="true"
-                              />
-                            )}
-                            {link.label}
-                          </span>
-                          {!("hasDropdown" in link && link.hasDropdown) && (
-                            <ArrowUpRight
-                              className={`h-5 w-5 ${active ? "text-[#16803c]" : "text-gray-400"}`}
+                return (
+                  <div
+                    key={link.href}
+                    style={{ animationDelay: `${100 + index * 60}ms` }}
+                    className="menu-item-reveal border-b border-gray-100 last:border-b-0"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        ref={isFirst ? firstMenuLinkRef : undefined}
+                        href={link.href}
+                        onClick={closeMenu}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
+                          active ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
+                        }`}
+                      >
+                        <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
+                          {active && (
+                            <span
+                              className="inline-block h-2 w-2 rounded-full bg-[#1fa947]"
                               aria-hidden="true"
                             />
                           )}
-                        </Link>
-
-                        {"hasDropdown" in link && link.hasDropdown && (
-                          <button
-                            type="button"
-                            aria-expanded={isMobileSolutionsOpen}
-                            aria-controls="mobile-solutions-submenu"
-                            aria-label={isMobileSolutionsOpen ? "Collapse Solutions categories" : "Expand Solutions categories"}
-                            onClick={() => setIsMobileSolutionsOpen((prev) => !prev)}
-                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
-                          >
-                            <ChevronDown
-                              className={`h-5 w-5 transition-transform duration-300 ${
-                                isMobileSolutionsOpen ? "rotate-180 text-[#16803c]" : ""
-                              }`}
-                              aria-hidden="true"
-                            />
-                          </button>
+                          {link.label}
+                        </span>
+                        {!("hasDropdown" in link && link.hasDropdown) && (
+                          <ArrowUpRight
+                            className={`h-5 w-5 ${active ? "text-[#16803c]" : "text-gray-400"}`}
+                            aria-hidden="true"
+                          />
                         )}
-                      </div>
+                      </Link>
 
-                      {/* Collapsible Service Categories nested under Solutions (closed by default) */}
                       {"hasDropdown" in link && link.hasDropdown && (
-                        <AnimatePresence initial={false}>
-                          {isMobileSolutionsOpen && (
-                            <motion.div
-                              id="mobile-solutions-submenu"
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{
-                                duration: prefersReducedMotion ? 0.01 : 0.28,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
-                              className="overflow-hidden"
-                            >
-                              <div className="pb-3.5 pl-4 space-y-1">
-                                {SERVICES.map((service) => {
-                                  const serviceHref = `/services/${service.id}`;
-                                  const serviceActive = pathname === serviceHref;
-                                  return (
-                                    <Link
-                                      key={service.id}
-                                      href={serviceHref}
-                                      onClick={closeMenu}
-                                      aria-current={serviceActive ? "page" : undefined}
-                                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
-                                        serviceActive
-                                          ? "bg-emerald-50 text-[#16803c] font-medium"
-                                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                                      }`}
-                                    >
-                                      <span>{service.name}</span>
-                                      <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
+                        <button
+                          type="button"
+                          aria-expanded={isMobileSolutionsOpen}
+                          aria-controls="mobile-solutions-submenu"
+                          aria-label={isMobileSolutionsOpen ? "Collapse Solutions categories" : "Expand Solutions categories"}
+                          onClick={() => setIsMobileSolutionsOpen((prev) => !prev)}
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
+                        >
+                          <ChevronDown
+                            className={`h-5 w-5 transition-transform duration-300 ${
+                              isMobileSolutionsOpen ? "rotate-180 text-[#16803c]" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
                       )}
-                    </motion.div>
-                  );
-                })}
-              </nav>
+                    </div>
 
-              {/* Enquiry & Support Actions */}
-              <motion.div
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 8 }}
-                transition={{
-                  duration: itemDuration,
-                  delay: initialDelay + NAV_LINKS.length * staggerStep,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mt-8 pt-6 border-t border-gray-200 space-y-3"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Link
-                    href="/contact"
-                    onClick={closeMenu}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors"
-                  >
-                    <span>Request a Quote</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={business.ctaPhoneHref}
-                    onClick={closeMenu}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3.5 text-[15px] font-medium text-gray-900 hover:border-gray-900 transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-[#16803c]" aria-hidden="true" />
-                    <span>Get Support · {business.phone}</span>
-                  </a>
-                </div>
-                <p className="text-xs text-gray-500 text-center">
-                  {business.locality}, {business.region} · {business.hoursNote}
-                </p>
-              </motion.div>
+                    {/* Collapsible Service Categories nested under Solutions (closed by default) */}
+                    {"hasDropdown" in link && link.hasDropdown && isMobileSolutionsOpen && (
+                      <div
+                        id="mobile-solutions-submenu"
+                        className="overlay-fade-in overflow-hidden"
+                      >
+                        <div className="pb-3.5 pl-4 space-y-1">
+                          {SERVICES.map((service) => {
+                            const serviceHref = `/services/${service.id}`;
+                            const serviceActive = pathname === serviceHref;
+                            return (
+                              <Link
+                                key={service.id}
+                                href={serviceHref}
+                                onClick={closeMenu}
+                                aria-current={serviceActive ? "page" : undefined}
+                                className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
+                                  serviceActive
+                                    ? "bg-emerald-50 text-[#16803c] font-medium"
+                                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                                }`}
+                              >
+                                <span>{service.name}</span>
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Enquiry & Support Actions */}
+            <div
+              style={{ animationDelay: `${100 + NAV_LINKS.length * 60}ms` }}
+              className="menu-item-reveal mt-8 pt-6 border-t border-gray-200 space-y-3"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Link
+                  href="/contact"
+                  onClick={closeMenu}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors"
+                >
+                  <span>Request a Quote</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={business.ctaPhoneHref}
+                  onClick={closeMenu}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3.5 text-[15px] font-medium text-gray-900 hover:border-gray-900 transition-colors"
+                >
+                  <Phone className="h-4 w-4 text-[#16803c]" aria-hidden="true" />
+                  <span>Get Support · {business.phone}</span>
+                </a>
+              </div>
+              <p className="text-xs text-gray-500 text-center">
+                {business.locality}, {business.region} · {business.hoursNote}
+              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -116,16 +116,6 @@ export default function HomeClienteleMarquee() {
       aria-labelledby="home-clientele-heading"
       className="py-10 sm:py-14 bg-white overflow-hidden"
     >
-      <style>{`
-        .clientele-scroller {
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-        }
-        .clientele-scroller::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
-
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8 flex items-end justify-between gap-4">
         <div>
           <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
@@ -202,7 +192,7 @@ export default function HomeClienteleMarquee() {
                     <div className="relative h-full w-full">
                       <Image
                         src={client.logo}
-                        alt={dup === 0 ? `${client.name} logo` : ""}
+                        alt={`${client.name} logo`}
                         fill
                         sizes="112px"
                         className="object-contain mix-blend-multiply pointer-events-none"

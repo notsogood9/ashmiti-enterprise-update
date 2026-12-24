@@ -229,6 +229,6 @@ export default function RefurbishedProducts() {
 
 export const metadata = pageMetadata(
   "Refurbished Printers & PCs in Vadodara",
-  "Enquire about refurbished printers, laptops and desktops in Vadodara. Confirm model availability, condition, configuration and written warranty terms before purchase.",
+  "Buy or rent workshop-tested refurbished laser printers, business laptops and desktops in Vadodara. Confirm model specs and warranty terms.",
   "/services/refurbished-products"
 );

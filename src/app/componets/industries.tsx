@@ -12,37 +12,37 @@ export default function Industries({}: IndustriesProps) {
   const industries = [
     {
       title: "Retail & Supermarkets",
-      img: "https://images.unsplash.com/photo-1561715276-a2d087060f1d?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1561715276-a2d087060f1d?auto=format&fit=crop&w=800&q=75",
       description:
         "Smart printing systems designed for billing counters, POS stations, and inventory management.",
     },
     {
       title: "Oil & Gas Corporations",
-      img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=75",
       description:
         "Printer and computer support for site offices and operations teams.",
     },
     {
       title: "Educational Institutions",
-      img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=75",
       description:
         "Reliable and affordable printing solutions for schools, colleges, and universities.",
     },
     {
       title: "Hotels & Hospitality",
-      img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=75",
       description:
         "Printing and IT support for reception desks, reservations and billing.",
     },
     {
       title: "Hospitals & Healthcare",
-      img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=75",
       description:
         "Mission-critical printing solutions for labs, admissions, and medical records.",
     },
     {
       title: "Banks & Financial Services",
-      img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
+      img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=75",
       description:
         "Printing support for branch offices, account statements and customer forms.",
     },

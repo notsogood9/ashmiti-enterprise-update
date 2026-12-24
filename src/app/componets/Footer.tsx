@@ -47,14 +47,14 @@ export default function Footer() {
             <div className="mb-5 relative w-56 sm:w-64 h-16 sm:h-20">
               <Image
                 src="/hero-green-white.png"
-                alt="Ashmiti Enterprise Logo"
+                alt="Ashmiti Enterprise Vadodara — light theme logo"
                 fill
                 className="logo-light object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
                 sizes="256px"
               />
               <Image
                 src="/hero-dark-blue.png"
-                alt="Ashmiti Enterprise Logo"
+                alt="Ashmiti Enterprise Vadodara — dark theme logo"
                 fill
                 className="logo-dark object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
                 sizes="256px"
@@ -145,7 +145,7 @@ export default function Footer() {
 
           {/* 2. QUICK LINKS */}
           <div className="col-span-1">
-            <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Quick Links</h3>
+            <p className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Quick Links</p>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -162,7 +162,7 @@ export default function Footer() {
 
           {/* 3. SERVICES */}
           <div className="col-span-1">
-            <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Our Services</h3>
+            <p className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Our Services</p>
             <ul className="space-y-2.5">
               {services.map((service, idx) => (
                 <li key={`${service.href}-${idx}`}>
@@ -180,7 +180,7 @@ export default function Footer() {
           {/* 4. NEWSLETTER & SUPPORT */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
              <div className="mb-6">
-               <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-3">Need a quotation?</h3>
+               <p className="font-heading font-normal text-xl sm:text-2xl text-white mb-3">Need a quotation?</p>
                <p className="text-sm text-gray-400 mb-4">Share your printer model, quantity and location.</p>
                <div className="flex flex-wrap gap-2.5">
                  <Link href="/contact" className="inline-block rounded-lg bg-[#16803c] px-4 py-2.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors">Send an enquiry</Link>
@@ -191,7 +191,7 @@ export default function Footer() {
              </div>
             {/* Support Links */}
             <div>
-                 <h4 className="font-heading font-normal text-lg sm:text-xl text-gray-200 mb-3">Support</h4>
+                 <p className="font-heading font-normal text-lg sm:text-xl text-gray-200 mb-3">Support</p>
                  <div className="grid grid-cols-2 gap-2">
                     {supportLinks.map((support, idx) => (
                         <Link 

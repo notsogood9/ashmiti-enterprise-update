@@ -180,4 +180,8 @@ function AboutUs() {
 
 export default AboutUs
 
-export const metadata = pageMetadata("About Ashmiti Enterprise in Vadodara", "Learn about Ashmiti Enterprise, a printing and IT service provider in Vadodara since 2002. Explore our cartridge, equipment and maintenance services.", "/aboutus");
+export const metadata = pageMetadata(
+  "About Us – Vadodara Printing Experts",
+  "Trusted in Vadodara since 2002 for laser toner remanufacturing, printer rentals, AMC repairs, and office IT equipment across Gujarat and GIDC estates.",
+  "/aboutus"
+);

@@ -1,9 +1,6 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-
-const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import React, { useEffect, useRef, useState } from "react";
 
 export default function ScrollReveal({
   children,
@@ -12,20 +9,49 @@ export default function ScrollReveal({
   children: React.ReactNode;
   delay?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"idle" | "pending" | "visible">("idle");
 
-  if (prefersReducedMotion) {
-    return <>{children}</>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      return;
+    }
+
+    setState("pending");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setState("visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const revealClass =
+    state === "pending"
+      ? "scroll-reveal scroll-reveal-pending"
+      : state === "visible"
+        ? "scroll-reveal scroll-reveal-visible"
+        : "";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: REVEAL_EASE }}
+    <div
+      ref={ref}
+      className={revealClass}
+      style={delay && state !== "idle" ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

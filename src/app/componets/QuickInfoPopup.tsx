@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { HelpCircle } from "lucide-react";
 import { business } from "@/lib/business";
 import { submitEnquiry } from "@/lib/submit-enquiry";
-import SupportBot from "./SupportBot";
+
+const SupportBot = dynamic(() => import("./SupportBot"), { ssr: false });
 
 export const OPEN_QUICK_INFO_EVENT = "ashmiti:open-quick-info";
 
@@ -213,7 +215,7 @@ export default function QuickInfoPopup() {
         </div>
       </div>
 
-      <SupportBot open={botOpen} onClose={() => setBotOpen(false)} />
+      {botOpen && <SupportBot open={botOpen} onClose={() => setBotOpen(false)} />}
 
       {/* Popup Dialog */}
       <dialog
@@ -228,9 +230,9 @@ export default function QuickInfoPopup() {
             <p className="text-[11px] font-semibold uppercase tracking-wider text-green-700">
               Ashmiti Enterprise
             </p>
-            <h2 id={`${id}-title`} className="text-lg font-bold text-gray-900">
+            <p id={`${id}-title`} className="font-heading text-lg font-normal text-gray-900">
               {mode === "updates" ? "Latest Updates & Quick Info" : "Request Quick Information"}
-            </h2>
+            </p>
           </div>
           <button
             type="button"

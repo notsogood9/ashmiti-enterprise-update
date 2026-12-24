@@ -54,31 +54,6 @@ export default function ServiceAreas() {
 
   return (
     <section className="py-14 sm:py-20 bg-white border-y border-gray-200 relative overflow-hidden">
-      <style>{`
-        @keyframes indiaPulse {
-          0%   { transform: scale(0.8); opacity: 0.75; }
-          100% { transform: scale(2.6); opacity: 0; }
-        }
-        @keyframes indiaFlow {
-          from { stroke-dashoffset: 36; }
-          to   { stroke-dashoffset: 0; }
-        }
-        .india-pulse {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation: indiaPulse 2.4s ease-out infinite;
-        }
-        .india-flow {
-          stroke-dasharray: 6 6;
-          animation: indiaFlow 1.8s linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .india-pulse, .india-flow {
-            animation: none !important;
-          }
-        }
-      `}</style>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -121,6 +96,10 @@ export default function ServiceAreas() {
                   <img
                     src="/aboutImages/india-outline.svg"
                     alt="Map of India showing Ashmiti Enterprise operational locations"
+                    width={667}
+                    height={777}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain select-none pointer-events-none"
                   />
 

@@ -3,12 +3,16 @@
   display: grid;
   flex: 1;
   perspective: 1100px;
+  -webkit-perspective: 1100px;
+  isolation: isolate;
 }
 
 .faces {
   display: grid;
   transform-style: preserve-3d;
-  transition: transform 520ms ease-in-out;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage[data-open="true"] .faces {
@@ -22,14 +26,16 @@
   border-radius: 0.75rem;
   overflow: hidden;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .front {
+  transform: rotateY(0deg) translateZ(1px);
   background: var(--surface-card, #ffffff);
 }
 
 .back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;

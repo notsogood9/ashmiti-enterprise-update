@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import EnquiryDialog from "./EnquiryDialog";
 
@@ -54,13 +53,29 @@ const SLIDES = [
   },
 ];
 
-const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+function subscribeReducedMotion(callback: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerReducedMotionSnapshot() {
+  return false;
+}
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerReducedMotionSnapshot
+  );
   const dragStartX = useRef<number | null>(null);
   const dragEndX = useRef<number | null>(null);
 
@@ -106,17 +121,6 @@ export default function Hero() {
 
   const activeSlide = SLIDES[currentSlide];
 
-  const revealInitial = prefersReducedMotion
-    ? { opacity: 1, y: 0, filter: "blur(0px)" }
-    : { opacity: 0, y: 32, filter: "blur(8px)" };
-
-  const revealAnimate = { opacity: 1, y: 0, filter: "blur(0px)" };
-
-  const makeTransition = (delay: number) =>
-    prefersReducedMotion
-      ? { duration: 0.01 }
-      : { duration: 0.85, delay, ease: REVEAL_EASE };
-
   return (
     <section
       data-hero-section
@@ -141,37 +145,24 @@ export default function Hero() {
                 isCurrent ? "opacity-100 z-10" : "opacity-0 z-0"
               }`}
             >
-              <motion.div
+              <div
                 key={isCurrent ? `active-${slide.id}` : `idle-${slide.id}`}
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { scale: 1.07, x: "-1.5%" }
-                }
-                animate={
-                  prefersReducedMotion
-                    ? { scale: 1, x: "0%" }
-                    : isCurrent
-                      ? { scale: 1, x: "1.5%" }
-                      : { scale: 1.04, x: "0%" }
-                }
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0.01 }
-                    : { duration: 5.6, ease: "easeOut" }
-                }
-                className="relative h-full w-full will-change-transform sm:!transform-none"
+                className={`relative h-full w-full will-change-transform sm:!transform-none sm:!animate-none ${
+                  isCurrent && !prefersReducedMotion ? "hero-ken-burns" : ""
+                }`}
               >
                 <Image
                   src={slide.image}
                   alt={slide.alt}
                   fill
                   priority={index === 0}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  loading={index === 0 ? "eager" : "lazy"}
                   className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
                   sizes="100vw"
-                  quality={90}
+                  quality={80}
                 />
-              </motion.div>
+              </div>
               {/* Layered editorial shading (softly dimmed on mobile for calm readability, unchanged on sm+) */}
               <div className="absolute inset-0 bg-gradient-to-t from-gray-950/88 via-gray-950/55 to-gray-950/35 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
               <div className="absolute inset-0 bg-gradient-to-r from-gray-950/68 via-gray-950/30 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
@@ -183,38 +174,30 @@ export default function Hero() {
       {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-20 pb-7 sm:pt-28 sm:pb-16">
         <div key={activeSlide.id} className="max-w-2xl text-left">
-          <motion.p
-            initial={revealInitial}
-            animate={revealAnimate}
-            transition={makeTransition(0.05)}
-            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
+          <p
+            style={{ animationDelay: "50ms" }}
+            className="hero-reveal inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
           >
             {activeSlide.eyebrow}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={revealInitial}
-            animate={revealAnimate}
-            transition={makeTransition(0.18)}
-            className="font-heading font-normal text-[#f4f3ee] mb-2.5 sm:mb-4"
+          <h1
+            style={{ animationDelay: "180ms" }}
+            className="hero-reveal font-heading font-normal text-[#f4f3ee] mb-2.5 sm:mb-4"
           >
             {activeSlide.heading}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={revealInitial}
-            animate={revealAnimate}
-            transition={makeTransition(0.32)}
-            className="text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
+          <p
+            style={{ animationDelay: "320ms" }}
+            className="hero-reveal text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
           >
             {activeSlide.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={revealInitial}
-            animate={revealAnimate}
-            transition={makeTransition(0.46)}
-            className="flex flex-wrap items-center gap-2.5 sm:gap-3"
+          <div
+            style={{ animationDelay: "460ms" }}
+            className="hero-reveal flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
             <Link
               href={activeSlide.primary.href}
@@ -231,7 +214,7 @@ export default function Hero() {
             >
               {activeSlide.secondary.label}
             </button>
-          </motion.div>
+          </div>
         </div>
 
         {/* Slide Indicators & Manual Prev/Next Controls */}

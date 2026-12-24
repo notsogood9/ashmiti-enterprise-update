@@ -359,9 +359,9 @@ export default function CartridgeServices() {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Cartridge Catalog */}
         <div>
-          <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-4">
             Ashmiti Remanufactured Compatible Cartridges
-          </h3>
+          </h2>
           <p className="text-center text-gray-600 max-w-3xl mx-auto">
             Browse our most popular ASHMITI remanufactured compatible cartridges with ready-to-ship inventory for HP, Canon, Brother, and Samsung printers.
           </p>
@@ -370,9 +370,9 @@ export default function CartridgeServices() {
             {cartridgeCatalog.map((category) => (
               <div key={category.brand}>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
-                  <h4 className="text-xl font-semibold text-gray-900">
+                  <h3 className="text-xl font-semibold text-gray-900">
                     {category.brand} Range
-                  </h4>
+                  </h3>
                   <span className="text-sm text-gray-500">
                     Confirm the cartridge code, compatible printer models and expected yield before ordering.
                   </span>
@@ -413,7 +413,7 @@ export default function CartridgeServices() {
 
                           <div className="min-w-0">
                             <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product Name</div>
-                            <h5 className="text-[11px] sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none break-words">
+                            <h4 className="text-[11px] sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none break-words">
                               <button
                                 type="button"
                                 onClick={() => openProductModal(selection)}
@@ -421,7 +421,7 @@ export default function CartridgeServices() {
                               >
                                 {productName}
                               </button>
-                            </h5>
+                            </h4>
                           </div>
 
                           <div className="hidden sm:block">

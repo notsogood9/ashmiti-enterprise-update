@@ -264,9 +264,9 @@ export default function PrinterServices() {
 
         {/* Printer Catalog */}
         <div className="mt-8">
-          <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-4">
             Printer Catalog - Rental & Purchase Options
-          </h3>
+          </h2>
           <p className="text-center text-gray-600 max-w-3xl mx-auto">
             Browse our complete range of printers available for monthly rental or outright purchase. Installation, maintenance and support depend on the selected equipment and quotation.
           </p>
@@ -275,9 +275,9 @@ export default function PrinterServices() {
             {printerCatalog.map((category) => (
               <div key={category.brand}>
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
-                  <h4 className="text-xl font-semibold text-gray-900">
+                  <h3 className="text-xl font-semibold text-gray-900">
                     {category.brand} Printer Range
-                  </h4>
+                  </h3>
                   <span className="text-sm text-gray-500">
                     All printers are serviced and tested before deployment. Rental includes free maintenance.
                   </span>
@@ -311,7 +311,7 @@ export default function PrinterServices() {
 
                         <div className="min-w-0">
                           <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product</div>
-                          <h5 className="text-xs sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
+                          <h4 className="text-xs sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
                             <button
                               type="button"
                               onClick={() => openProductModal({ title: `${productName} Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
@@ -319,7 +319,7 @@ export default function PrinterServices() {
                             >
                               {productName}
                             </button>
-                          </h5>
+                          </h4>
                         </div>
 
                         <div className="hidden sm:block">
@@ -379,9 +379,9 @@ export default function PrinterServices() {
 
         {/* Cartridge Section */}
         <div className="mt-8">
-          <h3 className="text-2xl font-bold text-gray-900 text-center mb-4">
+          <h2 className="text-2xl font-bold text-gray-900 text-center mb-4">
             Printer Cartridges & Supplies
-          </h3>
+          </h2>
           <p className="text-center text-gray-600 max-w-3xl mx-auto mb-8">
             Original and compatible cartridges for all major printer brands. Fast delivery and competitive prices.
           </p>
@@ -390,7 +390,7 @@ export default function PrinterServices() {
             {cartridgeSupplyCards.map((supply) => (
               <div key={supply.title} className="bg-white border border-gray-200 rounded-2xl p-4 shadow-sm">
                 <div className="text-center mb-4">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
                     <button
                       type="button"
                       onClick={() => openProductModal({ title: `${supply.title} Enquiry`, productName: supply.productName, printerModel: supply.printerModel, service: 'Product Enquiry' })}
@@ -398,7 +398,7 @@ export default function PrinterServices() {
                     >
                       {supply.title}
                     </button>
-                  </h4>
+                  </h3>
                   <p className="text-sm text-gray-600">{supply.subtitle}</p>
                 </div>
                 <ul className="space-y-2 text-sm text-gray-700 mb-4">

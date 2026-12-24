@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronUp } from "lucide-react";
 
 const SOLUTION_OPTIONS = [
@@ -135,7 +134,6 @@ export default function MobileBottomNav() {
   const pathname = usePathname() || "/";
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const solutionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   const isSolutionsOpen = openForPath === pathname;
 
@@ -160,39 +158,25 @@ export default function MobileBottomNav() {
   return (
     <>
       {/* Tap-outside backdrop when Solutions options are open */}
-      <AnimatePresence>
-        {isSolutionsOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.18 }}
-            aria-hidden="true"
-            onClick={closeSolutions}
-            className="md:hidden fixed inset-0 z-[44] bg-black/15 backdrop-blur-[1px]"
-          />
-        )}
-      </AnimatePresence>
+      {isSolutionsOpen && (
+        <div
+          aria-hidden="true"
+          onClick={closeSolutions}
+          className="overlay-fade-in md:hidden fixed inset-0 z-[44] bg-black/15 backdrop-blur-[1px]"
+        />
+      )}
 
       {/* Floating Bottom Navigation Wrapper */}
       <div className="md:hidden fixed inset-x-0 bottom-0 z-[45] pointer-events-none px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="relative mx-auto max-w-md pointer-events-auto">
           {/* Floating Solutions Options Menu */}
-          <AnimatePresence>
-            {isSolutionsOpen && (
-              <motion.div
-                id="mobile-bottom-solutions-menu"
-                role="region"
-                aria-label="Solutions options"
-                initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12, scale: prefersReducedMotion ? 1 : 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.97 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0.01 : 0.22,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="mobile-bottom-solutions absolute bottom-full inset-x-0 mb-2.5 rounded-3xl border p-2 origin-bottom"
-              >
+          {isSolutionsOpen && (
+            <div
+              id="mobile-bottom-solutions-menu"
+              role="region"
+              aria-label="Solutions options"
+              className="popover-rise-in mobile-bottom-solutions absolute bottom-full inset-x-0 mb-2.5 rounded-3xl border p-2 origin-bottom"
+            >
                 <div className="flex items-center justify-between px-2.5 pt-1 pb-2 border-b border-[var(--border-subtle)]/70">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground-muted)]">
                     Solutions
@@ -244,9 +228,8 @@ export default function MobileBottomNav() {
                     );
                   })}
                 </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </div>
+          )}
 
           {/* Floating Opaque Pill Navbar */}
           <nav

@@ -27,34 +27,6 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: "Printer Rental & Cartridge Refilling in Vadodara | Ashmiti Enterprise", template: "%s | Ashmiti Enterprise" },
   description: "Printer rental, toner cartridge refilling, AMC and IT equipment from Ashmiti Enterprise in Vadodara. Discuss your office printing requirements with our team.",
-  keywords: [
-    "printer rental",
-    "toner refilling",
-    "cartridge refill",
-    "printer repair",
-    "printer AMC",
-    "toner cartridge",
-    "remanufactured cartridge",
-    "refurbished printers",
-    "laser printer",
-    "IT equipment",
-    "printer rental Vadodara",
-    "toner refilling Vadodara",
-    "toner refilling Baroda",
-    "printer repair Vadodara",
-    "printer repair Baroda",
-    "printer AMC Vadodara",
-    "HP 12A 88A 78A toner refilling Vadodara",
-    "laptop on rent Vadodara",
-    "computer rental Vadodara",
-    "photocopier MFP rental Vadodara",
-    "cartridge refilling Jetalpur Alkapuri Makarpura GIDC",
-    "printer repair Akota Race Course Fatehgunj Manjalpur Gotri Karelibaug",
-    "printer rental Waghodia Savli Halol Nandesari Gorwa GIDC",
-    "cartridge refilling near me",
-    "top cartridge refilling in Vadodara",
-    "top toner cartridge refilling near me Vadodara",
-  ],
   other: {
     "geo.region": "IN-GJ",
     "geo.placename": "Vadodara, Gujarat",
@@ -109,54 +81,6 @@ const organization = {
         { "@type": "EducationalOccupationalCredential", name: "MSME Registered (Udyam)" },
         { "@type": "EducationalOccupationalCredential", name: "GeM (Government e-Marketplace) Registered Seller" },
       ],
-      knowsAbout: [
-        "Remanufactured Laser Toner Cartridges",
-        "Cartridge Refilling (HP 12A, 88A, 78A, Canon 337)",
-        "Top Cartridge Refilling and Doorstep Toner Exchange in Vadodara",
-        "Local Cartridge Refilling Near Me across Jetalpur, Alkapuri, Makarpura GIDC & Baroda",
-        "Office Printer, Photocopier & MFP Rental",
-        "Laptop & Computer Rental in Vadodara (Baroda)",
-        "Printer Annual Maintenance Contract (AMC)",
-        "Refurbished Printers and Computers",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Printing & IT Infrastructure Services in Vadodara",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Remanufactured Laser Toner Cartridges",
-              url: absoluteUrl("/services/remanufactured-cartridge"),
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Printer Rental & Annual Maintenance Contracts (AMC)",
-              url: absoluteUrl("/services/printer-amc"),
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Refurbished Printers, Laptops & Desktops",
-              url: absoluteUrl("/services/refurbished-products"),
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Commercial Printers & IT Equipment Supply",
-              url: absoluteUrl("/services/printer-it-equipment"),
-            },
-          },
-        ],
-      },
       address: {
         "@type": "PostalAddress",
         streetAddress: business.streetAddress,
@@ -180,48 +104,13 @@ const organization = {
       ],
       areaServed: [
         { "@type": "City", name: "Vadodara" },
-        ...[
-          ...business.vadodaraAreas,
-          "Race Course",
-          "Akota",
-          "Fatehgunj",
-          "Karelibaug",
-          "Manjalpur",
-          "Tarsali",
-          "Sama",
-          "Harni",
-          "Chhani",
-          "Nizampura",
-          "Ellora Park",
-          "Subhanpura",
-          "Vasna-Bhayli",
-          "Atladara",
-          "Kalali",
-          "Raopura",
-          "Old Padra Road",
-          "Productivity Road",
-          "Gorwa GIDC",
-          "Waghodia GIDC",
-          "Savli GIDC",
-          "Halol GIDC",
-          "Por GIDC",
-          "Ranoli",
-        ].map((area) => ({ "@type": "Place", name: `${area}, Vadodara` })),
         { "@type": "City", name: "Anand" },
-        { "@type": "City", name: "Nadiad" },
         { "@type": "City", name: "Bharuch" },
-        { "@type": "City", name: "Ankleshwar" },
         { "@type": "City", name: "Ahmedabad" },
         { "@type": "City", name: "Surat" },
         { "@type": "City", name: "Rajkot" },
-        { "@type": "City", name: "Mahesana" },
         { "@type": "State", name: "Gujarat" },
-        { "@type": "State", name: "Maharashtra" },
-        { "@type": "State", name: "Madhya Pradesh" },
-        { "@type": "State", name: "Rajasthan" },
-        { "@type": "State", name: "Delhi" },
-        { "@type": "State", name: "Haryana" },
-        { "@type": "State", name: "Punjab" },
+        { "@type": "Country", name: "India" },
       ],
       sameAs: business.socialLinks
         .filter((s) => !s.href.startsWith("https://wa.me"))
@@ -241,6 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
       <head>
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link id="ashmiti-favicon" rel="icon" type="image/svg+xml" href="/icon-light.svg" />
         <link rel="icon" type="image/svg+xml" href="/icon-dark.svg" media="(prefers-color-scheme: dark)" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />

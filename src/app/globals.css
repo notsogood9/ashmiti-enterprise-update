@@ -746,3 +746,296 @@ a[href^="mailto:"] {
   min-height: 0;
   display: block;
 }
+
+/* HomeWhatWeDo printer illustration animations (moved from inline <style>) */
+@keyframes sheetPrint {
+  0% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(14px);
+    opacity: 1;
+  }
+  86% {
+    transform: translateY(22px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+
+@keyframes lineReveal {
+  0%, 15% {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  55%, 100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scanBeam {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(132px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes feedPaper {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.printer-sheet {
+  animation: sheetPrint 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.printer-line-1 {
+  transform-origin: 120px 146px;
+  animation: lineReveal 3.6s ease-out infinite;
+}
+
+.printer-line-2 {
+  transform-origin: 120px 158px;
+  animation: lineReveal 3.6s ease-out 0.14s infinite;
+}
+
+.printer-line-3 {
+  transform-origin: 120px 170px;
+  animation: lineReveal 3.6s ease-out 0.28s infinite;
+}
+
+.printer-scan {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+.printer-feed {
+  animation: feedPaper 3.6s ease-in-out infinite;
+}
+
+/* Clientele horizontal marquee scrollbar hiding (moved from inline <style>) */
+.clientele-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.clientele-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lightweight CSS animations replacing framer-motion on initial load */
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1.07) translateX(-1.5%);
+  }
+  to {
+    transform: scale(1) translateX(1.5%);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 5.6s ease-out forwards;
+}
+
+@keyframes heroBlurLift {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroBlurLift 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-fade-in {
+  animation: overlayFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes menuItemReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-item-reveal {
+  animation: menuItemReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes popoverRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popover-rise-in {
+  animation: popoverRiseIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-reveal {
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printer-sheet,
+  .printer-line-1,
+  .printer-line-2,
+  .printer-line-3,
+  .printer-scan,
+  .printer-feed,
+  .hero-ken-burns,
+  .hero-reveal,
+  .overlay-fade-in,
+  .menu-item-reveal,
+  .popover-rise-in {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .scroll-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* CartridgeTestingProcess animations (moved from inline <style>) */
+@keyframes ctGlide {
+  0%   { transform: translateX(-16px); opacity: 0; }
+  18%  { opacity: 1; }
+  75%  { transform: translateX(108px); opacity: 1; }
+  100% { transform: translateX(124px); opacity: 0; }
+}
+@keyframes ctTrack {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes ctPulseRing {
+  0%, 100% { transform: scale(0.92); opacity: 0.16; }
+  50%      { transform: scale(1.18); opacity: 0.34; }
+}
+@keyframes ctLift {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes ctInspect {
+  0%, 100% { transform: translate(-22px, 4px); }
+  45%, 60% { transform: translate(0px, -4px); }
+  85%      { transform: translate(20px, 4px); }
+}
+@keyframes ctSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes ctScanX {
+  0%, 100% { transform: translateX(0px); opacity: 0.85; }
+  50%      { transform: translateX(124px); opacity: 1; }
+}
+@keyframes ctSheet {
+  0%, 100% { transform: translateY(4px); }
+  50%      { transform: translateY(-3px); }
+}
+@keyframes ctSnapTop {
+  0%, 100% { transform: translateY(-7px); }
+  40%, 70% { transform: translateY(2px); }
+}
+@keyframes ctSnapBottom {
+  0%, 100% { transform: translateY(7px); }
+  40%, 70% { transform: translateY(-2px); }
+}
+@keyframes ctBadgePop {
+  0%, 100% { transform: translate(174px, 22px) scale(0.96); }
+  50%      { transform: translate(174px, 22px) scale(1.06); }
+}
+
+.ct-track       { animation: ctTrack 1.2s linear infinite; }
+.ct-glide-1     { animation: ctGlide 3.2s ease-in-out infinite; }
+.ct-glide-2     { animation: ctGlide 3.2s ease-in-out 1.6s infinite; }
+.ct-pulse-ring  { transform-box: fill-box; transform-origin: center; animation: ctPulseRing 2.6s ease-in-out infinite; }
+.ct-lift        { animation: ctLift 3s ease-in-out infinite; }
+.ct-inspect     { animation: ctInspect 4.2s ease-in-out infinite; }
+.ct-spin        { transform-box: fill-box; transform-origin: center; animation: ctSpin 4s linear infinite; }
+.ct-scan-x      { animation: ctScanX 2.8s ease-in-out infinite; }
+.ct-sheet       { animation: ctSheet 2.8s ease-in-out infinite; }
+.ct-snap-top    { animation: ctSnapTop 3.2s ease-in-out infinite; }
+.ct-snap-bottom { animation: ctSnapBottom 3.2s ease-in-out infinite; }
+.ct-badge-pop   { transform-box: fill-box; transform-origin: center; animation: ctBadgePop 2.4s ease-in-out infinite; }
+
+/* ServiceAreas India map animations (moved from inline <style>) */
+@keyframes indiaPulse {
+  0%   { transform: scale(0.8); opacity: 0.75; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes indiaFlow {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0; }
+}
+.india-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indiaPulse 2.4s ease-out infinite;
+}
+.india-flow {
+  stroke-dasharray: 6 6;
+  animation: indiaFlow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-track, .ct-glide-1, .ct-glide-2, .ct-pulse-ring,
+  .ct-lift, .ct-inspect, .ct-spin, .ct-scan-x,
+  .ct-sheet, .ct-snap-top, .ct-snap-bottom, .ct-badge-pop,
+  .india-pulse, .india-flow {
+    animation: none !important;
+  }
+}

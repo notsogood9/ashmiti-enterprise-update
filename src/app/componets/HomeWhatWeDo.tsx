@@ -6,91 +6,6 @@ import { ArrowRight } from "lucide-react";
 function PrinterAnimationSnippet() {
   return (
     <div className="product-stage relative w-full aspect-[3/2] rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center p-4">
-      <style>{`
-        @keyframes sheetPrint {
-          0% {
-            transform: translateY(-48px);
-            opacity: 0;
-          }
-          14% {
-            opacity: 1;
-          }
-          68% {
-            transform: translateY(14px);
-            opacity: 1;
-          }
-          86% {
-            transform: translateY(22px);
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(34px);
-            opacity: 0;
-          }
-        }
-        @keyframes lineReveal {
-          0%, 15% {
-            transform: scaleX(0);
-            opacity: 0.2;
-          }
-          55%, 100% {
-            transform: scaleX(1);
-            opacity: 1;
-          }
-        }
-        @keyframes scanBeam {
-          0%, 100% {
-            transform: translateX(0);
-            opacity: 0.35;
-          }
-          50% {
-            transform: translateX(132px);
-            opacity: 0.9;
-          }
-        }
-        @keyframes feedPaper {
-          0%, 100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(7px);
-          }
-        }
-        .printer-sheet {
-          animation: sheetPrint 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-        }
-        .printer-line-1 {
-          transform-origin: 120px 146px;
-          animation: lineReveal 3.6s ease-out infinite;
-        }
-        .printer-line-2 {
-          transform-origin: 120px 158px;
-          animation: lineReveal 3.6s ease-out 0.14s infinite;
-        }
-        .printer-line-3 {
-          transform-origin: 120px 170px;
-          animation: lineReveal 3.6s ease-out 0.28s infinite;
-        }
-        .printer-scan {
-          animation: scanBeam 2.4s ease-in-out infinite;
-        }
-        .printer-feed {
-          animation: feedPaper 3.6s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .printer-sheet,
-          .printer-line-1,
-          .printer-line-2,
-          .printer-line-3,
-          .printer-scan,
-          .printer-feed {
-            animation: none !important;
-            transform: none !important;
-            opacity: 1 !important;
-          }
-        }
-      `}</style>
-
       <svg
         viewBox="0 0 360 240"
         className="w-full h-full max-w-[340px]"
@@ -237,10 +152,10 @@ export default function HomeWhatWeDo() {
                 We help businesses keep their printing budgets predictable and their office machines dependable when heavy workloads, billing cycles, and tight deadlines demand nonstop output.
               </p>
               <p>
-                Instead of letting empty cartridges turn into recurring replacement costs, we rebuild each laser cartridge in-house — stripping down the shell, replacing worn OPC drums, wiper blades, and rollers, refilling calibrated toner, and test-printing every unit so your printer can reuse it smoothly cycle after cycle.
+                Instead of letting empty cartridges turn into recurring replacement costs, we rebuild each <strong className="font-medium text-gray-800">laser toner cartridge</strong> in-house — stripping down the shell, replacing worn OPC drums, wiper blades, and rollers, refilling calibrated toner, and test-printing every unit so your printer can reuse it smoothly cycle after cycle.
               </p>
               <p>
-                Beyond cartridge supplies, our Vadodara technicians deploy duty-cycle matched rental printers and handle component-level fuser, roller, and AMC servicing so your team stays productive without unexpected downtime.
+                Beyond cartridge supplies, our <strong className="font-medium text-gray-800">Vadodara</strong> technicians deploy duty-cycle matched <strong className="font-medium text-gray-800">rental printers</strong> and handle component-level fuser, roller, and <strong className="font-medium text-gray-800">printer AMC servicing</strong> so your team stays productive without unexpected downtime.
               </p>
             </div>
 

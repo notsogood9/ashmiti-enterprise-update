@@ -6,7 +6,7 @@ export default function RootPage() {
 }
 
 export const metadata = pageMetadata(
-  "Printer Rentals & IT Services in Vadodara, Gujarat",
-  "Rent printers, copiers and computers in Vadodara, Gujarat. Ask Ashmiti Enterprise about toner cartridge exchange, refilling and annual maintenance plans.",
+  "Printer Rental & Toner Refill Vadodara",
+  "Printer rental, HP/Canon toner cartridge refilling, printer AMC and IT equipment in Vadodara & GIDC. Request a quotation from Ashmiti Enterprise.",
   "/"
 );

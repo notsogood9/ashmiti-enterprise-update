@@ -23,7 +23,7 @@ export default function BlogCard({ post, homepage = false }: { post: PostSummary
         <div className={homepage ? "relative h-36 sm:h-40" : "relative h-40"}>
           <Image
             src={post.image}
-            alt=""
+            alt={`${post.title} — Ashmiti Enterprise Vadodara`}
             fill
             sizes={homepage ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             className="object-cover"

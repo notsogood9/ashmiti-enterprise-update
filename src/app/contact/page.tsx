@@ -36,6 +36,7 @@ export default function ContactPage() {
       {/* Contact Info Cards + Form & Details */}
       <section className="py-10 sm:py-16 bg-[#f8f9f8]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Contact details</h2>
           {/* 3 Equal-Height Contact Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
             {/* Phone */}

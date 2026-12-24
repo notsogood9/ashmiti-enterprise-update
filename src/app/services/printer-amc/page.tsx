@@ -268,6 +268,6 @@ export default function ManagedPrintingAndRentalServices() {
 
 export const metadata = pageMetadata(
   "Printer Rental & AMC in Vadodara",
-  "Discuss printer rentals, annual maintenance contracts and office equipment support in Vadodara. Confirm coverage, consumables and response terms in your quotation.",
+  "Printer AMC, laser printer repair and office equipment support in Vadodara & GIDC. Confirm SLA coverage, spares and preventive maintenance terms.",
   "/services/printer-amc"
 );

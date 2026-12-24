@@ -25,6 +25,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const manualPauseUntilRef = useRef(0);
   const dragStartX = useRef<number | null>(null);
+  const dragStartY = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
 
   // Track visibility so auto-rotate only runs when card is on screen
@@ -37,28 +38,36 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         const entry = entries[0];
         if (!entry) return;
         setInView(entry.isIntersecting);
+        if (!entry.isIntersecting) {
+          setOpen(false);
+        }
       },
-      { threshold: 0.45 }
+      { threshold: 0.4 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  // Gentle staggered auto-rotate (pauses on hover, reduced motion, or after manual toggle/swipe)
+  // Low-latency staggered auto-rotate on both mobile and desktop (pauses on hover, reduced motion, or manual interaction)
   useEffect(() => {
     if (!inView || isHovered) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const initialOffset = (plan.id - 1) * 1400;
+    const isMobile = window.matchMedia("(hover: none), (max-width: 767px)").matches;
+    const firstFlipDelay = isMobile ? 1200 : 1800 + (plan.id - 1) * 900;
+    const cycleMs = isMobile ? 5500 : 6500;
     let intervalId: ReturnType<typeof setInterval> | null = null;
 
     const startTimeout = setTimeout(() => {
+      if (Date.now() >= manualPauseUntilRef.current) {
+        setOpen((prev) => !prev);
+      }
       intervalId = setInterval(() => {
         if (Date.now() < manualPauseUntilRef.current) return;
         setOpen((prev) => !prev);
-      }, 6500);
-    }, 2600 + initialOffset);
+      }, cycleMs);
+    }, firstFlipDelay);
 
     return () => {
       clearTimeout(startTimeout);
@@ -72,14 +81,17 @@ export default function PlanCard({ plan }: { plan: Plan }) {
   };
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") return;
     dragStartX.current = e.clientX;
+    dragStartY.current = e.clientY;
     didSwipeRef.current = false;
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (dragStartX.current === null || didSwipeRef.current) return;
-    const delta = Math.abs(e.clientX - dragStartX.current);
-    if (delta >= 32) {
+    if (e.pointerType === "touch" || dragStartX.current === null || didSwipeRef.current) return;
+    const deltaX = Math.abs(e.clientX - dragStartX.current);
+    const deltaY = dragStartY.current !== null ? Math.abs(e.clientY - dragStartY.current) : 0;
+    if (deltaX >= 32 && deltaX > deltaY) {
       didSwipeRef.current = true;
       toggleManual();
     }
@@ -87,6 +99,31 @@ export default function PlanCard({ plan }: { plan: Plan }) {
 
   const handlePointerUp = () => {
     dragStartX.current = null;
+    dragStartY.current = null;
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    dragStartX.current = touch.clientX;
+    dragStartY.current = touch.clientY;
+    didSwipeRef.current = false;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    if (!touch || dragStartX.current === null || didSwipeRef.current) return;
+    const deltaX = Math.abs(touch.clientX - dragStartX.current);
+    const deltaY = dragStartY.current !== null ? Math.abs(touch.clientY - dragStartY.current) : 0;
+    if (deltaX >= 28 && deltaX > deltaY) {
+      didSwipeRef.current = true;
+      toggleManual();
+    }
+  };
+
+  const handleTouchEnd = () => {
+    dragStartX.current = null;
+    dragStartY.current = null;
   };
 
   return (
@@ -115,6 +152,9 @@ export default function PlanCard({ plan }: { plan: Plan }) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         <div className={styles.faces}>
           <div
@@ -142,7 +182,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
             </div>
           </div>
           <div className={styles.back} aria-hidden={!open} id={`plan-details-${plan.id}`}>
-            <h3 className="text-gray-950">{plan.title}</h3>
+            <p className="font-heading text-[clamp(1.5rem,1.42rem+0.35vw,1.75rem)] leading-[1.18] tracking-[-0.01em] font-normal text-gray-950" aria-hidden="true">{plan.title}</p>
             <p className="text-sm leading-relaxed text-gray-700">{plan.description}</p>
             <ul className="list-disc space-y-1 pl-4 text-sm text-gray-700 marker:text-emerald-700">
               {plan.features.map((feature) => (
