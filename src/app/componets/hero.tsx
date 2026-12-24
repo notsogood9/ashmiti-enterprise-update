@@ -134,14 +134,14 @@ export default function Hero() {
                 alt={slide.alt}
                 fill
                 priority={index === 0}
-                className="object-cover object-center"
+                className="object-cover object-center saturate-[1.18] contrast-[1.06] brightness-[1.05] sm:saturate-100 sm:contrast-100 sm:brightness-100"
                 sizes="100vw"
                 quality={85}
               />
             </div>
-            {/* Layered editorial shading for both light and dark modes */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/92 via-gray-950/60 to-gray-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent" />
+            {/* Layered editorial shading (lighter on mobile for vibrant imagery, unchanged on sm+) */}
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/75 via-gray-950/35 to-gray-950/15 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/45 via-gray-950/15 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
           </div>
         ))}
       </div>
@@ -153,7 +153,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.05)}
-            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-3 sm:mb-4"
+            className="hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-3 sm:mb-4"
           >
             {activeSlide.eyebrow}
           </motion.p>
@@ -162,7 +162,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.18)}
-            className="font-heading font-normal text-[#f4f3ee] mb-3 sm:mb-4"
+            className="font-heading font-normal text-[#f4f3ee] mb-4 sm:mb-4"
           >
             {activeSlide.heading}
           </motion.h1>
@@ -171,7 +171,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.32)}
-            className="text-sm sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-5 sm:mb-7"
+            className="hidden sm:block text-sm sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-5 sm:mb-7"
           >
             {activeSlide.subtitle}
           </motion.p>
