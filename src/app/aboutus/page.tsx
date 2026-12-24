@@ -65,14 +65,16 @@ function AboutUs() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
             {credentials.map(({ label, detail, logo, alt }) => (
               <div key={label} className="p-1.5 sm:p-2 text-center min-w-0">
-                <div className="relative mx-auto mb-2.5 h-12 w-24 sm:h-14 sm:w-28">
-                  <Image
-                    src={logo}
-                    alt={alt}
-                    fill
-                    sizes="(max-width: 640px) 96px, 112px"
-                    className="object-contain"
-                  />
+                <div className="client-logo-box mx-auto mb-2.5 h-16 sm:h-[72px] w-full max-w-[160px] rounded-lg p-2.5 sm:p-3">
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={logo}
+                      alt={alt}
+                      fill
+                      sizes="(max-width: 640px) 140px, 160px"
+                      className="object-contain mix-blend-multiply"
+                    />
+                  </div>
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-gray-900 leading-tight">{label}</div>
                 <div className="hidden sm:block text-xs text-gray-600 mt-1">{detail}</div>
