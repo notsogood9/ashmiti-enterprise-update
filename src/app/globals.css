@@ -183,6 +183,34 @@ main h3 {
   letter-spacing: -0.01em;
 }
 
+/* Mobile (< 640px) sizing restored to v4.0 compact scale while preserving desktop typography */
+@media (width < 40rem) {
+  :root {
+    --section-space: 1.5rem;
+    --card-heading-size: 1.1875rem;
+  }
+
+  .homepage h1 {
+    font-size: clamp(1.625rem, 7.5vw, 2rem);
+    line-height: 1.12;
+  }
+
+  main h1:where(:not(.homepage h1)) {
+    font-size: clamp(1.625rem, 1.375rem + 1.1vw, 2.125rem);
+    line-height: 1.18;
+  }
+
+  main h2 {
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    line-height: 1.18;
+  }
+
+  main h3 {
+    font-size: var(--card-heading-size);
+    line-height: 1.25;
+  }
+}
+
 /* Body copy aligned optically and rhythmically with Instrument Serif headings */
 main p:where(:not(.text-xs, .text-sm, [class*="text-["], a p, aside p, form p, nav p, button p, [role="status"])) {
   font-size: clamp(1rem, 0.975rem + 0.15vw, 1.0625rem);
@@ -603,10 +631,6 @@ html.dark textarea {
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-main section {
-  overflow-x: clip;
 }
 
 img,

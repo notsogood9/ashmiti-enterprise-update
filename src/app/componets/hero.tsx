@@ -111,7 +111,7 @@ export default function Hero() {
     <section
       data-hero-section
       aria-label="Featured services"
-      className="relative w-full min-h-[640px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950"
+      className="relative w-full min-h-[24rem] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
@@ -145,13 +145,13 @@ export default function Hero() {
       </div>
 
       {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-28 pb-12 sm:pb-16">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-28 sm:pb-16">
         <div key={activeSlide.id} className="max-w-2xl text-left">
           <motion.p
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.05)}
-            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3.5 py-1 text-xs sm:text-sm font-medium tracking-wide text-emerald-300 mb-4"
+            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-3 sm:mb-4"
           >
             {activeSlide.eyebrow}
           </motion.p>
@@ -160,7 +160,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.18)}
-            className="font-heading font-normal text-[#f4f3ee] mb-4"
+            className="font-heading font-normal text-[#f4f3ee] mb-3 sm:mb-4"
           >
             {activeSlide.heading}
           </motion.h1>
@@ -169,7 +169,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.32)}
-            className="text-base sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-7"
+            className="text-sm sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-5 sm:mb-7"
           >
             {activeSlide.subtitle}
           </motion.p>
@@ -178,11 +178,11 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.46)}
-            className="flex flex-wrap items-center gap-3"
+            className="flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
             <Link
               href={activeSlide.primary.href}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-[#f8f8f5] hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-11"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f8f8f5] hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-10 sm:min-h-11"
             >
               <span>{activeSlide.primary.label}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -190,7 +190,7 @@ export default function Hero() {
 
             <Link
               href={activeSlide.secondary.href}
-              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-5 py-3 text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-11"
+              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-10 sm:min-h-11"
             >
               {activeSlide.secondary.label}
             </Link>
@@ -198,7 +198,7 @@ export default function Hero() {
         </div>
 
         {/* Slide Indicators (always visible and accessible) */}
-        <div className="mt-8 flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+        <div className="mt-5 sm:mt-8 flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
           {SLIDES.map((slide, index) => (
             <button
               key={slide.id}

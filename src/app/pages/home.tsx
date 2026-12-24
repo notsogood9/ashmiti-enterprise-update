@@ -14,7 +14,7 @@ import ScrollReveal from '../componets/ScrollReveal'
 
 const Home = () => {
   return (
-    <div className='homepage w-full overflow-x-hidden'>
+    <div className='homepage w-full'>
       <Hero />
       <ScrollReveal><HomeWhatWeDo /></ScrollReveal>
       <ScrollReveal><Stats /></ScrollReveal>
