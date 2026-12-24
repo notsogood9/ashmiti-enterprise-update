@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import EnquiryDialog from "./EnquiryDialog";
 
 const SLIDES = [
   {
@@ -57,6 +58,7 @@ const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const touchStart = useRef<number | null>(null);
   const touchEnd = useRef<number | null>(null);
@@ -69,12 +71,12 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-play slides (paused when reduced motion is enabled)
+  // Auto-play slides (paused when reduced motion is enabled or quote popup is open)
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || quoteOpen) return;
     const interval = setInterval(nextSlide, 5600);
     return () => clearInterval(interval);
-  }, [nextSlide, prefersReducedMotion]);
+  }, [nextSlide, prefersReducedMotion, quoteOpen]);
 
   const minSwipeDistance = 50;
 
@@ -186,12 +188,13 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
-            <Link
-              href={activeSlide.secondary.href}
-              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-10 sm:min-h-11"
+            <button
+              type="button"
+              onClick={() => setQuoteOpen(true)}
+              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-10 sm:min-h-11 cursor-pointer"
             >
               {activeSlide.secondary.label}
-            </Link>
+            </button>
           </motion.div>
         </div>
 
@@ -223,6 +226,14 @@ export default function Hero() {
           className="h-full bg-[#1fa947] animate-progress origin-left"
         />
       </div>
+
+      {/* Hero Quote Popup Form */}
+      <EnquiryDialog
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        title="Request a Quote"
+        defaultService={activeSlide.heading}
+      />
     </section>
   );
 }
