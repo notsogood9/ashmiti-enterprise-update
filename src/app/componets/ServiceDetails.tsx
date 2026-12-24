@@ -23,7 +23,7 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Our Offerings", item: absoluteUrl("/services") },
+          { "@type": "ListItem", position: 2, name: "Solutions", item: absoluteUrl("/services") },
           { "@type": "ListItem", position: 3, name: service.title, item: absoluteUrl(`/services/${slug}`) },
         ],
       },

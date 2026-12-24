@@ -91,7 +91,7 @@ function OurOfferingsPage() {
 export default OurOfferingsPage;
 
 export const metadata = pageMetadata(
-  "Printing & IT Services in Vadodara",
-  "Explore cartridge refilling, remanufactured toner, printer rentals, AMC, refurbished products and IT equipment from Ashmiti Enterprise in Vadodara.",
+  "Solutions – Printing & IT Services in Vadodara",
+  "Explore cartridge refilling, remanufactured toner, printer rentals, AMC, refurbished products and IT equipment solutions from Ashmiti Enterprise in Vadodara.",
   "/services"
 );

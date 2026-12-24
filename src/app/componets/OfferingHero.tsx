@@ -38,7 +38,7 @@ export default function OfferingHero({
         <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-gray-500 mb-6 flex flex-wrap items-center gap-2">
           <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
           <span className="text-gray-300">/</span>
-          <Link href="/services" className="hover:text-emerald-700 transition-colors">Our Offerings</Link>
+          <Link href="/services" className="hover:text-emerald-700 transition-colors">Solutions</Link>
           <span className="text-gray-300">/</span>
           <span className="text-gray-900 font-medium">{breadcrumbLabel}</span>
         </nav>

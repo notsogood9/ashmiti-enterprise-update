@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { business, mapUrl, reviewUrl } from "@/lib/business";
+import { GoogleMapsIcon, GoogleBusinessIcon } from "./GoogleBrandIcons";
 
 export type GbpReview = {
   author: string;
@@ -112,24 +113,29 @@ export default function GoogleReviewsSection() {
             </p>
           </div>
 
-          {/* Balanced Action Pair */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {/* Symbol-only Action Pair with accessible alt text & tooltips */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm font-medium hover:border-gray-900 transition-colors"
+              title="Open Ashmiti Enterprise on Google Maps"
+              aria-label="Open Ashmiti Enterprise on Google Maps"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
             >
-              <span>Read Reviews</span>
-              <ArrowUpRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
+              <GoogleMapsIcon className="h-5 w-5 shrink-0" />
+              <span className="sr-only">Open Ashmiti Enterprise on Google Maps</span>
             </a>
             <a
               href={reviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-[#16803c] text-white text-sm font-medium hover:bg-[#136c33] transition-colors"
+              title="Leave a review on Google Business Profile"
+              aria-label="Leave a review on Google Business Profile"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
             >
-              Write a Review
+              <GoogleBusinessIcon className="h-5 w-5 shrink-0" />
+              <span className="sr-only">Leave a review on Google Business Profile</span>
             </a>
           </div>
         </div>

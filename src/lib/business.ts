@@ -5,8 +5,9 @@ export const business = {
   foundingYear: "2002",
   phone: "+91 98245 41183",
   phoneHref: "tel:+919824541183",
-  secondaryPhone: "+91 98245 41188",
-  ctaPhone: "+91-9898055058",
+  secondaryPhone: "+91 98980 55058",
+  secondaryPhoneHref: "tel:+919898055058",
+  ctaPhone: "+91 98980 55058",
   ctaPhoneHref: "tel:+919898055058",
   ctaWhatsappHref: "https://wa.me/919898055058",
   email: "sales@ashmitienterprise.com",
@@ -39,3 +40,5 @@ export const business = {
 };
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${business.name}, ${business.streetAddress}, ${business.locality} ${business.postalCode}`)}&query_place_id=${encodeURIComponent(business.googlePlaceId)}`;
 export const reviewUrl = `https://search.google.com/local/writereview?placeid=${encodeURIComponent(business.googlePlaceId)}`;
+export const whatsappHref = (message: string) =>
+  `${business.ctaWhatsappHref}?text=${encodeURIComponent(message)}`;

@@ -62,13 +62,13 @@ export default function ClienteleSection() {
               key={client.name}
               className="group flex flex-col items-center justify-center text-center min-w-0 px-1"
             >
-              <div className="relative w-full h-12 sm:h-14 mb-2">
+              <div className="product-stage relative w-full h-14 sm:h-16 mb-2 rounded-lg border border-gray-200/70">
                 <Image
                   src={client.logo}
                   alt={`${client.name} logo`}
                   fill
                   sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 180px"
-                  className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-300"
+                  className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                   unoptimized={client.logo.endsWith(".gif")}
                 />
               </div>

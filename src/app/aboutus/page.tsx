@@ -16,7 +16,7 @@ import CartridgeTestingProcess from '../componets/CartridgeTestingProcess'
 const credentials = [
   { label: "GST Registered", detail: "Compliant B2B tax invoicing", logo: "/credentials/gst.png", alt: "GST India logo" },
   { label: "MSME Registered", detail: "Verified Indian enterprise", logo: "/credentials/msme.svg", alt: "Ministry of MSME India logo" },
-  { label: "GeM Registered", detail: "Government e-Marketplace seller", logo: "/credentials/gem.svg", alt: "GeM Government e-Marketplace logo" },
+  { label: "GeM Registered", detail: "Government e-Marketplace seller", logo: "/credentials/gem.png", alt: "GeM Government e-Marketplace logo" },
   { label: "Baroda IT Association", detail: "Active industry member", logo: "/credentials/bita.png", alt: "Baroda IT Association (BITA) logo" },
   { label: "Gujarat Govt. Recognised", detail: "Approved regional supplier", logo: "/credentials/gujarat-govt.svg", alt: "Government of Gujarat official seal" },
 ];
@@ -65,13 +65,13 @@ function AboutUs() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
             {credentials.map(({ label, detail, logo, alt }) => (
               <div key={label} className="p-1.5 sm:p-2 text-center min-w-0">
-                <div className="relative mx-auto mb-2 sm:mb-2.5 h-11 w-20 sm:h-14 sm:w-28">
+                <div className="product-stage relative mx-auto mb-2.5 h-14 w-28 sm:h-16 sm:w-32 rounded-lg border border-gray-200/80 p-1.5">
                   <Image
                     src={logo}
                     alt={alt}
                     fill
-                    sizes="(max-width: 640px) 80px, 112px"
-                    className="object-contain"
+                    sizes="(max-width: 640px) 112px, 128px"
+                    className="object-contain p-1.5"
                   />
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-gray-900 leading-tight">{label}</div>

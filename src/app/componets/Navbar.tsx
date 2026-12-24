@@ -53,7 +53,7 @@ const SERVICES = [
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/aboutus", label: "About" },
-  { href: "/services", label: "Services", desktopLabel: "Our Offerings", hasDropdown: true },
+  { href: "/services", label: "Solutions", desktopLabel: "Solutions", hasDropdown: true },
   { href: "/contact", label: "Contact" },
   { href: "/blog", label: "Blog" },
   { href: "/careers", label: "Careers" },

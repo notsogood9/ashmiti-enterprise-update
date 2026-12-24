@@ -126,7 +126,7 @@ export default function ServiceAreas() {
                 )}
               </div>
 
-              <div className="px-2 sm:px-10 py-2">
+              <div className="product-stage rounded-xl px-2 sm:px-10 py-3">
                 <div className="relative mx-auto w-full min-w-[260px] max-w-[680px] aspect-[666.67/777.33]">
                   {/* Accurate India Outline Base */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -38,8 +38,8 @@ export default function Stats() {
                 <path d="M2 12h20" />
               </svg>
             </div>
-            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">2000+</dd>
-            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">Projects Delivered</dt>
+            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">1000+</dd>
+            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">Service Clients</dt>
           </div>
 
           <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-4 py-1 sm:py-2">

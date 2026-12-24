@@ -1,4 +1,5 @@
 import { business, mapUrl, reviewUrl } from "@/lib/business";
+import { GoogleMapsIcon, GoogleBusinessIcon } from "./GoogleBrandIcons";
 
 
 import React from 'react';
@@ -30,25 +31,28 @@ export default function AddressLocation() {
               <p className="text-gray-700 mb-4">{business.locality} - {business.postalCode}</p>
               <p className="text-gray-700 mb-1">{business.region}, India</p>
               <p className="text-sm text-gray-600 mt-2">{business.hoursNote}</p>
-              <div className="flex flex-wrap items-center gap-4 mt-4">
+              <div className="flex items-center gap-3 mt-4">
                 <a
                   href={mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-green-700 hover:text-green-800 font-semibold inline-flex items-center"
+                  title="View Ashmiti Enterprise on Google Maps"
+                  aria-label="View Ashmiti Enterprise on Google Maps"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
                 >
-                  View on Google Maps
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-6l6 6m0 0l-6 6m6-6H3" />
-                  </svg>
+                  <GoogleMapsIcon className="h-5 w-5 shrink-0" />
+                  <span className="sr-only">View Ashmiti Enterprise on Google Maps</span>
                 </a>
                 <a
                   href={reviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
+                  title="Leave a Google Business Review"
+                  aria-label="Leave a Google Business Review"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
                 >
-                  Leave a Google Review
+                  <GoogleBusinessIcon className="h-5 w-5 shrink-0" />
+                  <span className="sr-only">Leave a Google Business Review</span>
                 </a>
               </div>
             </div>
@@ -73,8 +77,8 @@ export default function AddressLocation() {
                   </svg>
                   Phone
                 </h4>
-                <p className="text-gray-700 mb-2"><a href={business.phoneHref} className="text-green-600 hover:text-green-700 font-medium">9824541183</a> / <a href="tel:+919824541188" className="text-green-600 hover:text-green-700 font-medium">9824541188</a></p>
-                <p className="text-gray-700 text-sm">Support: <a href={business.phoneHref} className="text-green-600 hover:text-green-700 font-medium">9824541183</a></p>
+                <p className="text-gray-700 mb-2"><a href={business.ctaPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.ctaPhone}</a> / <a href={business.phoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.phone}</a></p>
+                <p className="text-gray-700 text-sm">Support: <a href={business.ctaPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.ctaPhone}</a></p>
               </div>
             </div>
           </div>

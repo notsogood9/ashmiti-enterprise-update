@@ -4,6 +4,7 @@ import React from 'react';
 import EnquiryForm from '@/app/componets/EnquiryForm';
 import SocialLinks from '@/app/componets/SocialLinks';
 import { business, mapUrl, reviewUrl } from '@/lib/business';
+import { GoogleMapsIcon, GoogleBusinessIcon } from '@/app/componets/GoogleBrandIcons';
 import Link from 'next/link';
 
 
@@ -47,11 +48,11 @@ export default function ContactPage() {
               </div>
               <h3 className="text-xl font-heading font-semibold text-gray-800 mb-2">Call Us</h3>
               <p className="text-gray-600 mb-3">{business.hoursNote}</p>
-              <a href="tel:+919824541183" className="text-emerald-600 font-medium hover:text-emerald-700 block mb-1">
-                +91 98245 41183
+              <a href={business.ctaPhoneHref} className="text-emerald-600 font-medium hover:text-emerald-700 block mb-1">
+                {business.ctaPhone}
               </a>
-              <a href="tel:+919824541188" className="text-emerald-600 font-medium hover:text-emerald-700 block">
-                +91 98245 41188
+              <a href={business.phoneHref} className="text-emerald-600 font-medium hover:text-emerald-700 block">
+                {business.phone}
               </a>
             </div>
 
@@ -86,12 +87,28 @@ export default function ContactPage() {
                 Ashmiti Enterprise,<br />
                 {business.streetAddress},<br />{business.locality} - {business.postalCode}, {business.region}
               </address>
-              <div className="flex flex-wrap gap-3 text-sm">
-                <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
-                  Google Maps
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open Ashmiti Enterprise on Google Maps"
+                  aria-label="Open Ashmiti Enterprise on Google Maps"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
+                >
+                  <GoogleMapsIcon className="h-5 w-5 shrink-0" />
+                  <span className="sr-only">Open Ashmiti Enterprise on Google Maps</span>
                 </a>
-                <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-700 font-semibold underline hover:text-emerald-800">
-                  Leave a Review
+                <a
+                  href={reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Leave a Google Business Review"
+                  aria-label="Leave a Google Business Review"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
+                >
+                  <GoogleBusinessIcon className="h-5 w-5 shrink-0" />
+                  <span className="sr-only">Leave a Google Business Review</span>
                 </a>
               </div>
             </div>
@@ -146,7 +163,19 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <p className="text-center pb-4"><a href={mapUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">Open address in Google Maps</a></p>
+      <div className="flex justify-center pb-4">
+        <a
+          href={mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open address in Google Maps"
+          aria-label="Open address in Google Maps"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gray-300 bg-white hover:border-gray-900 transition-colors"
+        >
+          <GoogleMapsIcon className="h-5 w-5 shrink-0" />
+          <span className="sr-only">Open address in Google Maps</span>
+        </a>
+      </div>
       {/* Map Section */}
       <section className="py-16 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

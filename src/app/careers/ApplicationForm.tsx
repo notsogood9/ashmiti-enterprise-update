@@ -23,20 +23,6 @@ const openings = [
     skills: "B.Com / accounting graduate or fresher with TallyPrime, basic GST invoicing, and MS Excel familiarity.",
   },
   {
-    title: "Field Technician – Printer Repair",
-    experience: "0–1 Year",
-    type: "Full-time · Vadodara",
-    vacancies: "1 vacancy",
-    summary:
-      "Visit corporate offices and client sites across Vadodara to diagnose, service, and maintain laser printers and MFPs.",
-    responsibilities: [
-      "Diagnose paper jams, print-quality defects, fuser/roller wear, and USB/network connectivity faults.",
-      "Carry out preventive AMC servicing, replace worn spares, and run test prints before closing jobs.",
-      "Maintain clear service visit logs and explain basic printer care to client staff.",
-    ],
-    skills: "ITI / Diploma or hands-on interest in printer hardware troubleshooting, neat service notes, and two-wheeler licence preferred.",
-  },
-  {
     title: "Computer Repair Technician",
     experience: "0–1 Year",
     type: "Full-time · Vadodara",
@@ -51,60 +37,18 @@ const openings = [
     skills: "Basic PC/laptop hardware diagnostics, Windows installation/troubleshooting, and careful handling of equipment.",
   },
   {
-    title: "Cartridge Remanufacturing Technician",
+    title: "Field Toner Cartridge Technician",
     experience: "0–1 Year",
-    type: "Full-time · Vadodara Workshop",
-    vacancies: "2 vacancies",
-    summary:
-      "Join our in-house remanufacturing workshop to inspect, rebuild, and print-test laser toner cartridges (full training provided).",
-    responsibilities: [
-      "Sort incoming empty cartridges and inspect shells, OPC drums, wiper blades, PCRs, and gears.",
-      "Clean, replace worn internal components, refill with quality toner, and seal cartridges neatly.",
-      "Run multi-page print anomaly tests to verify dark, streak-free output before packing.",
-    ],
-    skills: "Attention to detail, willingness to learn hands-on assembly, and commitment to clean workshop practices. Freshers welcome.",
-  },
-  {
-    title: "B2B Sales & Client Relations Executive",
-    experience: "0–1 Year",
-    type: "Full-time · Vadodara",
+    type: "Full-time · Vadodara (Field & Workshop)",
     vacancies: "1 vacancy",
     summary:
-      "Connect with offices, factories, and institutions in Vadodara & GIDC estates for printer rentals, AMC, and cartridge supplies.",
+      "Handle laser toner cartridge rebuilding, refilling, print-testing, and on-site cartridge exchange and checks across Vadodara (training provided).",
     responsibilities: [
-      "Follow up on incoming website, phone, and WhatsApp enquiries and understand client printing needs.",
-      "Share quotations, schedule demos or site assessments, and build long-term B2B relationships.",
-      "Coordinate with the technical and dispatch teams to ensure smooth onboarding of new clients.",
+      "Inspect empty laser cartridges and replace worn OPC drums, wiper blades, PCRs, and seals.",
+      "Refill calibrated toner, run multi-page print-quality checks, and pack tested cartridges cleanly.",
+      "Visit corporate offices across Vadodara & GIDC for cartridge exchanges, basic printer checks, and empty-shell pickups.",
     ],
-    skills: "Clear communication in Gujarati, Hindi, and English, polite follow-up habits, and basic computer/spreadsheet skills.",
-  },
-  {
-    title: "Service Coordinator & Front Desk Executive",
-    experience: "0–1 Year",
-    type: "Full-time · Lalita Tower, Vadodara",
-    vacancies: "1 vacancy",
-    summary:
-      "Act as the first point of contact for walk-in clients and phone enquiries while coordinating technician schedules.",
-    responsibilities: [
-      "Answer client calls and WhatsApp messages, log printer/cartridge service requests, and confirm appointments.",
-      "Assign and track daily field technician visits and cartridge pickup/delivery schedules.",
-      "Maintain customer records, quotation follow-ups, and front-desk reception readiness.",
-    ],
-    skills: "Good phone etiquette, organised record-keeping, basic MS Office/Google Sheets, and Gujarati/Hindi/English communication.",
-  },
-  {
-    title: "Inventory & Dispatch Executive",
-    experience: "0–1 Year",
-    type: "Full-time · Vadodara",
-    vacancies: "1 vacancy",
-    summary:
-      "Manage warehouse stock of laser printers, toner cartridges, and spare parts while coordinating timely local dispatches.",
-    responsibilities: [
-      "Track inward/outward stock of cartridges, printers, and spare parts and update daily inventory sheets.",
-      "Pack tested cartridges and equipment securely and verify delivery challans before dispatch.",
-      "Track empty cartridge collections returned against filled units from corporate clients.",
-    ],
-    skills: "Basic inventory tracking, accuracy with part/model numbers, and teamwork with workshop and delivery staff.",
+    skills: "Attention to detail, willingness to learn hands-on cartridge assembly, neat service habits, and two-wheeler licence preferred.",
   },
 ];
 

@@ -4,47 +4,33 @@ import ApplicationForm from "./ApplicationForm";
 
 export const metadata = pageMetadata(
   "Careers in Vadodara (0–1 Yr Exp)",
-  "Apply for 0–1 year jobs in Vadodara at Ashmiti Enterprise: Tally accountant, printer & computer technician, cartridge refilling, B2B sales & dispatch.",
+  "Apply for 3 open roles in Vadodara at Ashmiti Enterprise: Tally Accountant, Computer Repair Technician, and Field Toner Cartridge Technician.",
   "/careers"
 );
 
 const jobPostings = [
   {
     title: "Tally Accountant (0–1 Year Experience)",
+    vacancies: 1,
     description:
       "Handle daily accounting entries in TallyPrime, bank reconciliation, GST billing, and invoice tracking for B2B printing and IT contracts in Vadodara.",
   },
   {
-    title: "Field Technician – Printer Repair (0–1 Year Experience)",
-    description:
-      "Visit client offices across Vadodara to diagnose paper jams, print-quality defects, connectivity faults, and perform preventive AMC servicing.",
-  },
-  {
     title: "Computer Repair Technician (0–1 Year Experience)",
+    vacancies: 1,
     description:
       "Diagnose and repair desktop PCs and business laptops, perform RAM/SSD upgrades, install Windows OS and drivers, and run pre-delivery quality checks.",
   },
   {
-    title: "Cartridge Remanufacturing Technician (0–1 Year Experience)",
+    title: "Field Toner Cartridge Technician (0–1 Year Experience)",
+    vacancies: 1,
     description:
-      "In-house laser toner cartridge inspection, component replacement (OPC drum, blade, PCR), refilling, and multi-print quality testing in Vadodara. Training provided.",
-  },
-  {
-    title: "B2B Sales & Client Relations Executive (0–1 Year Experience)",
-    description:
-      "Connect with offices and GIDC units in Vadodara for printer rentals, AMC, and remanufactured cartridges, prepare quotations, and follow up on enquiries.",
-  },
-  {
-    title: "Service Coordinator & Front Desk Executive (0–1 Year Experience)",
-    description:
-      "Handle client calls and WhatsApp enquiries, log printer and cartridge service tickets, and coordinate daily technician visit schedules at Lalita Tower, Vadodara.",
-  },
-  {
-    title: "Inventory & Dispatch Executive (0–1 Year Experience)",
-    description:
-      "Manage warehouse stock of laser printers, toner cartridges, and spare parts, pack outgoing deliveries, and track empty cartridge collections in Vadodara.",
+      "Handle laser toner cartridge inspection, remanufacturing (OPC drum, wiper blade, PCR), refilling, multi-print testing, and client-site cartridge exchange across Vadodara. Training provided.",
   },
 ];
+
+const totalPositions = jobPostings.length;
+const totalVacancies = jobPostings.reduce((sum, job) => sum + job.vacancies, 0);
 
 const careersSchema = {
   "@context": "https://schema.org",
@@ -85,10 +71,19 @@ export default function CareersPage() {
       />
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 max-w-2xl">
-          <p className="mb-3 text-xs sm:text-sm font-medium text-emerald-700">Careers · Vadodara</p>
+          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+            <p className="text-xs sm:text-sm font-medium text-emerald-700">Careers · Vadodara</p>
+            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-medium text-emerald-800">
+              {totalPositions} Open Positions · {totalVacancies} Total Vacancies
+            </span>
+          </div>
           <h1 className="font-heading font-normal text-gray-950 mb-4">Work with Ashmiti Enterprise</h1>
           <p className="leading-relaxed text-gray-600">
-            Explore our entry-level (0–1 year experience) openings below or <a href="#application" className="font-medium text-emerald-800 underline">send a general application</a>. Freshers with strong willingness to learn are welcome.
+            Explore our {totalPositions} entry-level (0–1 year experience) openings below or{" "}
+            <a href="#application" className="font-medium text-emerald-800 underline">
+              send a general application
+            </a>
+            . Freshers with strong willingness to learn are welcome.
           </p>
         </header>
         <ApplicationForm />

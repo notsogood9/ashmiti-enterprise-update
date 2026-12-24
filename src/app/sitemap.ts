@@ -1,7 +1,39 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog-posts";
 import { absoluteUrl } from "@/lib/seo";
+
+const STATIC_ROUTES: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}> = [
+  { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/services", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/remanufactured-cartridge", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/printer-amc", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/printer-it-equipment", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/refurbished-products", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/aboutus", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/careers", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/support/faq", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/support/warranty", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/support/returns", changeFrequency: "yearly", priority: 0.6 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", "/aboutus", "/services", "/contact", "/careers", "/blog", "/services/remanufactured-cartridge", "/services/refurbished-products", "/services/printer-it-equipment", "/services/printer-amc", "/support/faq", "/support/warranty", "/support/returns"];
-  return [...routes.map(path => ({ url: absoluteUrl(path) })), ...blogPosts.map(post => ({ url: absoluteUrl(`/blog/${post.id}`), lastModified: post.modifiedDate }))];
+  return [
+    ...STATIC_ROUTES.map(({ path, changeFrequency, priority }) => ({
+      url: absoluteUrl(path),
+      changeFrequency,
+      priority,
+    })),
+    ...blogPosts.map((post) => ({
+      url: absoluteUrl(`/blog/${post.id}`),
+      lastModified: post.modifiedDate,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+  ];
 }

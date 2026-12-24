@@ -48,6 +48,11 @@ export const metadata: Metadata = {
     "computer rental Vadodara",
     "photocopier MFP rental Vadodara",
     "cartridge refilling Jetalpur Alkapuri Makarpura GIDC",
+    "printer repair Akota Race Course Fatehgunj Manjalpur Gotri Karelibaug",
+    "printer rental Waghodia Savli Halol Nandesari Gorwa GIDC",
+    "cartridge refilling near me",
+    "top cartridge refilling in Vadodara",
+    "top toner cartridge refilling near me Vadodara",
   ],
   other: {
     "geo.region": "IN-GJ",
@@ -69,15 +74,38 @@ const organization = {
       logo: absoluteUrl("/hero.png"),
       image: absoluteUrl("/aboutImages/signboard-1200.webp"),
       hasMap: mapUrl,
-      telephone: business.phone,
+      telephone: [business.ctaPhone, business.phone],
       email: business.email,
       foundingDate: business.foundingYear,
       priceRange: "₹₹",
       founder: { "@type": "Person", name: "Ramnath Mishra" },
       memberOf: { "@type": "Organization", name: "Baroda IT Association" },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: business.ctaPhone,
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Gujarati"],
+        },
+        {
+          "@type": "ContactPoint",
+          telephone: business.phone,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Gujarati"],
+        },
+      ],
+      hasCredential: [
+        { "@type": "EducationalOccupationalCredential", name: "GST Registered Enterprise" },
+        { "@type": "EducationalOccupationalCredential", name: "MSME Registered (Udyam)" },
+        { "@type": "EducationalOccupationalCredential", name: "GeM (Government e-Marketplace) Registered Seller" },
+      ],
       knowsAbout: [
         "Remanufactured Laser Toner Cartridges",
         "Cartridge Refilling (HP 12A, 88A, 78A, Canon 337)",
+        "Top Cartridge Refilling and Doorstep Toner Exchange in Vadodara",
+        "Local Cartridge Refilling Near Me across Jetalpur, Alkapuri, Makarpura GIDC & Baroda",
         "Office Printer, Photocopier & MFP Rental",
         "Laptop & Computer Rental in Vadodara (Baroda)",
         "Printer Annual Maintenance Contract (AMC)",
@@ -144,6 +172,37 @@ const organization = {
       ],
       areaServed: [
         { "@type": "City", name: "Vadodara" },
+        ...[
+          ...business.vadodaraAreas,
+          "Race Course",
+          "Akota",
+          "Fatehgunj",
+          "Karelibaug",
+          "Manjalpur",
+          "Tarsali",
+          "Sama",
+          "Harni",
+          "Chhani",
+          "Nizampura",
+          "Ellora Park",
+          "Subhanpura",
+          "Vasna-Bhayli",
+          "Atladara",
+          "Kalali",
+          "Raopura",
+          "Old Padra Road",
+          "Productivity Road",
+          "Gorwa GIDC",
+          "Waghodia GIDC",
+          "Savli GIDC",
+          "Halol GIDC",
+          "Por GIDC",
+          "Ranoli",
+        ].map((area) => ({ "@type": "Place", name: `${area}, Vadodara` })),
+        { "@type": "City", name: "Anand" },
+        { "@type": "City", name: "Nadiad" },
+        { "@type": "City", name: "Bharuch" },
+        { "@type": "City", name: "Ankleshwar" },
         { "@type": "City", name: "Ahmedabad" },
         { "@type": "City", name: "Surat" },
         { "@type": "City", name: "Rajkot" },
@@ -173,6 +232,9 @@ const organization = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
+      <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />
+      </head>
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         <script
           dangerouslySetInnerHTML={{

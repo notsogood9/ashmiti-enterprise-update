@@ -105,7 +105,7 @@ export default function ServicesOverview() {
             Four Core Offerings
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-            Our Offerings
+            Solutions
           </h2>
           <p className="text-sm sm:text-base text-gray-600">
             Compare options, key benefits, and local availability across cartridges, refurbished hardware, managed print AMC, and office IT equipment.

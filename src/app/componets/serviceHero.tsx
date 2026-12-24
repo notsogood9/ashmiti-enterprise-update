@@ -13,7 +13,7 @@ export default function ServiceHero() {
             Home
           </Link>
           <span className="text-gray-300">/</span>
-          <span className="text-gray-900 font-medium">Our Offerings</span>
+          <span className="text-gray-900 font-medium">Solutions</span>
         </nav>
 
         <div className="max-w-3xl">
@@ -21,7 +21,7 @@ export default function ServiceHero() {
             Printing &amp; IT Infrastructure · Vadodara
           </p>
           <h1 className="font-heading font-normal text-gray-950 mb-4">
-            Complete IT and printing offerings for your business
+            Complete IT and printing solutions for your business
           </h1>
           <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-3">
             Explore Ashmiti’s portfolio across remanufactured toner cartridges, commercial printers, IT hardware rentals, and managed maintenance contracts.

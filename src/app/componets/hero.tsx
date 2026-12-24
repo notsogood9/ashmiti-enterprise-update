@@ -137,7 +137,9 @@ export default function Hero() {
                 quality={85}
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-950/55 to-gray-950/35" />
+            {/* Layered editorial shading for both light and dark modes */}
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/92 via-gray-950/60 to-gray-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent" />
           </div>
         ))}
       </div>
@@ -149,7 +151,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.05)}
-            className="inline-flex items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-3.5 py-1 text-xs sm:text-sm font-medium tracking-wide text-emerald-300 mb-4"
+            className="inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/25 backdrop-blur-sm px-3.5 py-1 text-xs sm:text-sm font-medium tracking-wide text-emerald-300 mb-4"
           >
             {activeSlide.eyebrow}
           </motion.p>
@@ -158,7 +160,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.18)}
-            className="font-heading font-normal text-white mb-4"
+            className="font-heading font-normal text-[#f4f3ee] mb-4"
           >
             {activeSlide.heading}
           </motion.h1>
@@ -167,7 +169,7 @@ export default function Hero() {
             initial={revealInitial}
             animate={revealAnimate}
             transition={makeTransition(0.32)}
-            className="text-base sm:text-lg text-gray-200 leading-relaxed max-w-xl mb-7"
+            className="text-base sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-7"
           >
             {activeSlide.subtitle}
           </motion.p>
@@ -180,7 +182,7 @@ export default function Hero() {
           >
             <Link
               href={activeSlide.primary.href}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-11"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-[#f8f8f5] hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-11"
             >
               <span>{activeSlide.primary.label}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -188,7 +190,7 @@ export default function Hero() {
 
             <Link
               href={activeSlide.secondary.href}
-              className="inline-flex items-center justify-center rounded-lg border border-white/40 bg-white/10 backdrop-blur-sm px-5 py-3 text-[15px] font-medium text-white hover:bg-white hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-11"
+              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-5 py-3 text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-11"
             >
               {activeSlide.secondary.label}
             </Link>

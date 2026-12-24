@@ -6,6 +6,7 @@ import Link from "next/link";
 import { business, mapUrl, reviewUrl } from "@/lib/business";
 import SocialLinks from "./SocialLinks";
 import { LatestUpdatesButton, WhatsAppChatButton } from "./QuickInfoPopup";
+import { GoogleMapsIcon, GoogleBusinessIcon } from "./GoogleBrandIcons";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -71,11 +72,11 @@ export default function Footer() {
                     <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                 </div>
                 <div>
-                  <a href={business.phoneHref} className="text-gray-300 hover:text-green-400 transition-colors block">
-                    {business.phone}
+                  <a href={business.ctaPhoneHref} className="text-gray-300 hover:text-green-400 transition-colors block">
+                    {business.ctaPhone}
                   </a>
-                  <a href="tel:+919824541188" className="text-gray-300 hover:text-green-400 transition-colors block mt-1">
-                    +91 98245 41188
+                  <a href={business.phoneHref} className="text-gray-300 hover:text-green-400 transition-colors block mt-1">
+                    {business.phone}
                   </a>
                 </div>
               </div>
@@ -103,12 +104,28 @@ export default function Footer() {
                     Ashmiti Enterprise,<br />
                     {business.streetAddress},<br />{business.locality} - {business.postalCode}, {business.region}
                   </address>
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs">
-                    <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:text-green-300 underline">
-                      Google Maps Directions
+                  <div className="mt-2.5 flex items-center gap-2.5">
+                    <a
+                      href={mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Google Maps Directions"
+                      aria-label="Google Maps Directions"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:border-emerald-400 transition-colors"
+                    >
+                      <GoogleMapsIcon className="h-4 w-4 shrink-0" />
+                      <span className="sr-only">Google Maps Directions</span>
                     </a>
-                    <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="text-green-400 hover:text-green-300 underline">
-                      Review us on Google
+                    <a
+                      href={reviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Leave a Google Business Review"
+                      aria-label="Leave a Google Business Review"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-700 bg-gray-900 hover:border-emerald-400 transition-colors"
+                    >
+                      <GoogleBusinessIcon className="h-4 w-4 shrink-0" />
+                      <span className="sr-only">Leave a Google Business Review</span>
                     </a>
                   </div>
                 </div>
