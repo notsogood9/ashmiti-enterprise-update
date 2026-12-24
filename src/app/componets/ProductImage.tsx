@@ -19,7 +19,7 @@ export default function ProductImage({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-lg sm:rounded-xl bg-white ${
+      className={`product-stage relative w-full overflow-hidden rounded-lg sm:rounded-xl ${
         compact ? "h-20 sm:h-36" : "h-28 sm:h-36"
       }`}
     >

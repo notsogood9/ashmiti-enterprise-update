@@ -51,38 +51,38 @@ export default function ComputerLaptopServices() {
         <div className="mb-12">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Laptops */}
-            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mx-auto h-40 w-full flex items-center justify-center">
+            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="product-stage rounded-lg mx-auto h-40 w-full flex items-center justify-center p-4">
                 <svg viewBox="0 0 160 120" className="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
                   <rect x="20" y="90" width="120" height="8" rx="4" fill="#9ca3af" />
                   <rect x="30" y="30" width="100" height="50" rx="6" fill="#111827" />
                   <rect x="35" y="35" width="90" height="35" rx="4" fill="#1f2937" />
                 </svg>
               </div>
-              <div className="mt-4 text-center text-sm text-gray-600">Laptops</div>
+              <div className="mt-3 text-center text-sm font-medium text-gray-700">Laptops</div>
             </div>
             {/* Desktops */}
-            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mx-auto h-40 w-full flex items-center justify-center">
+            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="product-stage rounded-lg mx-auto h-40 w-full flex items-center justify-center p-4">
                 <svg viewBox="0 0 160 120" className="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="20" y="95" width="120" height="8" rx="4" fill="#e5e7eb" />
+                  <rect x="20" y="95" width="120" height="8" rx="4" fill="#9ca3af" />
                   <rect x="30" y="25" width="80" height="50" rx="6" fill="#111827" />
                   <rect x="35" y="30" width="70" height="35" rx="4" fill="#1f2937" />
                   <rect x="115" y="50" width="15" height="25" rx="3" fill="#374151" />
                 </svg>
               </div>
-              <div className="mt-4 text-center text-sm text-gray-600">Desktops</div>
+              <div className="mt-3 text-center text-sm font-medium text-gray-700">Desktops</div>
             </div>
             {/* Workstations */}
-            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mx-auto h-40 w-full flex items-center justify-center">
+            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="product-stage rounded-lg mx-auto h-40 w-full flex items-center justify-center p-4">
                 <svg viewBox="0 0 160 120" className="h-full w-auto" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="18" y="95" width="124" height="8" rx="4" fill="#e5e7eb" />
+                  <rect x="18" y="95" width="124" height="8" rx="4" fill="#9ca3af" />
                   <rect x="30" y="26" width="100" height="36" rx="8" fill="#10b981" />
                   <rect x="45" y="34" width="70" height="20" rx="4" fill="#34d399" />
                 </svg>
               </div>
-              <div className="mt-4 text-center text-sm text-gray-600">Workstations</div>
+              <div className="mt-3 text-center text-sm font-medium text-gray-700">Workstations</div>
             </div>
           </div>
         </div>

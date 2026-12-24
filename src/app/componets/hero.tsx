@@ -3,14 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 const SLIDES = [
   {
     id: 1,
     image: "/slider/printer.jpg",
     alt: "Printer Rental and Toner Refilling Services in Vadodara",
-    top: "Vadodara (Baroda) · Trusted Since 2002",
-    big: "Printer Rental & Toner Refilling in Vadodara",
+    eyebrow: "Vadodara · Trusted since 2002",
+    heading: "Printer rental and toner refilling in Vadodara",
     subtitle:
       "Rent commercial laser printers, photocopiers, and MFPs or book reliable cartridge refilling and repair across Vadodara, GIDC estates, and Gujarat.",
     primary: { label: "Explore Printers", href: "/services/printer-it-equipment" },
@@ -20,8 +22,8 @@ const SLIDES = [
     id: 2,
     image: "/slider/office.jpg",
     alt: "Printer AMC and On-Site IT Maintenance in Vadodara",
-    top: "Annual Maintenance Contracts · Vadodara & GIDC",
-    big: "Printer AMC & On-Site Repair in Vadodara",
+    eyebrow: "Annual Maintenance Contracts · Vadodara & GIDC",
+    heading: "Printer AMC and on-site repair in Vadodara",
     subtitle:
       "Keep office laser printers, desktops, and laptops running smoothly with preventive AMC plans, genuine spares, and prompt doorstep support.",
     primary: { label: "Explore Plans", href: "/services/printer-amc" },
@@ -31,8 +33,8 @@ const SLIDES = [
     id: 3,
     image: "/slider/pc.jpg",
     alt: "Refurbished and Rental Laptops and Desktops in Vadodara",
-    top: "Refurbished & Rental IT Hardware",
-    big: "Laptops & Computers on Rent in Vadodara",
+    eyebrow: "Refurbished & Rental IT Hardware",
+    heading: "Laptops and computers on rent in Vadodara",
     subtitle:
       "Equip your office team with workshop-tested business laptops, desktop PCs, and refurbished laser printers on flexible purchase or monthly rental plans.",
     primary: { label: "Explore Devices", href: "/services/refurbished-products" },
@@ -42,8 +44,8 @@ const SLIDES = [
     id: 4,
     image: "/slider/cartridge.jpg",
     alt: "Remanufactured Laser Toner Cartridges in Vadodara",
-    top: "In-House 2.5x Cartridge Remanufacturing",
-    big: "Remanufactured Toner Cartridges in Vadodara",
+    eyebrow: "In-House 2.5x Cartridge Remanufacturing",
+    heading: "Remanufactured toner cartridges in Vadodara",
     subtitle:
       "Exchange empty HP 12A, 88A, 78A, Canon, and Brother toner cartridges for print-tested remanufactured units rebuilt with fresh drums and blades.",
     primary: { label: "View Cartridge Exchange", href: "/services/remanufactured-cartridge" },
@@ -51,12 +53,11 @@ const SLIDES = [
   },
 ];
 
+const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [displayedChars, setDisplayedChars] = useState(SLIDES[0].big.length);
-  const hasMounted = useRef(false);
-
-  // Swipe Logic Refs
+  const prefersReducedMotion = useReducedMotion();
   const touchStart = useRef<number | null>(null);
   const touchEnd = useRef<number | null>(null);
 
@@ -68,180 +69,160 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-play (4.2s per slide: enough for word-stroke typing + reading while showing 2+ slides)
+  // Auto-play slides (paused when reduced motion is enabled)
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = setInterval(nextSlide, 4200);
+    if (prefersReducedMotion) return;
+    const interval = setInterval(nextSlide, 5600);
     return () => clearInterval(interval);
-  }, [nextSlide]);
+  }, [nextSlide, prefersReducedMotion]);
 
-  // Character-by-character word stroke (typewriter) animation on each slide
-  useEffect(() => {
-    const fullText = SLIDES[currentSlide].big;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    let charIndex = hasMounted.current ? 0 : 1;
-    hasMounted.current = true;
-    const timer = setInterval(() => {
-      charIndex += 1;
-      setDisplayedChars(charIndex);
-      if (charIndex >= fullText.length) {
-        clearInterval(timer);
-      }
-    }, 42);
-
-    return () => clearInterval(timer);
-  }, [currentSlide]);
-
-
-  // Swipe Logic
   const minSwipeDistance = 50;
-  
+
   const onTouchStart = (e: React.TouchEvent) => {
     touchEnd.current = null;
     touchStart.current = e.targetTouches[0].clientX;
   };
-  
+
   const onTouchMove = (e: React.TouchEvent) => {
     touchEnd.current = e.targetTouches[0].clientX;
   };
-  
+
   const onTouchEnd = () => {
     if (!touchStart.current || !touchEnd.current) return;
     const distance = touchStart.current - touchEnd.current;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-    if (isLeftSwipe) nextSlide();
-    if (isRightSwipe) prevSlide();
+    if (distance > minSwipeDistance) nextSlide();
+    if (distance < -minSwipeDistance) prevSlide();
   };
+
+  const activeSlide = SLIDES[currentSlide];
+
+  const revealInitial = prefersReducedMotion
+    ? { opacity: 1, y: 0, filter: "blur(0px)" }
+    : { opacity: 0, y: 32, filter: "blur(8px)" };
+
+  const revealAnimate = { opacity: 1, y: 0, filter: "blur(0px)" };
+
+  const makeTransition = (delay: number) =>
+    prefersReducedMotion
+      ? { duration: 0.01 }
+      : { duration: 0.85, delay, ease: REVEAL_EASE };
 
   return (
     <section
-      className="relative w-full min-h-[24rem] sm:min-h-[760px] overflow-hidden bg-gray-900 font-sans group"
+      data-hero-section
+      aria-label="Featured services"
+      className="relative w-full min-h-[640px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
-      {/* 1. BACKGROUND LAYER */}
+      {/* Visually stable full-bleed 3:2 photography background */}
       <div className="absolute inset-0 z-0 select-none">
         {SLIDES.map((slide, index) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+            aria-hidden={index !== currentSlide}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
               index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
-            <div className="relative w-full h-full">
-              {/* Added sizes prop for better mobile optimization */}
+            <div className="relative h-full w-full aspect-[3/2] min-h-full">
               <Image
                 src={slide.image}
                 alt={slide.alt}
                 fill
                 priority={index === 0}
                 className="object-cover object-center"
-                sizes="(max-width: 768px) 100vw, 100vw"
+                sizes="100vw"
                 quality={85}
               />
-              {/* Darker overlay on mobile for text readability */}
-              <div className="absolute inset-0 bg-black/60 sm:bg-black/50" />
             </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/90 via-gray-950/55 to-gray-950/35" />
           </div>
         ))}
       </div>
 
-      {/* 2. CONTENT LAYER */}
-      <div className="relative z-20 w-full min-h-[24rem] sm:min-h-[760px] flex flex-col justify-center items-center px-4 md:px-12 text-center pt-[72px] pb-10 sm:pt-32 sm:pb-24">
-        <div className="w-full max-w-6xl mx-auto flex flex-col items-center justify-center">
-          
-          {/* Top Tagline */}
-          <div className="animate-fade-in mb-2 sm:mb-4">
-            <span className="inline-block py-0.5 sm:py-1 px-2.5 sm:px-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-gray-100 font-medium tracking-wide text-[10px] sm:text-xs md:text-sm uppercase">
-              {SLIDES[currentSlide].top}
-            </span>
-          </div>
+      {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-28 pb-12 sm:pb-16">
+        <div key={activeSlide.id} className="max-w-2xl text-left">
+          <motion.p
+            initial={revealInitial}
+            animate={revealAnimate}
+            transition={makeTransition(0.05)}
+            className="inline-flex items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm px-3.5 py-1 text-xs sm:text-sm font-medium tracking-wide text-emerald-300 mb-4"
+          >
+            {activeSlide.eyebrow}
+          </motion.p>
 
-          <div className="min-h-[2lh] sm:min-h-[120px] lg:min-h-[160px] flex items-center justify-center mb-2.5 sm:mb-6">
-            <h1 className="text-white font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight drop-shadow-xl uppercase max-w-5xl">
-              <span className="sr-only">{SLIDES[currentSlide].big}</span>
-              <span aria-hidden="true">
-                {SLIDES[currentSlide].big.slice(0, displayedChars)}
-                <span className="inline-block w-[3px] h-[0.88em] bg-[#1fa947] ml-1 align-middle animate-blink" />
-              </span>
-            </h1>
-          </div>
+          <motion.h1
+            initial={revealInitial}
+            animate={revealAnimate}
+            transition={makeTransition(0.18)}
+            className="font-heading font-normal text-white mb-4"
+          >
+            {activeSlide.heading}
+          </motion.h1>
 
-          {/* Subtitle */}
-          <p className="text-gray-200 text-xs sm:text-base md:text-xl max-w-md sm:max-w-2xl lg:max-w-3xl leading-relaxed drop-shadow-md animate-fade-in mb-4 sm:mb-10">
-            {SLIDES[currentSlide].subtitle}
-          </p>
+          <motion.p
+            initial={revealInitial}
+            animate={revealAnimate}
+            transition={makeTransition(0.32)}
+            className="text-base sm:text-lg text-gray-200 leading-relaxed max-w-xl mb-7"
+          >
+            {activeSlide.subtitle}
+          </motion.p>
 
-          {/* BUTTONS SECTION */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-4 w-full max-w-sm sm:max-w-none sm:w-auto animate-fade-in">
+          <motion.div
+            initial={revealInitial}
+            animate={revealAnimate}
+            transition={makeTransition(0.46)}
+            className="flex flex-wrap items-center gap-3"
+          >
             <Link
-              href={SLIDES[currentSlide].primary.href}
-              className="w-full sm:w-auto px-3 sm:px-6 min-h-10 sm:min-h-12 py-2.5 sm:py-3.5 bg-[#1fa947] hover:bg-[#188a38] text-white font-bold text-xs sm:text-base rounded-lg transition-all duration-300 shadow-lg transform active:scale-95 sm:hover:-translate-y-1 flex items-center justify-center"
+              href={activeSlide.primary.href}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-11"
             >
-              {SLIDES[currentSlide].primary.label}
+              <span>{activeSlide.primary.label}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             <Link
-              href={SLIDES[currentSlide].secondary.href}
-              className="w-full sm:w-auto px-3 sm:px-6 min-h-10 sm:min-h-12 py-2.5 sm:py-3.5 bg-white/5 border border-white/40 backdrop-blur-sm text-white font-bold text-xs sm:text-base rounded-lg hover:bg-white hover:text-black transition-all duration-300 shadow-lg active:scale-95 flex items-center justify-center"
+              href={activeSlide.secondary.href}
+              className="inline-flex items-center justify-center rounded-lg border border-white/40 bg-white/10 backdrop-blur-sm px-5 py-3 text-[15px] font-medium text-white hover:bg-white hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-11"
             >
-              {SLIDES[currentSlide].secondary.label}
+              {activeSlide.secondary.label}
             </Link>
-          </div>
+          </motion.div>
+        </div>
 
-
+        {/* Slide Indicators (always visible and accessible) */}
+        <div className="mt-8 flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+          {SLIDES.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              aria-selected={index === currentSlide}
+              aria-label={`Show slide ${index + 1}: ${slide.heading}`}
+              onClick={() => setCurrentSlide(index)}
+              className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-y-3 after:-inset-x-1 cursor-pointer ${
+                index === currentSlide
+                  ? "w-8 bg-[#1fa947]"
+                  : "w-2 bg-white/45 hover:bg-white/75"
+              }`}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div className="absolute bottom-0 left-0 h-1 bg-white/10 w-full z-30">
+      {/* Subtle bottom progress bar */}
+      <div className="absolute bottom-0 left-0 h-1 bg-white/15 w-full z-30">
         <div
           key={currentSlide}
+          style={{ animationDuration: "5600ms" }}
           className="h-full bg-[#1fa947] animate-progress origin-left"
-        ></div>
+        />
       </div>
-
-      {/* Slide Indicators - Moved up slightly for mobile bottom bars */}
-      <div className="absolute bottom-3.5 sm:bottom-8 left-1/2 -translate-x-1/2 flex gap-4 sm:gap-2 z-30">
-        {SLIDES.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`transition-all duration-300 relative max-sm:after:absolute max-sm:after:-inset-y-4 max-sm:after:-inset-x-2 rounded-full h-1.5 shadow-sm ${
-              index === currentSlide
-                ? "w-6 bg-[#1fa947]"
-                : "w-1.5 bg-white/60 hover:bg-white"
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* CSS Animations */}
-      <style jsx global>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
-        
-        @keyframes progress {
-          0% { width: 0%; }
-          100% { width: 100%; }
-        }
-        .animate-progress { animation: progress 4200ms linear; }
-        
-        .animate-blink { animation: blink 1s step-end infinite; }
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-      `}</style>
     </section>
   );
 }

@@ -60,30 +60,31 @@ const faqSchema = {
 
 export default function Page() {
   return (
-    <div className="max-w-4xl mx-auto pt-24 pb-12 px-4">
+    <div className="max-w-4xl mx-auto pt-24 sm:pt-28 pb-14 px-5 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }}
       />
-      <nav className="text-sm mb-5 text-gray-500" aria-label="Breadcrumb">
-        <Link href="/" className="underline hover:text-green-700">Home</Link>
-        <span className="mx-2">/</span>
-        <span aria-current="page" className="text-gray-900">Support FAQs</span>
+      <nav className="text-xs sm:text-sm mb-6 text-gray-500 flex items-center gap-2" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
+        <span className="text-gray-300">/</span>
+        <span aria-current="page" className="text-gray-900 font-medium">Support FAQs</span>
       </nav>
-      <h1 className="text-3xl sm:text-4xl font-bold mb-6 text-gray-900">
-        Printer &amp; IT Service FAQs
+      <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Support · Vadodara</p>
+      <h1 className="font-heading font-normal mb-8 text-gray-950">
+        Printer and IT service FAQs
       </h1>
-      <div className="space-y-6">
+      <div className="space-y-4">
         {faqs.map((item) => (
           <section key={item.q} className="rounded-xl border border-gray-200 bg-white p-5">
-            <h2 className="text-xl font-bold mb-2 text-gray-900">{item.q}</h2>
-            <p className="text-gray-700 leading-relaxed">{item.a}</p>
+            <h2 className="font-heading font-normal text-2xl mb-2 text-gray-950">{item.q}</h2>
+            <p className="text-gray-600 leading-relaxed">{item.a}</p>
           </section>
         ))}
       </div>
       <Link
         href="/contact"
-        className="mt-8 inline-block bg-green-700 text-white rounded-lg px-6 py-3 font-semibold hover:bg-green-800 transition-colors"
+        className="mt-8 inline-flex items-center justify-center bg-[#16803c] text-white rounded-lg px-5 py-3 text-[15px] font-medium hover:bg-[#136c33] transition-colors"
       >
         Contact our team
       </Link>

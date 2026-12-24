@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "./componets/Navbar";
 import Footer from "./componets/Footer";
 import QuickInfoPopup from "./componets/QuickInfoPopup";
 import { business, mapUrl } from "@/lib/business";
 import { absoluteUrl, jsonLd, siteUrl } from "@/lib/seo";
-const poppins = localFont({
-  src: [
-    { path: "../../public/Poppins/Poppins-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../../public/Poppins/Poppins-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "../../public/Poppins/Poppins-Bold.ttf", weight: "700", style: "normal" },
-  ], variable: "--font-poppins", display: "swap", preload: true,
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  preload: true,
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+  preload: true,
 });
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -162,9 +171,26 @@ const organization = {
   ],
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN"><body className={`${poppins.variable} antialiased`}>
-    <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:p-3 focus:text-green-800">Skip to content</a>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
-    <Navbar /><main id="main-content" tabIndex={-1}>{children}</main><Footer /><QuickInfoPopup />
-  </body></html>;
+  return (
+    <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
+      <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ashmiti-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`,
+          }}
+        />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:rounded-md focus:bg-[var(--background)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[var(--accent-text)] focus:shadow-md"
+        >
+          Skip to content
+        </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
+        <Navbar />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
+        <QuickInfoPopup />
+      </body>
+    </html>
+  );
 }

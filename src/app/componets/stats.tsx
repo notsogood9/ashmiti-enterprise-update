@@ -13,8 +13,8 @@ export default function Stats() {
                 <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
               </svg>
             </div>
-            <dd className="text-lg sm:text-3xl md:text-4xl font-extrabold leading-tight">{years}+</dd>
-            <dt className="text-[10px] sm:text-base md:text-lg text-green-100 leading-tight sm:leading-snug">Years of Excellence</dt>
+            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">{years}+</dd>
+            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">Years of Excellence</dt>
           </div>
 
           <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-4 py-1 sm:py-2">
@@ -26,8 +26,8 @@ export default function Stats() {
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
-            <dd className="text-lg sm:text-3xl md:text-4xl font-extrabold leading-tight">10+</dd>
-            <dt className="text-[10px] sm:text-base md:text-lg text-green-100 leading-tight sm:leading-snug">Team Members</dt>
+            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">10+</dd>
+            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">Team Members</dt>
           </div>
 
           <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-4 py-1 sm:py-2">
@@ -38,8 +38,8 @@ export default function Stats() {
                 <path d="M2 12h20" />
               </svg>
             </div>
-            <dd className="text-lg sm:text-3xl md:text-4xl font-extrabold leading-tight">2000+</dd>
-            <dt className="text-[10px] sm:text-base md:text-lg text-green-100 leading-tight sm:leading-snug">Projects Delivered</dt>
+            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">2000+</dd>
+            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">Projects Delivered</dt>
           </div>
 
           <div className="space-y-1 sm:space-y-2 px-0.5 sm:px-4 py-1 sm:py-2">
@@ -49,8 +49,8 @@ export default function Stats() {
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </div>
-            <dd className="text-lg sm:text-3xl md:text-4xl font-extrabold leading-tight">5+</dd>
-            <dt className="text-[10px] sm:text-base md:text-lg text-green-100 leading-tight sm:leading-snug">States Served</dt>
+            <dd className="font-heading font-normal text-2xl sm:text-4xl md:text-5xl leading-tight">5+</dd>
+            <dt className="text-[10px] sm:text-sm md:text-base text-white/90 leading-tight sm:leading-snug">States Served</dt>
           </div>
         </dl>
       </div>

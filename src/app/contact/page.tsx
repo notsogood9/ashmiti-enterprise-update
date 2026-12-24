@@ -11,22 +11,24 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white to-blue-50/30">
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-24 pb-10 sm:pt-28 sm:pb-12 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="text-sm text-gray-500 mb-8">
-            <Link href="/" className="hover:text-gray-700">Home</Link>
-            <span className="mx-2">/</span>
-            <span className="text-gray-700">Contact</span>
-          </div>
+          <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-gray-500 mb-6 flex items-center gap-2">
+            <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
+            <span className="text-gray-300">/</span>
+            <span className="text-gray-900 font-medium">Contact</span>
+          </nav>
 
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-heading font-bold text-gray-800 mb-6 leading-tight">
+          <div className="max-w-2xl">
+            <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">
+              Vadodara Head Office · Support &amp; Enquiries
+            </p>
+            <h1 className="font-heading font-normal text-gray-950 mb-4">
               Contact Ashmiti Enterprise
             </h1>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              Have questions about our services? Need technical support? We&apos;re here to help.
-              Reach out to us and we&apos;ll respond as quickly as possible.
+            <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
+              Have questions about our services or need technical support? Reach out to our team and we&apos;ll respond as quickly as possible.
             </p>
           </div>
         </div>

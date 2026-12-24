@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { business, mapUrl, reviewUrl } from "@/lib/business";
 
 export type GbpReview = {
@@ -9,10 +10,6 @@ export type GbpReview = {
   quote: string;
 };
 
-/**
- * Add verified customer reviews copied verbatim from your Google Business Profile.
- * Cards render automatically in a responsive 3-column grid once entries are added.
- */
 const gbpReviews: GbpReview[] = [
   {
     author: "Deepak Tulsiani",
@@ -54,7 +51,7 @@ const gbpReviews: GbpReview[] = [
 
 function GoogleLogo() {
   return (
-    <svg className="h-7 w-7 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+    <svg className="h-6 w-6 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
       <path
         fill="#EA4335"
         d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
@@ -79,68 +76,81 @@ export default function GoogleReviewsSection() {
   return (
     <section
       aria-labelledby="google-reviews-heading"
-      className="py-7 sm:py-14 bg-gray-50/70"
+      className="py-12 sm:py-20 bg-[#f8f9f8]"
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        {/* GBP Header & Review Links */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-          <div className="flex items-start gap-2.5 sm:gap-3.5">
-            <div className="pt-0.5 shrink-0">
-              <GoogleLogo />
-            </div>
-            <div>
-              <span className="inline-block text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-green-800 bg-green-50 rounded-full px-2 sm:px-2.5 py-0.5 mb-1">
-                Google Business Profile · {business.locality}
-              </span>
-              <h2
-                id="google-reviews-heading"
-                className="text-base sm:text-2xl font-bold text-gray-900 leading-tight"
-              >
-                Verified Customer Reviews on Google
-              </h2>
-              <p className="hidden sm:block text-sm text-gray-600 mt-1 max-w-2xl">
-                See what offices across {business.locality} and {business.region} say about our toner cartridge remanufacturing, printer rentals, and AMC support — or share your experience with us.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2 sm:gap-2.5 shrink-0">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Structured Editorial Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-5 sm:pb-6 border-b border-gray-200">
+          <div className="max-w-2xl">
+            {/* Clickable Google Business Profile badge */}
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-white text-gray-800 text-[11px] sm:text-sm font-semibold shadow-xs hover:text-green-700 transition-colors text-center"
+              title="Open Ashmiti Enterprise on Google Business Profile"
+              aria-label="Open Ashmiti Enterprise Google Business Profile"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-gray-200 bg-white pl-2 pr-3.5 py-1.5 mb-4 hover:border-emerald-600/50 transition-colors"
             >
-              Read Reviews
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-50">
+                <GoogleLogo />
+              </span>
+              <span className="text-xs sm:text-sm font-medium text-gray-800 group-hover:text-emerald-700 transition-colors">
+                Google Business Profile · {business.locality}
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-emerald-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+
+            <h2
+              id="google-reviews-heading"
+              className="font-heading font-normal text-gray-950 mb-2.5"
+            >
+              Verified customer reviews on Google
+            </h2>
+
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+              See what offices across {business.locality} and {business.region} say about our toner cartridge remanufacturing, printer rentals, and AMC support.
+            </p>
+          </div>
+
+          {/* Balanced Action Pair */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm font-medium hover:border-gray-900 transition-colors"
+            >
+              <span>Read Reviews</span>
+              <ArrowUpRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
             </a>
             <a
               href={reviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-green-600 text-white text-[11px] sm:text-sm font-semibold hover:bg-green-700 transition-colors shadow-xs text-center"
+              className="inline-flex items-center justify-center h-10 px-4 rounded-lg bg-[#16803c] text-white text-sm font-medium hover:bg-[#136c33] transition-colors"
             >
               Write a Review
             </a>
           </div>
         </div>
 
-        {/* Curated Real GBP Reviews Grid (2-column compact on mobile, 3-column on desktop) */}
+        {/* Structured Compact Review Grid */}
         {gbpReviews.length > 0 && (
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
+          <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
             {gbpReviews.map((review) => (
               <article
                 key={`${review.author}-${review.date ?? ""}`}
-                className="rounded-lg sm:rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 sm:px-4 sm:py-3.5 shadow-xs flex flex-col justify-between min-w-0"
+                className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 sm:px-3.5 sm:py-3 flex flex-col justify-between min-w-0"
               >
                 <div>
                   <div
-                    className="flex items-center gap-0.5 text-amber-500 mb-1 sm:mb-1.5"
+                    className="flex items-center gap-0.5 text-amber-500 mb-1.5"
                     aria-label={`${review.rating} out of 5 stars`}
                   >
                     {Array.from({ length: 5 }, (_, i) => (
                       <svg
                         key={i}
-                        className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${i < review.rating ? "fill-current" : "text-gray-300 fill-current"}`}
+                        className={`h-3 w-3 ${i < review.rating ? "fill-current" : "text-gray-300 fill-current"}`}
                         viewBox="0 0 20 20"
                         aria-hidden="true"
                       >
@@ -148,13 +158,14 @@ export default function GoogleReviewsSection() {
                       </svg>
                     ))}
                   </div>
-                  <p className="text-[11px] sm:text-sm text-gray-700 leading-snug line-clamp-3 sm:line-clamp-none">
+                  <p className="text-[13px] sm:text-sm text-gray-700 leading-snug">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
-                <div className="mt-2 sm:mt-3 flex items-center justify-between gap-1 text-[11px] sm:text-xs">
-                  <span className="font-semibold text-gray-900 truncate">{review.author}</span>
-                  {review.role && <span className="hidden sm:inline text-gray-500 shrink-0 text-[11px]">{review.role}</span>}
+
+                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-gray-950 truncate">{review.author}</span>
+                  {review.role && <span className="text-gray-500 shrink-0 text-[11px]">{review.role}</span>}
                 </div>
               </article>
             ))}

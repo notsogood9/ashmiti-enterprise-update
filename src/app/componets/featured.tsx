@@ -12,7 +12,7 @@ export default function FeaturedPlans() {
       features: ["Replacement of worn parts", "Fresh toner for each cartridge", "Page yield and warranty details by model"],
       price: "Pricing by cartridge model",
       action: "Explore cartridge exchange",
-      link: "/services/remanufactured-cartridge"
+      link: "/services/remanufactured-cartridge",
     },
     {
       id: 2,
@@ -23,7 +23,7 @@ export default function FeaturedPlans() {
       features: ["Printer selection based on monthly page count", "Maintenance options for your equipment", "Toner and consumable costs specified in your quote"],
       price: "Monthly rental plans",
       action: "Explore printer rentals",
-      link: "/services/printer-it-equipment"
+      link: "/services/printer-it-equipment",
     },
     {
       id: 3,
@@ -34,27 +34,30 @@ export default function FeaturedPlans() {
       features: ["Rental and purchase options", "Basic software installation and setup", "Service coverage tailored to your team"],
       price: "Quotes based on configuration and quantity",
       action: "Explore computer options",
-      link: "/services/refurbished-products"
-    }
+      link: "/services/refurbished-products",
+    },
   ];
 
   return (
-    <section className="py-10 sm:py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-6 sm:mb-7">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">
-            Featured Plans
+    <section className="py-12 sm:py-20 bg-[#f8f9f8]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">
+            Flexible Options
+          </p>
+          <h2 className="font-heading font-normal text-gray-950 mb-3">
+            Featured plans
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Compare cartridge exchange, printer rentals and computer options for your office.
+          <p className="text-gray-600">
+            Compare cartridge exchange, printer rentals, and computer options for your office.
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredPlans.map(plan => <PlanCard key={plan.id} plan={plan} />)}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPlans.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} />
+          ))}
         </div>
-
       </div>
     </section>
   );

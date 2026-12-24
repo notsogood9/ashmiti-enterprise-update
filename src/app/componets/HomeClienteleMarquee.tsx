@@ -46,15 +46,15 @@ export default function HomeClienteleMarquee() {
         }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
-        <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-green-800 bg-green-50 border border-green-200 rounded-full px-3 py-0.5 mb-2">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8">
+        <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
           Our Clientele
-        </span>
+        </p>
         <h2
           id="home-clientele-heading"
-          className="text-xl sm:text-2xl font-bold text-gray-900"
+          className="font-heading font-normal text-gray-950"
         >
-          Trusted by Leading Enterprises &amp; PSUs
+          Trusted by leading enterprises and PSUs
         </h2>
       </div>
 

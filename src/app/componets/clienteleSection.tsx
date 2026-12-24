@@ -43,26 +43,26 @@ export default function ClienteleSection() {
     <section className="py-14 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-green-800 bg-green-50 rounded-full px-3 py-1 mb-4">
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">
             Our Clientele
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-            Trusted by Leading Enterprises &amp; PSUs
+          </p>
+          <h2 className="font-heading font-normal text-gray-950 mb-3">
+            Trusted by leading enterprises and PSUs
           </h2>
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="text-gray-600">
             Serving major corporations, industrial plants, retail chains, and public-sector organisations with dependable printing and IT support.
           </p>
         </div>
 
-        {/* Client Logos Grid (unboxed, clean whitespace) */}
+        {/* Client Logos Grid (uniform logo-first presentation with subtle, consistent labels) */}
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-7 sm:gap-x-8 sm:gap-y-10">
           {visibleClients.map((client) => (
             <div
               key={client.name}
               className="group flex flex-col items-center justify-center text-center min-w-0 px-1"
             >
-              <div className="relative w-full h-12 sm:h-16 mb-2.5">
+              <div className="relative w-full h-12 sm:h-14 mb-2">
                 <Image
                   src={client.logo}
                   alt={`${client.name} logo`}
@@ -72,11 +72,8 @@ export default function ClienteleSection() {
                   unoptimized={client.logo.endsWith(".gif")}
                 />
               </div>
-              <h3 className="text-xs sm:text-sm font-semibold text-gray-800 leading-tight">
+              <span className="text-[11px] sm:text-xs font-medium text-gray-600 leading-tight truncate max-w-full">
                 {client.name}
-              </h3>
-              <span className="hidden sm:inline-block mt-0.5 text-[11px] text-gray-500">
-                {client.category}
               </span>
             </div>
           ))}

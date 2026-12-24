@@ -34,22 +34,29 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white font-sans border-t border-gray-800">
+    <footer className="bg-gray-950 text-white font-sans border-t border-gray-800">
       
       {/* === MAIN FOOTER CONTENT === */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 sm:py-9">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Grid: 1 col (Mobile) -> 2 cols (Tablet) -> 4 cols (Desktop) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)] gap-6 sm:gap-y-7 sm:gap-x-8">
           
           {/* 1. COMPANY INFO */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
-            <div className="mb-5 relative w-48 sm:w-56 h-14 sm:h-16">
+            <div className="mb-5 relative w-56 sm:w-64 h-16 sm:h-20">
               <Image
-                src="/hero.png"
+                src="/hero-green-white.png"
                 alt="Ashmiti Enterprise Logo"
                 fill
-                className="object-contain object-left"
-                sizes="224px"
+                className="logo-light object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
+                sizes="256px"
+              />
+              <Image
+                src="/hero-dark-blue.png"
+                alt="Ashmiti Enterprise Logo"
+                fill
+                className="logo-dark object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
+                sizes="256px"
               />
             </div>
             <p className="text-gray-400 mb-6 text-sm sm:text-base leading-relaxed max-w-sm">
@@ -116,15 +123,14 @@ export default function Footer() {
 
           {/* 2. QUICK LINKS */}
           <div className="col-span-1">
-            <h3 className="text-lg font-bold text-white mb-4 sm:mb-6 border-l-4 border-green-500 pl-3">Quick Links</h3>
+            <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link 
                     href={link.href}
-                    className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-start gap-3 group text-sm sm:text-base"
+                    className="text-gray-400 hover:text-emerald-400 transition-colors text-sm block"
                   >
-                    <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-300 mr-0 group-hover:mr-2 text-green-500">›</span>
                     {link.label}
                   </Link>
                 </li>
@@ -134,16 +140,15 @@ export default function Footer() {
 
           {/* 3. SERVICES */}
           <div className="col-span-1">
-            <h3 className="text-lg font-bold text-white mb-4 sm:mb-6 border-l-4 border-green-500 pl-3">Our Services</h3>
+            <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-4">Our Services</h3>
             <ul className="space-y-2.5">
               {services.map((service, idx) => (
                 <li key={`${service.href}-${idx}`}>
                   <Link 
                     href={service.href}
-                    className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-start group text-sm sm:text-base"
+                    className="text-gray-400 hover:text-emerald-400 transition-colors text-sm block leading-snug"
                   >
-                    <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-300 mr-0 group-hover:mr-2 text-green-500 mt-0.5">›</span>
-                    <span className="leading-snug">{service.label}</span>
+                    {service.label}
                   </Link>
                 </li>
               ))}
@@ -153,24 +158,24 @@ export default function Footer() {
           {/* 4. NEWSLETTER & SUPPORT */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
              <div className="mb-6">
-               <h3 className="text-lg font-bold mb-3">Need a quotation?</h3>
+               <h3 className="font-heading font-normal text-xl sm:text-2xl text-white mb-3">Need a quotation?</h3>
                <p className="text-sm text-gray-400 mb-4">Share your printer model, quantity and location.</p>
                <div className="flex flex-wrap gap-2.5">
-                 <Link href="/contact" className="inline-block rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-600 transition-colors">Send an enquiry</Link>
+                 <Link href="/contact" className="inline-block rounded-lg bg-[#16803c] px-4 py-2.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors">Send an enquiry</Link>
                  <LatestUpdatesButton mode="updates" label="Latest Updates" />
                  <WhatsAppChatButton label="WhatsApp" />
                </div>
-               <p className="mt-2 text-xs text-gray-400">Occasional product &amp; offer emails only — no daily emails.</p>
+               <p className="mt-2.5 text-xs text-gray-400">Occasional product &amp; offer emails only — no daily emails.</p>
              </div>
             {/* Support Links */}
             <div>
-                 <h4 className="text-sm font-bold text-gray-300 uppercase tracking-wider mb-3">Support</h4>
+                 <h4 className="font-heading font-normal text-lg sm:text-xl text-gray-200 mb-3">Support</h4>
                  <div className="grid grid-cols-2 gap-2">
                     {supportLinks.map((support, idx) => (
                         <Link 
                             key={idx} 
                             href={support.href}
-                            className="text-gray-400 hover:text-green-400 text-sm transition-colors"
+                            className="text-gray-400 hover:text-emerald-400 text-sm transition-colors"
                         >
                             {support.label}
                         </Link>

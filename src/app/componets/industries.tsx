@@ -125,19 +125,22 @@ export default function Industries({}: IndustriesProps) {
   };
 
   return (
-    <section className="py-10 sm:py-20 bg-gray-50">
+    <section className="py-12 sm:py-20 bg-white">
       {/* HEADER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-7">
-        <h2 className="text-4xl font-bold text-gray-900 text-center">
-          Industries We Serve
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8 sm:mb-10">
+        <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">
+          Sector Experience
+        </p>
+        <h2 className="font-heading font-normal text-gray-950 mb-3">
+          Industries we serve
         </h2>
-        <p className="text-lg text-gray-600 text-center mt-3 max-w-3xl mx-auto">
+        <p className="text-gray-600 max-w-2xl">
           From billing counters to school offices, each workplace has different printing needs.
         </p>
       </div>
 
       {/* SLIDER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative">
         <div
           className="overflow-hidden"
           onTouchStart={handleTouchStart}
@@ -145,7 +148,7 @@ export default function Industries({}: IndustriesProps) {
           onTouchEnd={handleTouchEnd}
         >
           <div
-            className="flex transition-transform duration-500 ease-in-out"
+            className="flex transition-transform duration-500 ease-out"
             style={{
               transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
             }}
@@ -153,7 +156,7 @@ export default function Industries({}: IndustriesProps) {
             {industries.map((industry, index) => (
               <div
                 key={index}
-                className={`flex min-w-0 shrink-0 sm:px-4 ${
+                className={`flex min-w-0 shrink-0 sm:px-3 ${
                   itemsPerView === 1
                     ? "w-full"
                     : itemsPerView === 2
@@ -161,23 +164,25 @@ export default function Industries({}: IndustriesProps) {
                     : "w-1/3"
                 }`}
               >
-                <div className="w-full bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-200">
-                  <div className="relative h-40 sm:h-48 w-full overflow-hidden">
-                    <Image fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                <article className="w-full bg-[#f8f9f8] rounded-2xl overflow-hidden border border-gray-200 transition-colors hover:border-emerald-600/50">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-gray-100">
+                    <Image
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       src={industry.img}
                       alt={industry.title}
-                      className="w-full h-full object-cover hover:scale-110 transition duration-500"
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-4 sm:p-5">
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-1">
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-gray-950 mb-2">
                       {industry.title}
                     </h3>
-                    <p className="text-gray-600 text-base leading-relaxed">
+                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
                       {industry.description}
                     </p>
                   </div>
-                </div>
+                </article>
               </div>
             ))}
           </div>
@@ -187,7 +192,7 @@ export default function Industries({}: IndustriesProps) {
         <button
           type="button"
           onClick={prevSlide}
-          className="flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 md:w-11 md:h-11 bg-white text-black border border-gray-200 shadow-md rounded-full hover:bg-gray-100 transition-colors text-xl leading-none cursor-pointer z-10"
+          className="flex items-center justify-center absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/95 text-gray-900 border border-gray-200 rounded-full hover:border-gray-900 transition-colors text-xl leading-none cursor-pointer z-10"
           aria-label="Previous slide"
         >
           ‹
@@ -195,14 +200,14 @@ export default function Industries({}: IndustriesProps) {
         <button
           type="button"
           onClick={nextSlide}
-          className="flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 md:w-11 md:h-11 bg-white text-black border border-gray-200 shadow-md rounded-full hover:bg-gray-100 transition-colors text-xl leading-none cursor-pointer z-10"
+          className="flex items-center justify-center absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/95 text-gray-900 border border-gray-200 rounded-full hover:border-gray-900 transition-colors text-xl leading-none cursor-pointer z-10"
           aria-label="Next slide"
         >
           ›
         </button>
 
         {/* DOTS */}
-        <div className="flex justify-center mt-4 space-x-2">
+        <div className="flex justify-center mt-6 space-x-2">
           {Array.from(
             { length: Math.max(1, totalItems - itemsPerView + 1) },
             (_, i) => (
@@ -211,9 +216,9 @@ export default function Industries({}: IndustriesProps) {
                 key={i}
                 onClick={() => setCurrentIndex(i)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`w-2.5 h-2.5 rounded-full transition-colors cursor-pointer ${
-                  i === currentIndex ? "bg-gray-900" : "bg-gray-300 hover:bg-gray-400"
-                } focus:outline-none`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  i === currentIndex ? "w-6 bg-[#16803c]" : "w-2 bg-gray-300 hover:bg-gray-400"
+                }`}
               />
             )
           )}

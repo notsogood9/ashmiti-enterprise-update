@@ -78,16 +78,16 @@ const careersSchema = {
 
 export default function CareersPage() {
   return (
-    <div className="min-h-screen bg-gray-50 px-4 pb-10 pt-24 sm:pt-28">
+    <div className="min-h-screen bg-[#f8f9f8] px-5 sm:px-6 lg:px-8 pb-12 pt-24 sm:pt-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(careersSchema) }}
       />
       <div className="mx-auto max-w-6xl">
-        <header className="mb-5">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-800">Careers · Vadodara</p>
-          <h1 className="mb-4">Work with Ashmiti Enterprise</h1>
-          <p className="leading-relaxed text-gray-700">
+        <header className="mb-8 max-w-2xl">
+          <p className="mb-3 text-xs sm:text-sm font-medium text-emerald-700">Careers · Vadodara</p>
+          <h1 className="font-heading font-normal text-gray-950 mb-4">Work with Ashmiti Enterprise</h1>
+          <p className="leading-relaxed text-gray-600">
             Explore our entry-level (0–1 year experience) openings below or <a href="#application" className="font-medium text-emerald-800 underline">send a general application</a>. Freshers with strong willingness to learn are welcome.
           </p>
         </header>
