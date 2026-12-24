@@ -256,7 +256,12 @@ html.dark .bg-white {
 
 html.dark .bg-white\/95,
 html.dark .bg-white\/90 {
-  background-color: rgba(9, 13, 22, 0.92) !important;
+  background-color: rgba(19, 28, 46, 0.78) !important;
+}
+
+html.dark header.nav-scrolled {
+  background-color: rgba(21, 31, 50, 0.76) !important;
+  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.5) !important;
 }
 
 html.dark .bg-gray-50,

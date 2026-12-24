@@ -194,10 +194,10 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 w-full z-[60] transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen
-            ? "bg-white border-b border-gray-200"
+            ? "bg-white shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
             : isOverHero
-              ? "bg-black/30 backdrop-blur-[12px] border-b border-white/15"
-              : "bg-white/90 backdrop-blur-[12px] shadow-xs border-b border-gray-200/80"
+              ? "bg-black/30 backdrop-blur-[12px] shadow-[0_4px_22px_-6px_rgba(0,0,0,0.28)]"
+              : "nav-scrolled bg-white/90 backdrop-blur-[12px] shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
         }`}
       >
         <nav
