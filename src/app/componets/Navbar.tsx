@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Phone, ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { business } from "@/lib/business";
+import { WhatsAppChatButton } from "./QuickInfoPopup";
 
 const THEME_EVENT = "ashmiti:theme-change";
 
@@ -337,7 +338,7 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop Right Actions + Night Mode Switch */}
+            {/* Desktop Right Actions + Night Mode Switch + WhatsApp at corner */}
             <div className="hidden lg:flex items-center gap-3">
               <button
                 type="button"
@@ -387,10 +388,15 @@ export default function Navbar() {
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Get Support</span>
               </a>
+
+              <WhatsAppChatButton
+                iconOnly
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
+              />
             </div>
 
-            {/* Mobile Right Controls: Night Mode Switch + Hamburger Morph Button */}
-            <div className="lg:hidden flex items-center gap-2">
+            {/* Mobile Right Controls: Night Mode Switch + Tablet Hamburger + WhatsApp at corner */}
+            <div className="lg:hidden flex items-center gap-2.5">
               <button
                 type="button"
                 role="switch"
@@ -454,6 +460,11 @@ export default function Navbar() {
                   />
                 </div>
               </button>
+
+              <WhatsAppChatButton
+                iconOnly
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
+              />
             </div>
           </div>
         </nav>

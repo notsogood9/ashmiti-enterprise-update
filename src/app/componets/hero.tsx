@@ -113,37 +113,60 @@ export default function Hero() {
     <section
       data-hero-section
       aria-label="Featured services"
-      className="relative w-full min-h-[min(82svh,520px)] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
+      className="relative w-full min-h-[400px] sm:min-h-[680px] lg:min-h-[760px] flex flex-col justify-end overflow-hidden bg-gray-950 touch-pan-y"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
-      {/* Visually stable full-bleed 3:2 photography background */}
+      {/* Visually stable full-bleed photography background with gentle mobile rescale/pan */}
       <div className="absolute inset-0 z-0 select-none">
-        {SLIDES.map((slide, index) => (
-          <div
-            key={slide.id}
-            aria-hidden={index !== currentSlide}
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-              index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
-          >
-            <div className="relative h-full w-full">
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                priority={index === 0}
-                className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
-                sizes="100vw"
-                quality={90}
-              />
+        {SLIDES.map((slide, index) => {
+          const isCurrent = index === currentSlide;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isCurrent}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                isCurrent ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
+            >
+              <motion.div
+                key={isCurrent ? `active-${slide.id}` : `idle-${slide.id}`}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { scale: 1.07, x: "-1.5%" }
+                }
+                animate={
+                  prefersReducedMotion
+                    ? { scale: 1, x: "0%" }
+                    : isCurrent
+                      ? { scale: 1, x: "1.5%" }
+                      : { scale: 1.04, x: "0%" }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.01 }
+                    : { duration: 5.6, ease: "easeOut" }
+                }
+                className="relative h-full w-full will-change-transform sm:!transform-none"
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
+                  sizes="100vw"
+                  quality={90}
+                />
+              </motion.div>
+              {/* Layered editorial shading (softly dimmed on mobile for calm readability, unchanged on sm+) */}
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-950/88 via-gray-950/55 to-gray-950/35 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
+              <div className="absolute inset-0 bg-gradient-to-r from-gray-950/68 via-gray-950/30 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
             </div>
-            {/* Layered editorial shading (softly dimmed on mobile for calm readability, unchanged on sm+) */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/88 via-gray-950/55 to-gray-950/35 sm:from-gray-950/92 sm:via-gray-950/60 sm:to-gray-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/68 via-gray-950/30 to-transparent sm:from-gray-950/75 sm:via-gray-950/35 sm:to-transparent" />
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}

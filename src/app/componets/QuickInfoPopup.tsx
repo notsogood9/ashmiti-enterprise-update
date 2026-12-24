@@ -146,7 +146,7 @@ export default function QuickInfoPopup() {
 
   return (
     <>
-      {/* Floating Spherical Triggers in Vertical Orientation (Ash, Wasup, Notifications) */}
+      {/* Floating Spherical Triggers in Vertical Orientation (Ash, Notifications) */}
       <div className="fixed bottom-[5.5rem] right-3.5 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5">
         <div className="group relative flex items-center">
           <span
@@ -161,7 +161,7 @@ export default function QuickInfoPopup() {
             title="Ash"
             aria-label={botOpen ? "Close Ash help assistant" : "Open Ash help assistant"}
             aria-expanded={botOpen}
-            className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-white shadow-lg hover:bg-[var(--accent-hover)] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
+            className="relative flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-white opacity-45 backdrop-blur-xs shadow-lg hover:opacity-100 focus-visible:opacity-100 hover:bg-[var(--accent-hover)] hover:scale-105 hover:shadow-xl transition-all duration-200 cursor-pointer"
           >
             <HelpCircle className="w-6 h-6 shrink-0" strokeWidth={2.2} aria-hidden="true" />
             <span
@@ -169,19 +169,6 @@ export default function QuickInfoPopup() {
               aria-hidden="true"
             />
           </button>
-        </div>
-
-        <div className="group relative flex items-center">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-gray-900/95 px-3 py-1 text-xs font-medium text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
-          >
-            Wasup
-          </span>
-          <WhatsAppChatButton
-            iconOnly
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
-          />
         </div>
 
         <div className="group relative flex items-center">
@@ -199,7 +186,7 @@ export default function QuickInfoPopup() {
             }}
             title="Notifications"
             aria-label="Notifications and Latest Updates"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700 hover:scale-105 hover:shadow-xl transition-all cursor-pointer"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-white opacity-45 backdrop-blur-xs shadow-lg hover:opacity-100 focus-visible:opacity-100 hover:bg-green-700 hover:scale-105 hover:shadow-xl transition-all duration-200 cursor-pointer"
           >
             <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path
