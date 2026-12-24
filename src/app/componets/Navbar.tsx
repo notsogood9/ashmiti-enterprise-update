@@ -64,6 +64,7 @@ export default function Navbar() {
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [isPastHero, setIsPastHero] = useState(false);
   const [desktopServicesOpenForPath, setDesktopServicesOpenForPath] = useState<string | null>(null);
+  const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -94,6 +95,7 @@ export default function Navbar() {
 
   const closeMenu = useCallback(() => {
     setOpenForPath(null);
+    setIsMobileSolutionsOpen(false);
   }, []);
 
   // Track scroll position relative to the homepage hero section
@@ -487,54 +489,92 @@ export default function Navbar() {
                       }}
                       className="border-b border-gray-100 last:border-b-0"
                     >
-                      <Link
-                        ref={isFirst ? firstMenuLinkRef : undefined}
-                        href={link.href}
-                        onClick={closeMenu}
-                        aria-current={active ? "page" : undefined}
-                        className={`flex items-center justify-between py-3.5 transition-colors ${
-                          active ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
-                        }`}
-                      >
-                        <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
-                          {active && (
-                            <span
-                              className="inline-block h-2 w-2 rounded-full bg-[#1fa947]"
+                      <div className="flex items-center justify-between gap-2">
+                        <Link
+                          ref={isFirst ? firstMenuLinkRef : undefined}
+                          href={link.href}
+                          onClick={closeMenu}
+                          aria-current={active ? "page" : undefined}
+                          className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
+                            active ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
+                          }`}
+                        >
+                          <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
+                            {active && (
+                              <span
+                                className="inline-block h-2 w-2 rounded-full bg-[#1fa947]"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {link.label}
+                          </span>
+                          {!("hasDropdown" in link && link.hasDropdown) && (
+                            <ArrowUpRight
+                              className={`h-5 w-5 ${active ? "text-[#16803c]" : "text-gray-400"}`}
                               aria-hidden="true"
                             />
                           )}
-                          {link.label}
-                        </span>
-                        <ArrowUpRight
-                          className={`h-5 w-5 ${active ? "text-[#16803c]" : "text-gray-400"}`}
-                          aria-hidden="true"
-                        />
-                      </Link>
+                        </Link>
 
-                      {/* Service Categories nested under Services */}
+                        {"hasDropdown" in link && link.hasDropdown && (
+                          <button
+                            type="button"
+                            aria-expanded={isMobileSolutionsOpen}
+                            aria-controls="mobile-solutions-submenu"
+                            aria-label={isMobileSolutionsOpen ? "Collapse Solutions categories" : "Expand Solutions categories"}
+                            onClick={() => setIsMobileSolutionsOpen((prev) => !prev)}
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
+                          >
+                            <ChevronDown
+                              className={`h-5 w-5 transition-transform duration-300 ${
+                                isMobileSolutionsOpen ? "rotate-180 text-[#16803c]" : ""
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Collapsible Service Categories nested under Solutions (closed by default) */}
                       {"hasDropdown" in link && link.hasDropdown && (
-                        <div className="pb-3.5 pl-4 space-y-1">
-                          {SERVICES.map((service) => {
-                            const serviceHref = `/services/${service.id}`;
-                            const serviceActive = pathname === serviceHref;
-                            return (
-                              <Link
-                                key={service.id}
-                                href={serviceHref}
-                                onClick={closeMenu}
-                                aria-current={serviceActive ? "page" : undefined}
-                                className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
-                                  serviceActive
-                                    ? "bg-emerald-50 text-[#16803c] font-medium"
-                                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                                }`}
-                              >
-                                <span>{service.name}</span>
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
-                              </Link>
-                            );
-                          })}
-                        </div>
+                        <AnimatePresence initial={false}>
+                          {isMobileSolutionsOpen && (
+                            <motion.div
+                              id="mobile-solutions-submenu"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{
+                                duration: prefersReducedMotion ? 0.01 : 0.28,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pb-3.5 pl-4 space-y-1">
+                                {SERVICES.map((service) => {
+                                  const serviceHref = `/services/${service.id}`;
+                                  const serviceActive = pathname === serviceHref;
+                                  return (
+                                    <Link
+                                      key={service.id}
+                                      href={serviceHref}
+                                      onClick={closeMenu}
+                                      aria-current={serviceActive ? "page" : undefined}
+                                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
+                                        serviceActive
+                                          ? "bg-emerald-50 text-[#16803c] font-medium"
+                                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                                      }`}
+                                    >
+                                      <span>{service.name}</span>
+                                      <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       )}
                     </motion.div>
                   );
