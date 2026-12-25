@@ -2,6 +2,7 @@
 import Image from "next/image";
 
 import React, { useState, useEffect, useRef } from "react";
+import { isLowSpecDevice } from "@/lib/device";
 
 interface IndustriesProps {
   /** Tailwind color class used for controls (e.g. 'green-600', 'blue-500') */
@@ -77,8 +78,9 @@ export default function Industries({}: IndustriesProps) {
     return () => window.removeEventListener("resize", updateItemsPerView);
   }, []);
 
-  // 🔹 AUTO SCROLL (only runs while visible in viewport and tab is active)
+  // 🔹 AUTO SCROLL (only runs while visible in viewport, tab is active, and not low-spec)
   useEffect(() => {
+    if (isLowSpecDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = sectionRef.current;
     if (!el) return;
 

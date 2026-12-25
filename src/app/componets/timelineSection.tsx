@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { isLowSpecDevice } from "@/lib/device";
 
 const AUTO_DELAY = 2500;
 
@@ -53,6 +54,7 @@ export default function TimelineSection() {
   const isInViewRef = useRef(false);
 
   useEffect(() => {
+    if (isLowSpecDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = sectionRef.current;
     if (!el) return;
 

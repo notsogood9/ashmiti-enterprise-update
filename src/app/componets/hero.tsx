@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import EnquiryDialog from "./EnquiryDialog";
+import { isLowSpecDevice } from "@/lib/device";
 
 const SLIDES = [
   {
@@ -87,9 +88,9 @@ export default function Hero() {
     setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  // Auto-play slides (resets cleanly whenever currentSlide changes; paused on hover, quote modal, or reduced motion)
+  // Auto-play slides (pauses on hover, quote modal, reduced motion, or low-spec devices)
   useEffect(() => {
-    if (prefersReducedMotion || quoteOpen || isPaused) return;
+    if (prefersReducedMotion || quoteOpen || isPaused || isLowSpecDevice()) return;
     const timeout = setTimeout(nextSlide, 5600);
     return () => clearTimeout(timeout);
   }, [currentSlide, nextSlide, prefersReducedMotion, quoteOpen, isPaused]);

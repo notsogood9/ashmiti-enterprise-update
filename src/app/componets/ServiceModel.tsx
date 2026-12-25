@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./CartridgeModel.module.css";
+import { isLowSpecDevice } from "@/lib/device";
 
 import CartridgeModel from "./CartridgeModel";
 import { Equipment, Maintenance } from "./OfficeModels";
@@ -84,7 +85,7 @@ export default function ServiceModel({ kind }: { kind: Kind }) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | null = null;
 
-    if (isMobileOrTouch.matches && !reducedMotion.matches) {
+    if (isMobileOrTouch.matches && !reducedMotion.matches && !isLowSpecDevice()) {
       observer = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];

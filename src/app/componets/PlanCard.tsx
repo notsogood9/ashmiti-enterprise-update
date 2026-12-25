@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
 import styles from "./featured.module.css";
+import { isLowSpecDevice } from "@/lib/device";
 
 type Plan = {
   id: number;
@@ -49,10 +50,10 @@ export default function PlanCard({ plan }: { plan: Plan }) {
     return () => observer.disconnect();
   }, []);
 
-  // Low-latency staggered auto-rotate on both mobile and desktop (pauses on hover, reduced motion, or manual interaction)
+  // Low-latency staggered auto-rotate on both mobile and desktop (pauses on hover, reduced motion, low-spec devices, or manual interaction)
   useEffect(() => {
     if (!inView || isHovered) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isLowSpecDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const isMobile = window.matchMedia("(hover: none), (max-width: 767px)").matches;
     const firstFlipDelay = isMobile ? 1200 : 1800 + (plan.id - 1) * 900;

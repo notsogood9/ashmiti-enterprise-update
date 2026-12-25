@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { isLowSpecDevice } from "@/lib/device";
 
 export default function ScrollReveal({
   children,
@@ -15,7 +16,7 @@ export default function ScrollReveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isLowSpecDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.92) {

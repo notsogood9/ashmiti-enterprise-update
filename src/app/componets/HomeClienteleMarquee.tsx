@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { isLowSpecDevice } from "@/lib/device";
 
 const clienteleLogos = [
   { name: "DMart", logo: "/clients/dmart.jpg" },
@@ -38,7 +39,7 @@ export default function HomeClienteleMarquee() {
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isLowSpecDevice() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
     let isVisible = false;

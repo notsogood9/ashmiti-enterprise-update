@@ -60,3 +60,30 @@
     transition: none;
   }
 }
+
+:global(html.low-spec) .stage {
+  perspective: none;
+  -webkit-perspective: none;
+}
+
+:global(html.low-spec) .faces {
+  transform: none !important;
+  transform-style: flat;
+  -webkit-transform-style: flat;
+  transition: none;
+}
+
+:global(html.low-spec) .front,
+:global(html.low-spec) .back {
+  transform: none !important;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+:global(html.low-spec) .stage[data-open="true"] .front {
+  display: none;
+}
+
+:global(html.low-spec) .stage[data-open="false"] .back {
+  display: none;
+}
