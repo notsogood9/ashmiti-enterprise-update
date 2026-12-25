@@ -4,9 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { Phone, ArrowUpRight, ChevronDown, Moon, Sun } from "lucide-react";
+import { Phone, ArrowUpRight, ChevronDown, Moon, Sun, Zap } from "lucide-react";
 import { business } from "@/lib/business";
 import { WhatsAppChatButton } from "./QuickInfoPopup";
+import {
+  getLowSpecSnapshot,
+  getServerLowSpecSnapshot,
+  subscribeLowSpec,
+  toggleLowSpecMode,
+} from "@/lib/device";
 
 const THEME_EVENT = "ashmiti:theme-change";
 
@@ -77,6 +83,16 @@ export default function Navbar() {
     getThemeSnapshot,
     getServerThemeSnapshot
   );
+
+  const isLowSpec = useSyncExternalStore(
+    subscribeLowSpec,
+    getLowSpecSnapshot,
+    getServerLowSpecSnapshot
+  );
+
+  const handleToggleLowSpec = useCallback(() => {
+    toggleLowSpecMode();
+  }, []);
 
   const toggleNightMode = useCallback(() => {
     const nextDark = !document.documentElement.classList.contains("dark");
@@ -339,8 +355,31 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop Right Actions + Night Mode Switch + WhatsApp at corner */}
-            <div className="hidden lg:flex items-center gap-3">
+            {/* Desktop Right Actions + Low-Spec Mode + Night Mode Switch */}
+            <div className="hidden lg:flex items-center gap-2.5">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isLowSpec}
+                aria-label={isLowSpec ? "Disable low-spec lite mode" : "Enable low-spec lite mode"}
+                title={isLowSpec ? "Low-Spec Lite Mode: ON (click for full animations)" : "Low-Spec Lite Mode: OFF (click for minimal fast HTML mode)"}
+                onClick={handleToggleLowSpec}
+                className={`inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                  isLowSpec
+                    ? isDark
+                      ? "bg-[#2176d2] border-[#3b82f6] text-white"
+                      : "bg-[#16803c] border-[#16803c] text-white"
+                    : isOverHero
+                      ? "bg-black/25 border-white/35 text-white/90 hover:border-white/70"
+                      : isDark
+                        ? "bg-[#16294a]/70 border-[#3b82f6]/45 text-blue-100 hover:border-[#3b82f6]"
+                        : "bg-gray-100 border-gray-300 text-gray-700 hover:border-emerald-600"
+                }`}
+              >
+                <Zap className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Lite</span>
+              </button>
+
               <button
                 type="button"
                 role="switch"
@@ -391,8 +430,31 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Mobile Right Controls: Night Mode Switch + Tablet Hamburger + WhatsApp at corner */}
-            <div className="lg:hidden flex items-center gap-2.5">
+            {/* Mobile Right Controls: Low-Spec Mode + Night Mode Switch + Tablet Hamburger + WhatsApp */}
+            <div className="lg:hidden flex items-center gap-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isLowSpec}
+                aria-label={isLowSpec ? "Disable low-spec lite mode" : "Enable low-spec lite mode"}
+                title={isLowSpec ? "Low-Spec Lite Mode: ON" : "Low-Spec Lite Mode: OFF"}
+                onClick={handleToggleLowSpec}
+                className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
+                  isLowSpec
+                    ? isDark
+                      ? "bg-[#2176d2] border-[#3b82f6] text-white"
+                      : "bg-[#16803c] border-[#16803c] text-white"
+                    : isOverHero
+                      ? "bg-black/25 border-white/35 text-white/90 hover:border-white/70"
+                      : isDark
+                        ? "bg-[#16294a]/70 border-[#3b82f6]/45 text-blue-100 hover:border-[#3b82f6]"
+                        : "bg-gray-100 border-gray-300 text-gray-700 hover:border-emerald-600"
+                }`}
+              >
+                <Zap className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Lite</span>
+              </button>
+
               <button
                 type="button"
                 role="switch"

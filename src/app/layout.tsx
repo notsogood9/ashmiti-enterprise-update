@@ -140,7 +140,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{localStorage.removeItem('ashmiti-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,s=navigator.connection&&navigator.connection.saveData;if((typeof m==='number'&&m<=3)||(typeof c==='number'&&c<=2)||s){document.documentElement.classList.add('low-spec');}}catch(e){}})();`,
+            __html: `(function(){try{localStorage.removeItem('ashmiti-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');var ls=localStorage.getItem('ashmiti-low-spec');var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,s=navigator.connection&&navigator.connection.saveData;var low=ls==='on'||(ls!=='off'&&((typeof m==='number'&&m<=3)||(typeof c==='number'&&c<=2)||!!s));document.documentElement.classList.toggle('low-spec',low);}catch(e){}})();`,
           }}
         />
         <a
