@@ -123,6 +123,18 @@ html.dark .mobile-bottom-item-hover:hover {
   background-color: rgba(255, 255, 255, 0.07);
 }
 
+.mobile-bottom-item-active {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(22, 128, 60, 0.42);
+}
+
+html.dark .mobile-bottom-item-active {
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px -2px rgba(33, 118, 210, 0.55);
+}
+
 /* Light/dark footer logo swap (green+white in light mode, blue+white in dark mode) */
 .logo-dark {
   display: none;

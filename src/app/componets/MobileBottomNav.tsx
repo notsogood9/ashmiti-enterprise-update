@@ -253,7 +253,7 @@ export default function MobileBottomNav() {
                         aria-haspopup="true"
                         className={`relative flex flex-col items-center justify-center w-full h-full min-h-[44px] gap-1 px-0.5 rounded-full transition-all cursor-pointer ${
                           highlighted
-                            ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
+                            ? "mobile-bottom-item-active font-semibold"
                             : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
                         }`}
                       >
@@ -282,7 +282,7 @@ export default function MobileBottomNav() {
                       aria-current={isActive ? "page" : undefined}
                       className={`relative flex flex-col items-center justify-center w-full h-full min-h-[44px] gap-1 px-0.5 rounded-full transition-all ${
                         isActive
-                          ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
+                          ? "mobile-bottom-item-active font-semibold"
                           : "mobile-bottom-item-hover text-[var(--foreground-muted)] hover:text-[var(--foreground)] font-medium"
                       }`}
                     >
