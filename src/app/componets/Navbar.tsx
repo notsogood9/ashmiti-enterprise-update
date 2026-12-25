@@ -85,12 +85,23 @@ export default function Navbar() {
     if (favicon) {
       favicon.setAttribute("href", nextDark ? "/icon-dark.svg" : "/icon-light.svg");
     }
-    try {
-      localStorage.setItem("ashmiti-theme", nextDark ? "dark" : "light");
-    } catch {
-      // Ignore storage errors in restricted browsing contexts
-    }
     window.dispatchEvent(new Event(THEME_EVENT));
+  }, []);
+
+  // Follow system light/dark mode automatically on OS preference changes
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const applySystemTheme = (dark: boolean) => {
+      document.documentElement.classList.toggle("dark", dark);
+      const favicon = document.getElementById("ashmiti-favicon");
+      if (favicon) {
+        favicon.setAttribute("href", dark ? "/icon-dark.svg" : "/icon-light.svg");
+      }
+      window.dispatchEvent(new Event(THEME_EVENT));
+    };
+    const onChange = (e: MediaQueryListEvent) => applySystemTheme(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const isOpen = openForPath === pathname;
@@ -101,27 +112,25 @@ export default function Navbar() {
     setIsMobileSolutionsOpen(false);
   }, []);
 
-  // Track scroll position relative to the homepage hero section
+  // Track hero visibility with zero-CPU IntersectionObserver (no per-scroll layout reads)
   useEffect(() => {
-    const updateScrollState = () => {
-      if (pathname !== "/") {
-        setIsPastHero(true);
-        return;
-      }
-      const heroEl = document.querySelector("[data-hero-section]");
-      if (heroEl) {
-        setIsPastHero(heroEl.getBoundingClientRect().bottom <= 80);
-      } else {
-        setIsPastHero(window.scrollY > 560);
-      }
-    };
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
-    };
+    if (pathname !== "/") {
+      const id = requestAnimationFrame(() => setIsPastHero(true));
+      return () => cancelAnimationFrame(id);
+    }
+    const heroEl = document.querySelector("[data-hero-section]");
+    if (!heroEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setIsPastHero(!entry.isIntersecting);
+      },
+      { rootMargin: "-80px 0px 0px 0px", threshold: 0 }
+    );
+    observer.observe(heroEl);
+    return () => observer.disconnect();
   }, [pathname]);
 
   // Cleanup desktop dropdown timeout

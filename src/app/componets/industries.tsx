@@ -52,6 +52,8 @@ export default function Industries({}: IndustriesProps) {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState(3);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInViewRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
   const isUserInteracting = useRef(false);
@@ -75,16 +77,30 @@ export default function Industries({}: IndustriesProps) {
     return () => window.removeEventListener("resize", updateItemsPerView);
   }, []);
 
-  // 🔹 AUTO SCROLL (FIXED FOR MOBILE)
+  // 🔹 AUTO SCROLL (only runs while visible in viewport and tab is active)
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInViewRef.current = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+
     const interval = setInterval(() => {
-      if (isUserInteracting.current) return;
+      if (!isInViewRef.current || isUserInteracting.current || document.hidden) return;
       setCurrentIndex((prev) =>
         prev + 1 > totalItems - itemsPerView ? 0 : prev + 1
       );
     }, 5000);
 
-    return () => clearInterval(interval);
+    return () => {
+      observer.disconnect();
+      clearInterval(interval);
+    };
   }, [totalItems, itemsPerView]);
 
   const nextSlide = () => {
@@ -125,7 +141,7 @@ export default function Industries({}: IndustriesProps) {
   };
 
   return (
-    <section className="py-12 sm:py-20 bg-white">
+    <section ref={sectionRef} className="py-12 sm:py-20 bg-white">
       {/* HEADER */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8 sm:mb-10">
         <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">

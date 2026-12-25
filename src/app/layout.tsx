@@ -140,7 +140,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('ashmiti-theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');}catch(e){}})();`,
+            __html: `(function(){try{localStorage.removeItem('ashmiti-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');}catch(e){}})();`,
           }}
         />
         <a

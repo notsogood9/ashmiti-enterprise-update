@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const AUTO_DELAY = 2500;
 
@@ -49,17 +49,34 @@ const milestones = [
 
 export default function TimelineSection() {
   const [index, setIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInViewRef = useRef(false);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInViewRef.current = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+
     const interval = setInterval(() => {
+      if (!isInViewRef.current || document.hidden) return;
       setIndex((prev) => (prev + 1) % milestones.length);
     }, AUTO_DELAY);
 
-    return () => clearInterval(interval);
+    return () => {
+      observer.disconnect();
+      clearInterval(interval);
+    };
   }, []);
 
   return (
-    <section className="py-24 bg-gray-50 overflow-hidden">
+    <section ref={sectionRef} className="py-24 bg-gray-50 overflow-hidden">
       <div className="text-center mb-10">
         <span className="text-sm px-5 py-2.5 rounded-full bg-green-600 text-white shadow">
           Our Journey

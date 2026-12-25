@@ -34,26 +34,42 @@ export default function HomeClienteleMarquee() {
   const dragStartScrollRef = useRef(0);
   const [dragging, setDragging] = useState(false);
 
-  // Seamless continuous auto-scroll with automatic pause during manual drag/touch/hover
+  // Seamless continuous auto-scroll — pauses automatically when offscreen, tab hidden, hovered, or dragging (zero idle CPU)
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId = 0;
+    let isVisible = false;
+    let halfWidth = el.scrollWidth / 2;
     let lastTime = performance.now();
     const speedPxPerSec = 52;
 
+    const resizeObserver = new ResizeObserver(() => {
+      halfWidth = el.scrollWidth / 2;
+    });
+    resizeObserver.observe(el);
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const tick = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const halfWidth = el.scrollWidth / 2;
       if (halfWidth > 0) {
         if (!isHoveredRef.current && !isDraggingRef.current && now >= pauseUntilRef.current) {
           el.scrollLeft += speedPxPerSec * dt;
         }
-        // Keep infinite loop seamless in both directions
         if (el.scrollLeft >= halfWidth) {
           el.scrollLeft -= halfWidth;
         } else if (el.scrollLeft < 0) {
@@ -64,8 +80,34 @@ export default function HomeClienteleMarquee() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (rafId || !isVisible || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(el);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      stopLoop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, []);
 
   const stepScroll = (direction: -1 | 1) => {
