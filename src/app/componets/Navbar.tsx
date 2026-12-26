@@ -6,7 +6,6 @@ import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "
 import { usePathname } from "next/navigation";
 import { Phone, ArrowUpRight, ChevronDown, Moon, Sun, Zap } from "lucide-react";
 import { business } from "@/lib/business";
-import { WhatsAppChatButton } from "./QuickInfoPopup";
 import {
   getLowSpecSnapshot,
   getServerLowSpecSnapshot,
@@ -430,31 +429,8 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Mobile Right Controls: Low-Spec Mode + Night Mode Switch + WhatsApp + Hamburger Menu */}
-            <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isLowSpec}
-                aria-label={isLowSpec ? "Disable low-spec lite mode" : "Enable low-spec lite mode"}
-                title={isLowSpec ? "Low-Spec Lite Mode: ON" : "Low-Spec Lite Mode: OFF"}
-                onClick={handleToggleLowSpec}
-                className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 text-[11px] font-medium transition-colors cursor-pointer ${
-                  isLowSpec
-                    ? isDark
-                      ? "bg-[#2176d2] border-[#3b82f6] text-white"
-                      : "bg-[#16803c] border-[#16803c] text-white"
-                    : isOverHero
-                      ? "bg-black/25 border-white/35 text-white/90 hover:border-white/70"
-                      : isDark
-                        ? "bg-[#16294a]/70 border-[#3b82f6]/45 text-blue-100 hover:border-[#3b82f6]"
-                        : "bg-gray-100 border-gray-300 text-gray-700 hover:border-emerald-600"
-                }`}
-              >
-                <Zap className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Lite</span>
-              </button>
-
+            {/* Mobile Right Controls: Night Mode Switch + Hamburger Menu */}
+            <div className="lg:hidden flex items-center gap-2">
               <button
                 type="button"
                 role="switch"
@@ -518,11 +494,6 @@ export default function Navbar() {
                   />
                 </div>
               </button>
-
-              <WhatsAppChatButton
-                iconOnly
-                className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xs hover:bg-[#1ebe5d] hover:scale-105 transition-all cursor-pointer [&_svg]:h-[18px] [&_svg]:w-[18px]"
-              />
             </div>
           </div>
         </nav>
@@ -631,11 +602,42 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Enquiry & Support Actions */}
+            {/* Enquiry, Lite Mode & Support Actions */}
             <div
               style={{ animationDelay: `${100 + NAV_LINKS.length * 60}ms` }}
               className="menu-item-reveal mt-8 pt-6 border-t border-gray-200 space-y-3"
             >
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isLowSpec}
+                aria-label={isLowSpec ? "Disable low-spec lite mode" : "Enable low-spec lite mode"}
+                onClick={handleToggleLowSpec}
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left transition-colors hover:border-emerald-600/50 cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <Zap
+                    className={`h-4 w-4 shrink-0 ${isLowSpec ? "text-[#16803c]" : "text-gray-500"}`}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-gray-900">Lite Mode (Low-Spec)</div>
+                    <div className="text-xs text-gray-500">
+                      {isLowSpec ? "Minimal static HTML active" : "Reduce animations for faster loading"}
+                    </div>
+                  </div>
+                </div>
+                <span
+                  className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    isLowSpec
+                      ? "bg-[#16803c] text-white"
+                      : "bg-gray-200 text-gray-700"
+                  }`}
+                >
+                  {isLowSpec ? "ON" : "OFF"}
+                </span>
+              </button>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Link
                   href="/contact"

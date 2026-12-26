@@ -146,7 +146,7 @@ export default function GoogleReviewsSection() {
             {gbpReviews.map((review) => (
               <article
                 key={`${review.author}-${review.date ?? ""}`}
-                className="rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 sm:px-3.5 sm:py-3 flex flex-col justify-between min-w-0"
+                className="group relative rounded-xl border border-gray-200 bg-white px-2.5 py-2.5 sm:px-3.5 sm:py-3 flex flex-col justify-between min-w-0 transition-all duration-200 hover:border-emerald-600/60 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
               >
                 <div>
                   <div
@@ -169,9 +169,21 @@ export default function GoogleReviewsSection() {
                   </p>
                 </div>
 
-                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-1 text-[11px] sm:text-xs">
-                  <span className="font-medium text-gray-950 truncate">{review.author}</span>
-                  {review.role && <span className="hidden sm:inline text-gray-500 shrink-0 text-[11px]">{review.role}</span>}
+                <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <span className="font-medium text-gray-950 truncate">{review.author}</span>
+                    {review.role && <span className="hidden sm:inline text-gray-500 shrink-0 text-[11px]">· {review.role}</span>}
+                  </div>
+                  <a
+                    href={mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${review.author}'s review on Google`}
+                    className="inline-flex items-center gap-0.5 shrink-0 font-medium text-emerald-700 group-hover:text-emerald-800 transition-colors after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-emerald-600"
+                  >
+                    <span>Google</span>
+                    <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             ))}

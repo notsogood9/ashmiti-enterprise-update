@@ -173,16 +173,16 @@ export default function QuickInfoPopup() {
           </button>
         </div>
 
-        <div className="hidden md:flex group relative items-center">
+        <div className="flex group relative items-center">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-gray-900/95 px-3 py-1 text-xs font-medium text-white shadow-md opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
           >
-            Wasup
+            WhatsApp
           </span>
           <WhatsAppChatButton
             iconOnly
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white opacity-100 shadow-lg hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all duration-200 cursor-pointer"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white opacity-75 md:opacity-100 shadow-lg hover:opacity-100 focus-visible:opacity-100 hover:bg-[#1ebe5d] hover:scale-105 hover:shadow-xl transition-all duration-200 cursor-pointer"
           />
         </div>
 

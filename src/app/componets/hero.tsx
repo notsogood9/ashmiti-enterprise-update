@@ -177,7 +177,7 @@ export default function Hero() {
         <div key={activeSlide.id} className="max-w-2xl text-left">
           <p
             style={{ animationDelay: "50ms" }}
-            className="hero-reveal inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
+            className="hero-reveal hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
           >
             {activeSlide.eyebrow}
           </p>
@@ -191,7 +191,7 @@ export default function Hero() {
 
           <p
             style={{ animationDelay: "320ms" }}
-            className="hero-reveal text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
+            className="hero-reveal hidden sm:block text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
           >
             {activeSlide.subtitle}
           </p>
