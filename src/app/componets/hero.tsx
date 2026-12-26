@@ -174,55 +174,61 @@ export default function Hero() {
         })}
       </div>
 
-      {/* Bottom-left editorial content with sequential cinematic blur-lift reveal */}
+      {/* Bottom-left editorial content with stable primary H1 and dynamic slide details */}
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-20 pb-7 sm:pt-28 sm:pb-16">
-        <div key={activeSlide.id} className="max-w-2xl text-left">
-          <p
-            style={{ animationDelay: "0ms" }}
-            className="hero-reveal hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
-          >
-            {activeSlide.eyebrow}
-          </p>
-
-          <h1
-            style={{ animationDelay: "60ms" }}
-            className="hero-reveal font-heading font-normal text-[#f4f3ee] mb-2.5 sm:mb-4"
-          >
-            {activeSlide.heading}
+        <div className="max-w-2xl text-left">
+          <h1 className="font-heading font-normal text-[#f4f3ee] mb-2 sm:mb-3">
+            Printer Rental, Toner Cartridge Refilling &amp; IT Services in Vadodara
           </h1>
 
-          <p
-            style={{ animationDelay: "120ms" }}
-            className="hero-reveal hidden sm:block text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
-          >
-            {activeSlide.subtitle}
-          </p>
-
-          <div
-            style={{ animationDelay: "180ms" }}
-            className="hero-reveal flex flex-wrap items-center gap-2.5 sm:gap-3"
-          >
-            <Link
-              href={activeSlide.primary.href}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f8f8f5] hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-10 sm:min-h-11"
+          <div key={activeSlide.id}>
+            <p
+              style={{ animationDelay: "0ms" }}
+              className="hero-reveal hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-3"
             >
-              <span>{activeSlide.primary.label}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              {activeSlide.eyebrow}
+            </p>
 
-            <button
-              type="button"
-              onClick={() => setQuoteOpen(true)}
-              className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-10 sm:min-h-11 cursor-pointer"
+            <p
+              style={{ animationDelay: "60ms" }}
+              className="hero-reveal hidden sm:block text-base sm:text-xl font-medium text-emerald-200 mb-2"
             >
-              {activeSlide.secondary.label}
-            </button>
+              {activeSlide.heading}
+            </p>
+
+            <p
+              style={{ animationDelay: "120ms" }}
+              className="hero-reveal hidden sm:block text-[13.5px] sm:text-base text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-6"
+            >
+              {activeSlide.subtitle}
+            </p>
+
+            <div
+              style={{ animationDelay: "180ms" }}
+              className="hero-reveal mt-3 sm:mt-0 flex flex-wrap items-center gap-2.5 sm:gap-3"
+            >
+              <Link
+                href={activeSlide.primary.href}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f8f8f5] hover:bg-[#136c33] transition-all duration-300 active:scale-95 sm:hover:-translate-y-0.5 min-h-10 sm:min-h-11"
+              >
+                <span>{activeSlide.primary.label}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setQuoteOpen(true)}
+                className="inline-flex items-center justify-center rounded-lg border border-[#f4f3ee]/40 bg-black/20 backdrop-blur-sm px-4 py-2.5 sm:px-5 sm:py-3 text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:bg-[#f4f3ee] hover:text-gray-950 transition-all duration-300 active:scale-95 min-h-10 sm:min-h-11 cursor-pointer"
+              >
+                {activeSlide.secondary.label}
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Slide Indicators & Manual Prev/Next Controls */}
         <div className="mt-5 sm:mt-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5" role="tablist" aria-label="Hero slides">
+          <div className="flex items-center gap-1" role="tablist" aria-label="Hero slides">
             {SLIDES.map((slide, index) => (
               <button
                 key={slide.id}
@@ -231,12 +237,17 @@ export default function Hero() {
                 aria-selected={index === currentSlide}
                 aria-label={`Show slide ${index + 1}: ${slide.heading}`}
                 onClick={() => setCurrentSlide(index)}
-                className={`relative h-1.5 rounded-full transition-all duration-300 after:absolute after:-inset-y-3 after:-inset-x-1 cursor-pointer ${
-                  index === currentSlide
-                    ? "w-8 bg-[#1fa947]"
-                    : "w-2 bg-white/45 hover:bg-white/75"
-                }`}
-              />
+                className="flex h-6 min-w-6 items-center justify-center px-1 cursor-pointer"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    index === currentSlide
+                      ? "w-8 bg-[#1fa947]"
+                      : "w-2 bg-white/45 hover:bg-white/75"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

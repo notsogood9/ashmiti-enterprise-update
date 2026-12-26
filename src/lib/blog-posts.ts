@@ -65,7 +65,7 @@ export const blogPosts = [
     "related": [
       "toner-refilling-vadodara",
       "ink-cartridges-missing-colours",
-      "6"
+      "common-printer-problems"
     ]
   },
   {
@@ -102,9 +102,9 @@ export const blogPosts = [
       }
     ],
     "related": [
-      "1",
-      "5",
-      "6"
+      "printer-maintenance-warning-signs",
+      "printer-amc-checklist",
+      "common-printer-problems"
     ]
   },
   {
@@ -141,8 +141,8 @@ export const blogPosts = [
       }
     ],
     "related": [
-      "2",
-      "3"
+      "printer-rental-vs-purchase",
+      "how-to-choose-office-printer"
     ]
   },
   {
@@ -179,9 +179,9 @@ export const blogPosts = [
       }
     ],
     "related": [
-      "1",
-      "5",
-      "6"
+      "printer-maintenance-warning-signs",
+      "printer-amc-checklist",
+      "common-printer-problems"
     ]
   },
   {
@@ -218,13 +218,14 @@ export const blogPosts = [
       }
     ],
     "related": [
-      "3",
-      "6"
+      "how-to-choose-office-printer",
+      "common-printer-problems"
     ]
   },
   {
     "id": "printer-service-near-me-vadodara",
     "title": "Printer Service Near Me in Vadodara: Repair, Refill or Rental?",
+    "seoTitle": "Printer Service Near Me in Vadodara: Repair or Rental?",
     "category": "Local Services",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
@@ -260,13 +261,13 @@ export const blogPosts = [
       }
     ],
     "related": [
-      "1",
-      "3",
-      "5"
+      "printer-maintenance-warning-signs",
+      "how-to-choose-office-printer",
+      "printer-amc-checklist"
     ]
   },
   {
-    "id": "1",
+    "id": "printer-maintenance-warning-signs",
     "title": "5 Signs Your Office Printer Needs Professional Maintenance",
     "category": "Maintenance",
     "publishedDate": "2024-03-15",
@@ -305,8 +306,9 @@ export const blogPosts = [
     ]
   },
   {
-    "id": "2",
+    "id": "printer-rental-vs-purchase",
     "title": "Printer Rental or Purchase: What Should Your Business Compare?",
+    "seoTitle": "Printer Rental vs Purchase: Business Cost Comparison",
     "category": "Business Tips",
     "publishedDate": "2024-03-10",
     "modifiedDate": "2026-12-23",
@@ -342,7 +344,7 @@ export const blogPosts = [
     ]
   },
   {
-    "id": "3",
+    "id": "how-to-choose-office-printer",
     "title": "How to Choose a Printer for Your Office",
     "category": "Guides",
     "publishedDate": "2024-03-05",
@@ -381,7 +383,7 @@ export const blogPosts = [
     ]
   },
   {
-    "id": "4",
+    "id": "reduce-office-printing-waste",
     "title": "Practical Ways to Reduce Office Printing Waste",
     "category": "Sustainability",
     "publishedDate": "2024-02-28",
@@ -416,7 +418,7 @@ export const blogPosts = [
     "related": []
   },
   {
-    "id": "5",
+    "id": "printer-amc-checklist",
     "title": "Printer AMC: Questions to Ask Before Signing",
     "category": "Business Tips",
     "publishedDate": "2024-02-20",
@@ -455,7 +457,7 @@ export const blogPosts = [
     ]
   },
   {
-    "id": "6",
+    "id": "common-printer-problems",
     "title": "10 Common Printer Problems: First Checks to Make",
     "category": "Troubleshooting",
     "publishedDate": "2024-02-15",

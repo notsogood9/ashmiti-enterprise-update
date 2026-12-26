@@ -92,7 +92,7 @@ export default function ManagedPrintingAndRentalServices() {
       <OfferingHero
         breadcrumbLabel="Printer & AMC Services"
         badge="Rentals & Maintenance"
-        title="Printer & AMC Services"
+        title="Printer Rental, Repair & AMC in Vadodara"
         subtitle="We manage your printing, so you can focus on your business"
         description="Flexible printer rental and Annual Maintenance Contract (AMC) arrangements for office teams, with clear written coverage and prompt local service for continuous uptime. Discuss your print volume, service location, and required coverage with us."
         imageSrc="/printer/HP LaserJet Pro M1536dnf MFP.webp"

@@ -21,10 +21,10 @@ export default function Footer() {
   ];
 
   const services = [
-    { href: "/services/remanufactured-cartridge", label: "Ashmiti Remanufactured Cartridge" },
-    { href: "/services/refurbished-products", label: "Refurbished Products" },
-    { href: "/services/printer-amc", label: "Printer & AMC Services" },
-    { href: "/services/printer-it-equipment", label: "Printers & IT Equipment" },
+    { href: "/services/remanufactured-cartridge", label: "Toner Cartridge Refilling & Exchange" },
+    { href: "/services/refurbished-products", label: "Refurbished Printers & Laptops" },
+    { href: "/services/printer-amc", label: "Printer Rental & AMC Services" },
+    { href: "/services/printer-it-equipment", label: "Commercial Printers & IT Equipment" },
   ];
 
   const supportLinks = [

@@ -150,6 +150,7 @@ export default function GoogleReviewsSection() {
               >
                 <div>
                   <div
+                    role="img"
                     className="flex items-center gap-0.5 text-amber-500 mb-1.5"
                     aria-label={`${review.rating} out of 5 stars`}
                   >

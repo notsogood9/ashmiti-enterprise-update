@@ -9,26 +9,26 @@ export default function AshmitiRemanufacturedCartridge() {
   return (
     <div className="overflow-x-hidden">
       <OfferingHero
-        breadcrumbLabel="Ashmiti Remanufactured Cartridge"
-        badge="In-House Remanufacturing"
-        title="Ashmiti Remanufactured Cartridge"
-        subtitle="Remanufactured in our own Vadodara (Baroda) facility"
-        description="We specialize in fully remanufactured laser toner and ink cartridges — including popular HP 12A, 88A, 78A, Canon 337, and Brother TN-2365 series — replacing all major worn components (OPC drum, wiper blade, PCR, and toner) for crisp, leak-free output. Ask about print testing, expected yield, and cartridge compatibility before ordering."
+        breadcrumbLabel="Toner Cartridge Refilling & Remanufacturing"
+        badge="Vadodara In-House Facility · Bulk & Corporate Supply"
+        title="Toner Cartridge Refilling & Remanufacturing in Vadodara"
+        subtitle="Compatible & remanufactured laser toner cartridges rebuilt and print-tested in our Vadodara (Baroda) facility"
+        description="Ashmiti Enterprise provides toner cartridge refilling, compatible and remanufactured laser cartridges, empty cartridge exchange, and bulk corporate cartridge procurement across Vadodara, GIDC estates, and Gujarat. Every HP 12A, 88A, 78A, 05A, Canon 337, Brother TN-2365, and Samsung unit is stripped, fitted with fresh OPC drums, wiper blades, and calibrated toner, and test-printed to lower your cost per page for high-volume office and industrial printing."
         imageSrc="/cartdige/HP 12A.webp"
-        imageAlt="Ashmiti Remanufactured Cartridge"
-        imageCaption="Print-tested before every dispatch · Up to 2.5x usable life"
+        imageAlt="Toner cartridge refilling and remanufacturing in Vadodara by Ashmiti Enterprise"
+        imageCaption="Print-tested before dispatch · Lower cost per page for office & GIDC fleets"
         highlights={[
           {
-            label: "Full Component Rebuild",
-            detail: "Worn drums, blades, PCRs, and seals are replaced rather than simply topped up.",
+            label: "Full Component Remanufacturing",
+            detail: "Worn OPC drums, wiper blades, PCRs, and seals are replaced rather than simply topped up for consistent dark output.",
           },
           {
-            label: "Multi-Print Quality Check",
-            detail: "Every unit is test-printed in-house to verify dark, streak-free pages before delivery.",
+            label: "Corporate & Bulk Procurement",
+            detail: "Scheduled monthly replenishment, GST invoicing, and multi-model compatibility checks for Vadodara offices and GIDC plants.",
           },
           {
-            label: "Sustainable Exchange",
-            detail: "Empty shells are collected against filled cartridges to cut office printing costs and e-waste.",
+            label: "Empty Cartridge Exchange",
+            detail: "Trade empty shells against print-tested compatible or remanufactured cartridges to reduce per-page print costs and e-waste.",
           },
         ]}
       />
@@ -44,6 +44,6 @@ export default function AshmitiRemanufacturedCartridge() {
 
 export const metadata = pageMetadata(
   "Toner Cartridge Refilling in Vadodara",
-  "Remanufactured laser toner cartridges and refilling for HP 12A, 88A, 78A, Canon & Brother printers in Vadodara. Check compatibility and get a quote.",
+  "Toner cartridge refilling, compatible & remanufactured cartridges, cartridge exchange and bulk corporate supply for HP, Canon & Brother in Vadodara.",
   "/services/remanufactured-cartridge"
 );

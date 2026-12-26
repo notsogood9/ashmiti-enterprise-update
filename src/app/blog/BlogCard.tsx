@@ -11,7 +11,7 @@ export type PostSummary = {
   readTime: string;
 };
 
-export default function BlogCard({ post, homepage = false }: { post: PostSummary; homepage?: boolean }) {
+export default function BlogCard({ post, homepage = false, priority = false }: { post: PostSummary; homepage?: boolean; priority?: boolean }) {
   const Heading = homepage ? "h3" : "h2";
   return (
     <article className="min-w-0">
@@ -26,7 +26,9 @@ export default function BlogCard({ post, homepage = false }: { post: PostSummary
             src={post.image}
             alt={`${post.title} — Ashmiti Enterprise Vadodara`}
             fill
-            loading="lazy"
+            priority={priority}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority ? "eager" : "lazy"}
             decoding="async"
             sizes={homepage ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             className="object-cover"

@@ -1,22 +1,22 @@
 export const serviceDetails = {
   "remanufactured-cartridge": {
-    "title": "Cartridge refilling, exchange & bulk supply in Vadodara",
+    "title": "Toner cartridge refilling, exchange & bulk corporate supply in Vadodara",
     "sections": [
       {
-        "heading": "Share the exact cartridge code",
-        "text": "Send the printer model and cartridge code, not just the brand. For cartridge exchange or refilling, tell us whether you have empty cartridges and their condition. Compatibility and suitability need to be checked before an order is accepted."
+        "heading": "Cartridge model compatibility & exact codes",
+        "text": "Send your printer model and exact cartridge code (such as HP 12A, 88A, 78A, 05A, Canon 337, or Brother TN-2365), not just the brand. For toner cartridge refilling or empty cartridge exchange, share whether you have empty shells and their condition so our Vadodara workshop can verify compatibility and expected page yield before dispatch."
       },
       {
-        "heading": "Compare the right product type",
-        "text": "Original manufacturer, compatible and remanufactured cartridges are different product types. Ask which type is quoted, the expected yield and the applicable warranty or replacement terms. Remanufactured does not mean a new original manufacturer cartridge."
+        "heading": "Compare remanufactured, compatible & OEM cost per page",
+        "text": "Original OEM, new compatible, and in-house remanufactured cartridges serve different office budgets. Ask which option is quoted, the estimated cost per page for your typical coverage, and the written replacement terms. Remanufactured cartridges replace worn OPC drums and blades inside inspected shells and are not new OEM units."
       },
       {
-        "heading": "Plan recurring business supply",
-        "text": "For multiple offices or branches, share quantities by cartridge model and delivery location. Include your usual monthly consumption and preferred delivery schedule. Bulk pricing, exchange arrangements and stock availability are confirmed in the quotation."
+        "heading": "Bulk cartridge procurement for corporate & GIDC fleets",
+        "text": "For multi-department offices, schools, hospitals, and industrial units across Makarpura, Nandesari, Gorwa, Waghodia, Savli, and Halol GIDC, share your monthly consumption by model and delivery location. We structure bulk cartridge procurement with GST invoicing, scheduled replenishment, and model-wise stock planning."
       },
       {
-        "heading": "Prepare for collection or delivery",
-        "text": "Keep used cartridges in protective packaging. Ask about pickup availability, delivery charges and how damaged or unsuitable cartridges are handled. Service arrangements depend on your location and order."
+        "heading": "Empty shell collection & local Vadodara delivery",
+        "text": "Store empty laser cartridges in protective bags to prevent toner spills. Ask our Jetalpur, Vadodara desk about local pickup schedules, exchange terms, and delivery timelines across Vadodara and Gujarat."
       }
     ]
   },

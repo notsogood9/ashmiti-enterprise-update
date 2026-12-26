@@ -47,7 +47,7 @@ export function LatestUpdatesButton({
 export function WhatsAppChatButton({
   label = "WhatsApp",
   iconOnly = false,
-  className = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1ebe5d] transition-colors cursor-pointer",
+  className = "inline-flex items-center justify-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f766a] transition-colors cursor-pointer",
 }: {
   label?: string;
   iconOnly?: boolean;

@@ -35,8 +35,8 @@ function getServerThemeSnapshot(): boolean {
 const SERVICES = [
   {
     id: "remanufactured-cartridge",
-    name: "Ashmiti Remanufactured Cartridge",
-    shortDesc: "In-house 2.5x laser toner rebuilding & exchange",
+    name: "Toner Cartridge Refilling & Exchange",
+    shortDesc: "Compatible & remanufactured laser toner cartridges",
   },
   {
     id: "printer-it-equipment",

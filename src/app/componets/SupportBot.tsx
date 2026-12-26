@@ -54,12 +54,12 @@ const FAQ_ITEMS = [
   {
     q: "Can I rent a printer for my office?",
     a: "Send your paper size, expected monthly pages, colour requirements, number of users, and intended rental duration. We will discuss suitable options and confirm availability and commercial terms in a quotation.",
-    blogIds: ["2"],
+    blogIds: ["printer-rental-vs-purchase"],
   },
   {
     q: "What does a printer AMC include?",
     a: "Coverage depends on the written agreement. Confirm labour, parts, consumables, preventive visits, service hours, and onsite coverage before choosing a plan.",
-    blogIds: ["5"],
+    blogIds: ["printer-amc-checklist"],
   },
   {
     q: "Can you support a location outside Vadodara?",
@@ -74,7 +74,7 @@ const FAQ_ITEMS = [
   {
     q: "How do I report a printer problem?",
     a: "Send the model, serial number if available, exact error message, and a description of the issue. Keep a sample print or photo where relevant, and tell us your location.",
-    blogIds: ["6", "printer-repair-charges-vadodara"],
+    blogIds: ["common-printer-problems", "printer-repair-charges-vadodara"],
   },
 ] as const;
 
@@ -184,7 +184,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: "Compatible or rebuilt cartridges can sometimes show chip or firmware notices on HP printers. Check the exact message, keep copper contacts clean, and review update/Cartridge Protection settings before replacing the cartridge.",
-      blogs: pickBlogs("hp-cartridge-chip-warnings", "6"),
+      blogs: pickBlogs("hp-cartridge-chip-warnings", "common-printer-problems"),
       action: "start-intake",
     };
   }
@@ -202,7 +202,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: "If an inkjet printer misses a colour even with new cartridges, run a built-in nozzle check first and verify the exact cartridge code before running repeated cleaning cycles.",
-      blogs: pickBlogs("ink-cartridges-missing-colours", "6"),
+      blogs: pickBlogs("ink-cartridges-missing-colours", "common-printer-problems"),
     };
   }
 
@@ -220,7 +220,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: "Print a built-in printer test page first to isolate the cartridge from software settings. Faded strips or repeating marks usually point to a worn OPC drum or wiper blade rather than low toner alone.",
-      blogs: pickBlogs("toner-refilling-vadodara", "6"),
+      blogs: pickBlogs("toner-refilling-vadodara", "common-printer-problems"),
       action: "start-intake",
     };
   }
@@ -256,7 +256,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: `Repair charges depend on model, inspection/visit fee, labour, and replacement parts (like rollers or fuser film). For a quick estimate, call Tech Support at ${business.techSupportPhone}.`,
-      blogs: pickBlogs("printer-repair-charges-vadodara", "1"),
+      blogs: pickBlogs("printer-repair-charges-vadodara", "printer-maintenance-warning-signs"),
       action: "start-intake",
     };
   }
@@ -279,7 +279,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: `For jams, offline status, or recurring errors, start with our first-check troubleshooting guide. If the printer grinds or jams repeatedly at the same tray, book an inspection at ${business.techSupportPhone}.`,
-      blogs: pickBlogs("6", "1", "printer-repair-charges-vadodara"),
+      blogs: pickBlogs("common-printer-problems", "printer-maintenance-warning-signs", "printer-repair-charges-vadodara"),
       action: "start-intake",
     };
   }
@@ -296,7 +296,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: `Comparing toner prices works best by cost per usable page (including drum life and exchange terms). For model-specific rates, call ${business.ctaPhone} (Bulk: ${business.bulkEnquiryPhone}) or leave your details.`,
-      blogs: pickBlogs("toner-prices-cost-per-page", "2"),
+      blogs: pickBlogs("toner-prices-cost-per-page", "printer-rental-vs-purchase"),
       action: "start-intake",
     };
   }
@@ -327,7 +327,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   if (q.includes("choose") || q.includes("which printer") || q.includes("buy printer") || q.includes("new printer")) {
     return {
       text: "Shortlist an office printer by monthly page volume, A4 vs A3, duplex/network needs, and local cartridge availability.",
-      blogs: pickBlogs("3", "2"),
+      blogs: pickBlogs("how-to-choose-office-printer", "printer-rental-vs-purchase"),
       action: "start-intake",
     };
   }
@@ -345,7 +345,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   ) {
     return {
       text: "We offer commercial laser printer & MFP rentals tailored to your monthly page count, plus preventive AMC plans with Vadodara on-site support.",
-      blogs: pickBlogs("2", "5"),
+      blogs: pickBlogs("printer-rental-vs-purchase", "printer-amc-checklist"),
       links: [{ label: "View AMC Plans", href: "/services/printer-amc" }],
       action: "start-intake",
     };
@@ -355,7 +355,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   if (q.includes("waste") || q.includes("duplex") || q.includes("save paper") || q.includes("eco") || q.includes("sustain")) {
     return {
       text: "Using print preview, automatic duplex defaults, and properly stored reusable cartridges cuts avoidable office printing waste.",
-      blogs: pickBlogs("4"),
+      blogs: pickBlogs("reduce-office-printing-waste"),
     };
   }
 
@@ -363,7 +363,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   if (q.includes("blog") || q.includes("guide") || q.includes("article") || q.includes("read")) {
     return {
       text: "Here are our most-read practical guides on cartridges, printer troubleshooting, and rentals:",
-      blogs: pickBlogs("hp-cartridge-chip-warnings", "toner-refilling-vadodara", "6"),
+      blogs: pickBlogs("hp-cartridge-chip-warnings", "toner-refilling-vadodara", "common-printer-problems"),
       links: [{ label: "Browse All Blogs", href: "/blog" }],
     };
   }
@@ -382,7 +382,7 @@ function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
   // Default fallback with helpful guides + intake
   return {
     text: `I can help with delivery, toner cartridges, printer troubleshooting, or rentals & AMC. You can also check our guides below or leave your requirement for a quick callback.`,
-    blogs: pickBlogs("6", "toner-refilling-vadodara"),
+    blogs: pickBlogs("common-printer-problems", "toner-refilling-vadodara"),
     links: [{ label: "All Guides", href: "/blog" }],
     action: "start-intake",
   };
