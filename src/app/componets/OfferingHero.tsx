@@ -76,6 +76,7 @@ export default function OfferingHero({
                   sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-contain p-4 mix-blend-multiply"
                   priority
+                  fetchPriority="high"
                 />
               </div>
               <div className="border-t border-gray-200 bg-[#f8f9f8] px-4 py-2.5 text-center text-xs font-medium text-gray-700">

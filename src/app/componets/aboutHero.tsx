@@ -63,6 +63,7 @@ export default function AboutHero() {
                   alt="Enterprise laser printer, remanufactured toner cartridges, laptop and desktop workstation at Ashmiti Enterprise"
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 448px"
                   className="object-cover object-center"
                 />
