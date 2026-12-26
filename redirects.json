@@ -48,5 +48,15 @@
     "source": "/blog/6",
     "destination": "/blog/common-printer-problems",
     "permanent": true
+  },
+  {
+    "source": "/help-center",
+    "destination": "/support/faq",
+    "permanent": true
+  },
+  {
+    "source": "/support/help-center",
+    "destination": "/support/faq",
+    "permanent": true
   }
 ]

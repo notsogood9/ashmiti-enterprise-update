@@ -70,6 +70,7 @@ export default function Navbar() {
   const [isPastHero, setIsPastHero] = useState(false);
   const [desktopServicesOpenForPath, setDesktopServicesOpenForPath] = useState<string | null>(null);
   const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
+  const [isMobileSupportOpen, setIsMobileSupportOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -127,6 +128,7 @@ export default function Navbar() {
   const closeMenu = useCallback(() => {
     setOpenForPath(null);
     setIsMobileSolutionsOpen(false);
+    setIsMobileSupportOpen(false);
   }, []);
 
   // Track hero visibility with zero-CPU IntersectionObserver (no per-scroll layout reads)
@@ -579,6 +581,104 @@ export default function Navbar() {
                   </div>
                 );
               })}
+
+              {/* Mobile-only Support Links: Help Center & FAQs + Warranty & Returns */}
+              <div
+                style={{ animationDelay: `${100 + NAV_LINKS.length * 60}ms` }}
+                className="menu-item-reveal border-b border-gray-100"
+              >
+                <Link
+                  href="/support/faq"
+                  onClick={closeMenu}
+                  aria-current={pathname === "/support/faq" ? "page" : undefined}
+                  className={`flex items-center justify-between py-3.5 transition-colors ${
+                    pathname === "/support/faq" ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
+                  }`}
+                >
+                  <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
+                    {pathname === "/support/faq" && (
+                      <span className="inline-block h-2 w-2 rounded-full bg-[#1fa947]" aria-hidden="true" />
+                    )}
+                    Help Center &amp; FAQs
+                  </span>
+                  <ArrowUpRight
+                    className={`h-5 w-5 ${pathname === "/support/faq" ? "text-[#16803c]" : "text-gray-400"}`}
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+
+              <div
+                style={{ animationDelay: `${100 + (NAV_LINKS.length + 1) * 60}ms` }}
+                className="menu-item-reveal border-b border-gray-100 last:border-b-0"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <Link
+                    href="/support/warranty"
+                    onClick={closeMenu}
+                    aria-current={pathname === "/support/warranty" || pathname === "/support/returns" ? "page" : undefined}
+                    className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
+                      pathname === "/support/warranty" || pathname === "/support/returns"
+                        ? "text-[#16803c]"
+                        : "text-gray-900 hover:text-[#16803c]"
+                    }`}
+                  >
+                    <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
+                      {(pathname === "/support/warranty" || pathname === "/support/returns") && (
+                        <span className="inline-block h-2 w-2 rounded-full bg-[#1fa947]" aria-hidden="true" />
+                      )}
+                      Warranty &amp; Returns
+                    </span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={isMobileSupportOpen}
+                    aria-controls="mobile-warranty-returns-submenu"
+                    aria-label={isMobileSupportOpen ? "Collapse Warranty and Returns links" : "Expand Warranty and Returns links"}
+                    onClick={() => setIsMobileSupportOpen((prev) => !prev)}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
+                  >
+                    <ChevronDown
+                      className={`h-5 w-5 transition-transform duration-300 ${
+                        isMobileSupportOpen ? "rotate-180 text-[#16803c]" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                {isMobileSupportOpen && (
+                  <div id="mobile-warranty-returns-submenu" className="overlay-fade-in overflow-hidden">
+                    <div className="pb-3.5 pl-4 space-y-1">
+                      <Link
+                        href="/support/warranty"
+                        onClick={closeMenu}
+                        aria-current={pathname === "/support/warranty" ? "page" : undefined}
+                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
+                          pathname === "/support/warranty"
+                            ? "bg-emerald-50 text-[#16803c] font-medium"
+                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                        }`}
+                      >
+                        <span>Warranty &amp; Support</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href="/support/returns"
+                        onClick={closeMenu}
+                        aria-current={pathname === "/support/returns" ? "page" : undefined}
+                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
+                          pathname === "/support/returns"
+                            ? "bg-emerald-50 text-[#16803c] font-medium"
+                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                        }`}
+                      >
+                        <span>Returns &amp; Exchange</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
             </nav>
 
             {/* Enquiry, Lite Mode & Support Actions */}

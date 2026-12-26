@@ -28,8 +28,8 @@ export default function Footer() {
   ];
 
   const supportLinks = [
-    { href: "/contact", label: "Help Center" },
-    { href: "/support/faq", label: "FAQ" },
+    { href: "/support/faq", label: "Help Center" },
+    { href: "/support/faq", label: "Help Center & FAQs" },
     { href: "/support/warranty", label: "Warranty" },
     { href: "/support/returns", label: "Returns" },
   ];

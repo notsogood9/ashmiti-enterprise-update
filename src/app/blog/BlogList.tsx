@@ -29,7 +29,7 @@ export default function BlogList({ posts }: { posts: PostSummary[] }) {
             href="/support/faq"
             className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-[#f8f9f8] px-4 py-2.5 text-sm font-medium text-gray-900 hover:border-emerald-700 hover:text-emerald-800 transition-colors"
           >
-            Service FAQs
+            Help Center &amp; FAQs
           </Link>
           <Link
             href="/support/warranty"

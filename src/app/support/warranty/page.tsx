@@ -56,12 +56,29 @@ export default function Page() {
       <p className="text-gray-600 mb-8 leading-relaxed">
         How to verify <strong className="font-medium text-gray-800">product warranty terms</strong> and request <strong className="font-medium text-gray-800">printer and IT service support</strong> from Ashmiti Enterprise in <strong className="font-medium text-gray-800">Vadodara</strong>.
       </p>
-      <div className="space-y-4">
+      <div className="space-y-3">
         {sections.map((item) => (
-          <section key={item.title} className="rounded-xl border border-gray-200 bg-white p-5">
-            <h2 className="font-heading font-normal text-2xl mb-2 text-gray-950">{item.title}</h2>
-            <p className="text-gray-600 leading-relaxed">{item.body}</p>
-          </section>
+          <details
+            key={item.title}
+            className="group rounded-xl border border-gray-200 bg-white transition-colors hover:border-emerald-600/50 open:border-emerald-600/60"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+              <h2 className="font-heading font-normal text-xl sm:text-2xl text-gray-950 m-0">
+                {item.title}
+              </h2>
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-[#f8f9f8] text-gray-600 transition-transform duration-200 group-open:rotate-180 group-open:border-emerald-600/40 group-open:text-emerald-700"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </summary>
+            <div className="border-t border-gray-100 px-5 pb-5 pt-3.5">
+              <p className="text-gray-600 leading-relaxed">{item.body}</p>
+            </div>
+          </details>
         ))}
       </div>
       <div className="mt-8 flex flex-wrap items-center gap-4">

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
-  "Printer & IT Service FAQs in Vadodara",
-  "FAQs on toner refilling, printer rental, printer AMC, refurbished hardware warranty and local printer repair support from Ashmiti Enterprise in Vadodara.",
+  "Help Center & FAQs in Vadodara",
+  "Help Center and FAQs on toner refilling, printer rental, printer AMC, refurbished hardware warranty and local printer repair support in Vadodara.",
   "/support/faq"
 );
 
@@ -64,7 +64,7 @@ const faqSchema = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: "Support FAQs", item: absoluteUrl("/support/faq") },
+        { "@type": "ListItem", position: 2, name: "Help Center & FAQs", item: absoluteUrl("/support/faq") },
       ],
     },
   ],
@@ -80,11 +80,11 @@ export default function Page() {
       <nav className="text-xs sm:text-sm mb-6 text-gray-500 flex items-center gap-2" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
         <span className="text-gray-300">/</span>
-        <span aria-current="page" className="text-gray-900 font-medium">Support FAQs</span>
+        <span aria-current="page" className="text-gray-900 font-medium">Help Center &amp; FAQs</span>
       </nav>
-      <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Support · Vadodara</p>
+      <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Help Center · Vadodara</p>
       <h1 className="font-heading font-normal mb-4 text-gray-950">
-        Printer and IT service FAQs
+        Help Center &amp; FAQs
       </h1>
       <p className="text-gray-600 mb-8 leading-relaxed">
         Common questions about <strong className="font-medium text-gray-800">toner cartridge refilling, printer rentals, AMC support, and refurbished IT equipment</strong> in <strong className="font-medium text-gray-800">Vadodara</strong>.
