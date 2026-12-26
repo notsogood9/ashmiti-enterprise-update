@@ -225,14 +225,14 @@ export default function Navbar() {
       >
         <nav
           aria-label="Main Navigation"
-          className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8"
+          className="w-full px-3 sm:px-5 lg:px-6"
         >
           <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
-            {/* Brand Logo anchored cleanly at the leftmost edge */}
+            {/* Brand Logo anchored cleanly at the far-left corner */}
             <Link
               href="/"
               onClick={closeMenu}
-              className="flex items-center shrink-0 -ml-3 sm:-ml-4 focus-visible:rounded-md"
+              className="flex items-center shrink-0 focus-visible:rounded-md"
             >
               <Image
                 src={logoSrc}
