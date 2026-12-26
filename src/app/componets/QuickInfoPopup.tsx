@@ -149,7 +149,7 @@ export default function QuickInfoPopup() {
   return (
     <>
       {/* Floating Spherical Triggers in Vertical Orientation (Ash, Wasup on md+, Notifications) */}
-      <div className="fixed bottom-[5.5rem] right-3.5 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5">
+      <div className="fixed bottom-5 right-3.5 md:right-5 z-40 flex flex-col items-end gap-2.5">
         <div className="group relative flex items-center">
           <span
             aria-hidden="true"

@@ -430,8 +430,8 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Mobile Right Controls: Low-Spec Mode + Night Mode Switch + Tablet Hamburger + WhatsApp */}
-            <div className="lg:hidden flex items-center gap-2">
+            {/* Mobile Right Controls: Low-Spec Mode + Night Mode Switch + WhatsApp + Hamburger Menu */}
+            <div className="lg:hidden flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 role="switch"
@@ -491,7 +491,7 @@ export default function Navbar() {
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
-                className={`relative hidden md:inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-[600ms] ${
+                className={`relative inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg transition-colors duration-[600ms] cursor-pointer ${
                   isOverHero
                     ? "text-white hover:bg-white/15"
                     : "text-gray-900 hover:bg-gray-100"

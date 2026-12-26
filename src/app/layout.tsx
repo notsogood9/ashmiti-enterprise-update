@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "./componets/Navbar";
 import Footer from "./componets/Footer";
 import QuickInfoPopup from "./componets/QuickInfoPopup";
-import MobileBottomNav from "./componets/MobileBottomNav";
 import { business, mapUrl } from "@/lib/business";
 import { absoluteUrl, jsonLd, siteUrl } from "@/lib/seo";
 
@@ -154,7 +153,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <QuickInfoPopup />
-        <MobileBottomNav />
       </body>
     </html>
   );
