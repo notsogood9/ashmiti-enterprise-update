@@ -89,20 +89,21 @@ function OurOfferingsPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {specializedServices.map((item) => (
-              <Link
+              <div
                 key={item.href}
-                href={item.href}
-                className="group flex flex-col rounded-xl border border-gray-200 bg-[#f8f9f8] p-5 hover:border-emerald-600 hover:bg-white transition-all"
+                className="group relative flex flex-col rounded-xl border border-gray-200 bg-[#f8f9f8] p-5 hover:border-emerald-600 hover:bg-white transition-all"
               >
                 <span className="text-xs font-semibold text-emerald-800 mb-2">{item.price}</span>
                 <h3 className="font-heading font-normal text-lg text-gray-950 group-hover:text-emerald-800 transition-colors mb-2">
-                  {item.title}
+                  <Link href={item.href} className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-emerald-700">
+                    {item.title}
+                  </Link>
                 </h3>
                 <p className="text-sm text-gray-600 leading-relaxed flex-1">{item.summary}</p>
-                <span className="mt-4 inline-flex items-center text-sm font-semibold text-emerald-800">
+                <span aria-hidden="true" className="mt-4 inline-flex items-center text-sm font-semibold text-emerald-800">
                   Explore details →
                 </span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

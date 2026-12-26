@@ -11,6 +11,7 @@ type OfferingCard = {
   availability: string;
   href: string;
   ctaLabel: string;
+  quoteLabel: string;
 };
 
 const offerings: OfferingCard[] = [
@@ -33,6 +34,7 @@ const offerings: OfferingCard[] = [
       "Ready stock across Vadodara (Baroda) & GIDC belts; scheduled pickup and exchange available.",
     href: "/services/remanufactured-cartridge",
     ctaLabel: "Explore Cartridges",
+    quoteLabel: "Cartridge Quote",
   },
   {
     badge: "Workshop Verified",
@@ -53,6 +55,7 @@ const offerings: OfferingCard[] = [
       "Stock varies by model and batch — confirm current availability and specifications in your quotation.",
     href: "/services/refurbished-products",
     ctaLabel: "Explore Refurbished",
+    quoteLabel: "Refurbished Quote",
   },
   {
     badge: "Uptime & Support",
@@ -73,6 +76,7 @@ const offerings: OfferingCard[] = [
       "On-site support Mon–Sat (10 AM–6 PM IST) in Vadodara, plus multi-city enterprise contracts across 7 states.",
     href: "/services/printer-amc",
     ctaLabel: "Explore AMC & Rentals",
+    quoteLabel: "AMC Quote",
   },
   {
     badge: "B2B Sourcing",
@@ -93,6 +97,7 @@ const offerings: OfferingCard[] = [
       "Standard models ready in Vadodara; bulk and specialized enterprise configurations delivered on order.",
     href: "/services/printer-it-equipment",
     ctaLabel: "Explore Equipment",
+    quoteLabel: "Equipment Quote",
   },
 ];
 
@@ -187,7 +192,7 @@ export default function ServicesOverview() {
                   href="/contact"
                   className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-sm font-semibold hover:border-green-600 hover:text-green-700 transition-colors"
                 >
-                  Get Quote
+                  {item.quoteLabel}
                 </Link>
                 <a
                   href={business.ctaPhoneHref}

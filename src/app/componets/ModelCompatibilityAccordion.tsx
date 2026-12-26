@@ -326,9 +326,9 @@ export default function ModelCompatibilityAccordion({
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-gray-50 transition-colors [&::-webkit-details-marker]:hidden">
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                  <span className="block text-base sm:text-lg font-bold text-gray-900">
                     {group.brand}
-                  </h3>
+                  </span>
                   <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
                     {group.summary}
                   </p>

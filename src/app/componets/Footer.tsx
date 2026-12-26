@@ -32,7 +32,6 @@ export default function Footer() {
   ];
 
   const supportLinks = [
-    { href: "/support/faq", label: "Help Center" },
     { href: "/support/faq", label: "Help Center & FAQs" },
     { href: "/support/warranty", label: "Warranty" },
     { href: "/support/returns", label: "Returns" },
@@ -237,7 +236,7 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-400">
-            {[{ label: "Contact", href: "/contact" }, { label: "Service FAQs", href: "/support/faq" }, { label: "Sitemap", href: "/sitemap.xml" }].map(item => <Link key={item.href} href={item.href} className="hover:text-green-400">{item.label}</Link>)}
+            <Link href="/sitemap.xml" className="hover:text-green-400">XML Sitemap</Link>
           </div>
         </div>
       </div>

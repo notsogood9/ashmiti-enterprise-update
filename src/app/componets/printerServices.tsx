@@ -314,7 +314,7 @@ export default function PrinterServices() {
 
                         <div className="min-w-0">
                           <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product</div>
-                          <h4 className="text-xs sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
+                          <p className="text-xs sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">
                             <button
                               type="button"
                               onClick={() => openProductModal({ title: `${productName} Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
@@ -322,7 +322,7 @@ export default function PrinterServices() {
                             >
                               {productName}
                             </button>
-                          </h4>
+                          </p>
                         </div>
 
                         <div className="hidden sm:block">

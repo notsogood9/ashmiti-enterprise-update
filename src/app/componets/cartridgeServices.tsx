@@ -416,7 +416,7 @@ export default function CartridgeServices() {
 
                           <div className="min-w-0">
                             <div className="hidden sm:block text-xs font-semibold text-gray-500 uppercase mb-1">Product Name</div>
-                            <h4 className="text-[11px] sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none break-words">
+                            <p className="text-[11px] sm:text-base font-semibold text-gray-900 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none break-words">
                               <button
                                 type="button"
                                 onClick={() => openProductModal(selection)}
@@ -424,7 +424,7 @@ export default function CartridgeServices() {
                               >
                                 {productName}
                               </button>
-                            </h4>
+                            </p>
                           </div>
 
                           <div className="hidden sm:block">

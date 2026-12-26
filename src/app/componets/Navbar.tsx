@@ -303,21 +303,23 @@ export default function Navbar() {
                             const serviceLink = `/services/${service.id}`;
                             const isServiceActive = pathname === serviceLink;
                             return (
-                              <Link
+                              <div
                                 key={service.id}
-                                href={serviceLink}
-                                aria-current={isServiceActive ? "page" : undefined}
-                                onClick={() => setDesktopServicesOpenForPath(null)}
-                                className={`group flex items-start justify-between gap-3 rounded-lg px-3.5 py-2.5 transition-colors duration-200 ${
+                                className={`group relative flex items-start justify-between gap-3 rounded-lg px-3.5 py-2.5 transition-colors duration-200 ${
                                   isServiceActive
                                     ? "bg-emerald-50 text-emerald-800"
                                     : "hover:bg-gray-50 text-gray-800"
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <div className="text-sm font-medium leading-snug">
+                                  <Link
+                                    href={serviceLink}
+                                    aria-current={isServiceActive ? "page" : undefined}
+                                    onClick={() => setDesktopServicesOpenForPath(null)}
+                                    className="block text-sm font-medium leading-snug after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-emerald-700"
+                                  >
                                     {service.name}
-                                  </div>
+                                  </Link>
                                   <div className="text-xs text-gray-500 mt-0.5 leading-snug">
                                     {service.shortDesc}
                                   </div>
@@ -328,7 +330,7 @@ export default function Navbar() {
                                   }`}
                                   aria-hidden="true"
                                 />
-                              </Link>
+                              </div>
                             );
                           })}
                         </div>
