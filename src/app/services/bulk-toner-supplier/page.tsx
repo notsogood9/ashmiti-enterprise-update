@@ -11,7 +11,7 @@ const bulkPackages = [
   {
     name: "High-Demand Office Compatible Cartridges (HP 12A, 88A, 78A, 83A, 05A)",
     badge: "Most In-Demand B2B",
-    priceNote: "Starting from ₹450/unit (indicative, excl. GST — volume tiers)",
+    priceNote: "Starting from ₹500/unit (indicative, excl. GST — volume tiers)",
     summary:
       "Print-tested compatible and remanufactured laser cartridges supplied in cartons or scheduled monthly batches for offices, schools, and hospitals.",
     points: [
@@ -25,7 +25,7 @@ const bulkPackages = [
   {
     name: "Canon 337 / 925 & Brother TN-2365 Corporate Supply Packs",
     badge: "Multi-Department Fleets",
-    priceNote: "Starting from ₹450–₹550/unit (indicative, excl. GST)",
+    priceNote: "Starting from ₹500–₹600/unit (indicative, excl. GST)",
     summary:
       "Dedicated recurring stock for Canon imageCLASS and Brother duplex fleets deployed across accounts, HR, and factory dispatch desks.",
     points: [
@@ -74,13 +74,13 @@ export default function BulkTonerSupplierPage() {
         badge="B2B Wholesale · GST Invoicing · GeM & MSME Registered"
         title="Bulk & Corporate Compatible Toner Cartridge Supplier in Gujarat"
         subtitle="Reliable wholesale compatible & remanufactured toner supply for offices, institutions & GIDC industrial estates"
-        description="Ashmiti Enterprise supplies print-tested compatible and remanufactured laser toner cartridges in bulk across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, Bharuch, Ahmedabad, and Surat. Starting from ₹450/unit (indicative, excl. GST) with volume pricing, GST invoicing, and scheduled monthly replenishment."
+        description="Ashmiti Enterprise supplies print-tested compatible and remanufactured laser toner cartridges in bulk across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, Bharuch, Ahmedabad, and Surat. Starting from ₹500/unit (indicative, excl. GST) with volume pricing, GST invoicing, and scheduled monthly replenishment."
         imageSrc="/aboutImages/warehouse-inventory.webp"
         imageAlt="Bulk compatible toner cartridge warehouse inventory at Ashmiti Enterprise Vadodara"
         imageCaption="Ready corporate buffer stock · GST & MSME registered supplier since 2002"
         highlights={[
           {
-            label: "Volume Rates from ₹450/unit",
+            label: "Volume Rates from ₹500/unit",
             detail: "Indicative B2B starting price (excl. GST) scaled by cartridge model, order quantity, and contract frequency.",
           },
           {
@@ -166,6 +166,6 @@ export default function BulkTonerSupplierPage() {
 
 export const metadata = pageMetadata(
   "Bulk Toner Cartridge Supplier in Gujarat | B2B Compatible Cartridges",
-  "Wholesale & corporate compatible toner cartridge supplier in Vadodara, GIDC & Gujarat. HP, Canon, Brother, Ricoh, Xerox & Kyocera from ₹450/unit with GST billing.",
+  "Wholesale & corporate compatible toner cartridge supplier in Vadodara, GIDC & Gujarat. HP, Canon, Brother, Ricoh, Xerox & Kyocera from ₹500/unit with GST billing.",
   "/services/bulk-toner-supplier"
 );

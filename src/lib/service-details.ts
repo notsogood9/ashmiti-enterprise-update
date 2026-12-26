@@ -12,7 +12,7 @@ export const serviceDetails = {
       },
       {
         "heading": "Indicative pricing & transparent shell inspection",
-        "text": "Toner cartridge refilling starts from ₹250 and compatible cartridges start from ₹450 (indicative, excl. GST — varies by model, chip requirement, and volume). Every unit is stripped, cleaned, fitted with inspected components, and test-printed before delivery."
+        "text": "Toner cartridge refilling starts from ₹300 and compatible cartridges start from ₹500 (indicative, excl. GST — varies by model, chip requirement, and volume). Every unit is stripped, cleaned, fitted with inspected components, and test-printed before delivery."
       },
       {
         "heading": "Empty shell collection & local Vadodara delivery",
@@ -25,7 +25,7 @@ export const serviceDetails = {
     "sections": [
       {
         "heading": "Volume B2B pricing & compliant GST invoicing",
-        "text": "For multi-department offices, schools, hospitals, CA firms, and industrial plants across Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch, we supply compatible and remanufactured cartridges at structured volume tiers starting from ₹450/unit (indicative, excl. GST) with full GST tax invoices."
+        "text": "For multi-department offices, schools, hospitals, CA firms, and industrial plants across Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch, we supply compatible and remanufactured cartridges at structured volume tiers starting from ₹500/unit (indicative, excl. GST) with full GST tax invoices."
       },
       {
         "heading": "Model-wise stock planning & scheduled replenishment",
@@ -88,7 +88,7 @@ export const serviceDetails = {
     "sections": [
       {
         "heading": "Comprehensive vs. non-comprehensive AMC clarity",
-        "text": "Printer AMC plans start from ₹2,500/year per device (indicative, excl. GST — varies by printer class, duty cycle, and spare-part coverage). Comprehensive and non-comprehensive inclusions, exclusions, and consumable terms are documented clearly in writing."
+        "text": "Printer AMC plans start from ₹2,500/year per device for non-comprehensive cover and ₹4,000/year for comprehensive cover (indicative, excl. GST — varies by printer class, duty cycle, and spare-part coverage). Comprehensive and non-comprehensive inclusions, exclusions, and consumable terms are documented clearly in writing."
       },
       {
         "heading": "Scheduled preventive maintenance visits",
@@ -109,7 +109,7 @@ export const serviceDetails = {
     "sections": [
       {
         "heading": "Flexible short-term & long-term business rentals",
-        "text": "Business laptop rentals start from ₹1,800/month (indicative, excl. GST — varies by processor generation, RAM/SSD configuration, quantity, and tenure). Ideal for onboarding new hires, project teams, audits, software training batches, and events."
+        "text": "Corporate Core i5 laptop rentals start from ₹2,500/month and commercial desktop PC rentals from ₹1,500/month (indicative, excl. GST — varies by processor generation, RAM/SSD configuration, quantity, and tenure). Ideal for onboarding new hires, project teams, audits, software training batches, and events."
       },
       {
         "heading": "Commercial-grade HP, Dell & Lenovo fleets",

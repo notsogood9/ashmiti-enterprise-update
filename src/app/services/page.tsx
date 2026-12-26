@@ -23,13 +23,13 @@ const specializedServices = [
   },
   {
     title: "Laptop & Desktop Rental",
-    price: "Starting from ₹1,800/mo",
+    price: "Starting from ₹2,500/mo",
     summary: "Commercial Dell, Lenovo & HP laptop and desktop bundles for corporate teams, training & audits.",
     href: "/services/laptop-rental",
   },
   {
     title: "Bulk Toner Supplier Gujarat",
-    price: "Starting from ₹450/unit",
+    price: "Starting from ₹500/unit",
     summary: "Wholesale compatible & remanufactured toner supply with GST invoicing across Gujarat GIDC hubs.",
     href: "/services/bulk-toner-supplier",
   },

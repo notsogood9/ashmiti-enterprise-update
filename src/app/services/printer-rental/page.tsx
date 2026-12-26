@@ -25,7 +25,7 @@ const rentalProducts = [
   {
     name: "All-in-One Duplex Wi-Fi MFP (Brother DCP-L2541DW / Canon MF246dn)",
     badge: "Most In-Demand",
-    priceNote: "Starting from ₹2,000/month (indicative, excl. GST)",
+    priceNote: "Starting from ₹2,500/month (indicative, excl. GST)",
     summary:
       "Print, scan, and copy with automatic duplex, ADF, and LAN/Wi-Fi sharing — ideal for 5–20 member corporate floors and GIDC offices.",
     specs: [
@@ -39,7 +39,7 @@ const rentalProducts = [
   {
     name: "High-Speed Network Laser MFP (HP Pro 400 M425dn / Kyocera M2040dn)",
     badge: "Heavy-Duty Workgroup",
-    priceNote: "Starting from ₹2,800/month (indicative, excl. GST)",
+    priceNote: "Starting from ₹3,000/month (indicative, excl. GST)",
     summary:
       "Built for high-volume dispatch, logistics, hospitals, and factory offices across Makarpura, Savli, Nandesari, and Halol GIDC.",
     specs: [

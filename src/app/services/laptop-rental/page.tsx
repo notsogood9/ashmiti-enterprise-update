@@ -10,7 +10,7 @@ const laptopRentalPlans = [
   {
     name: "Business Core i5 Laptops (Dell Latitude / Lenovo ThinkPad / HP ProBook)",
     badge: "Most In-Demand",
-    priceNote: "Starting from ₹1,800/month (indicative, excl. GST)",
+    priceNote: "Starting from ₹2,500/month (indicative, excl. GST)",
     summary:
       "Commercial-grade laptops ideal for office staff, accounting/Tally, CRM, sales teams, and remote employees across Vadodara & Gujarat.",
     specs: [
@@ -19,12 +19,12 @@ const laptopRentalPlans = [
       "Flexible monthly tenure with quick local swap support",
     ],
     whatsappMessage:
-      "Hello Ashmiti Enterprise, I would like to enquire about Business Core i5 Laptop Rental in Vadodara (starting from ₹1,800/mo). Please share available models and bulk pricing.",
+      "Hello Ashmiti Enterprise, I would like to enquire about Business Core i5 Laptop Rental in Vadodara (starting from ₹2,500/mo). Please share available models and bulk pricing.",
   },
   {
     name: "High-Performance Core i7 / Workstation Laptops",
     badge: "Engineering & Dev",
-    priceNote: "Starting from ₹3,000/month (indicative, excl. GST)",
+    priceNote: "Starting from ₹3,500/month (indicative, excl. GST)",
     summary:
       "Higher-spec business laptops for software developers, AutoCAD/engineering teams, analytics, and project consultants in GIDC hubs.",
     specs: [
@@ -72,7 +72,7 @@ const configMatrix = [
     ramSsd: "8 GB RAM · 256 GB SSD",
     brands: "Dell Latitude, HP ProBook, Lenovo ThinkPad",
     bestFor: "Tally, MS Office, ERP, billing, HR & admin",
-    price: "From ₹1,800/mo",
+    price: "From ₹2,500/mo",
   },
   {
     tier: "Power / Multitasking",
@@ -80,7 +80,7 @@ const configMatrix = [
     ramSsd: "16 GB RAM · 512 GB NVMe SSD",
     brands: "Dell Latitude, HP EliteBook, ThinkPad T-Series",
     bestFor: "Software dev, heavy Excel, design & managers",
-    price: "From ₹2,500/mo",
+    price: "From ₹3,500/mo",
   },
   {
     tier: "Desktop Workstation",
@@ -100,13 +100,13 @@ export default function LaptopRentalPage() {
         badge="Corporate IT Rentals · Bulk & Monthly Plans"
         title="Corporate Laptop & Desktop Rental in Vadodara"
         subtitle="Business-grade Dell Latitude, Lenovo ThinkPad & HP ProBook rentals for offices, training batches & GIDC teams"
-        description="Scale your workforce without locking up capital in rapidly depreciating hardware. Ashmiti Enterprise supplies tested business laptops and desktop PC bundles on monthly or project-term rent across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, Ankleshwar, and Bharuch — starting from ₹1,800/month (indicative, excl. GST) with GST invoicing and local replacement support."
+        description="Scale your workforce without locking up capital in rapidly depreciating hardware. Ashmiti Enterprise supplies tested business laptops and desktop PC bundles on monthly or project-term rent across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, Ankleshwar, and Bharuch — starting from ₹2,500/month for corporate Core i5 laptops and ₹1,500/month for desktop PCs (indicative, excl. GST) with GST invoicing and local replacement support."
         imageSrc="/plan-laptop.webp"
         imageAlt="Business laptop available for corporate rental in Vadodara by Ashmiti Enterprise"
         imageCaption="Tested commercial series · RAM/SSD configured · Local Vadodara support"
         highlights={[
           {
-            label: "Starting from ₹1,800/month",
+            label: "Starting from ₹2,500/month",
             detail: "Indicative Vadodara market pricing (excl. GST) for commercial Core i5 laptops with SSD.",
           },
           {
@@ -233,6 +233,6 @@ export default function LaptopRentalPage() {
 
 export const metadata = pageMetadata(
   "Laptop & Desktop Rental in Vadodara | Corporate IT Leasing",
-  "Rent commercial Dell Latitude, Lenovo ThinkPad & HP ProBook laptops and desktop PCs in Vadodara from ₹1,800/month. Bulk corporate & GIDC plans with GST billing.",
+  "Rent commercial Dell Latitude, Lenovo ThinkPad & HP ProBook laptops and desktop PCs in Vadodara from ₹2,500/month. Bulk corporate & GIDC plans with GST billing.",
   "/services/laptop-rental"
 );
