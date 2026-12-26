@@ -237,7 +237,7 @@ export default function HomeClienteleMarquee() {
                         src={client.logo}
                         alt={`${client.name} logo`}
                         fill
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         sizes="112px"
                         className="object-contain mix-blend-multiply pointer-events-none"

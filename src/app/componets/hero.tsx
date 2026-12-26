@@ -160,7 +160,7 @@ export default function Hero() {
                   fill
                   priority={index === 0}
                   fetchPriority={index === 0 ? "high" : "low"}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="eager"
                   className="object-cover object-center saturate-[0.95] contrast-[1.02] brightness-[0.86] sm:saturate-100 sm:contrast-100 sm:brightness-100"
                   sizes="100vw"
                   quality={80}

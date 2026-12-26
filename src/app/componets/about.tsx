@@ -50,7 +50,7 @@ export default function AboutUs() {
                 src="/owern.webp"
                 alt="Ashmiti Enterprise toner cartridge remanufacturing and office printing team in Vadodara"
                 fill
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"

@@ -103,10 +103,12 @@ export default function Navbar() {
     window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
-  // Follow system light/dark mode automatically on OS preference changes
+  // Follow system light/dark mode automatically on mobile/tablet; PC defaults to light mode
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
     const applySystemTheme = (dark: boolean) => {
+      if (desktopMq.matches) return;
       document.documentElement.classList.toggle("dark", dark);
       const favicon = document.getElementById("ashmiti-favicon");
       if (favicon) {

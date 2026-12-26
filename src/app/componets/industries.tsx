@@ -186,7 +186,7 @@ export default function Industries({}: IndustriesProps) {
                   <div className="relative aspect-[3/2] w-full overflow-hidden bg-gray-100">
                     <Image
                       fill
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       src={industry.img}

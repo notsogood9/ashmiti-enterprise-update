@@ -168,6 +168,8 @@ export default function PlanCard({ plan }: { plan: Plan }) {
               src={plan.image}
               alt={plan.alt}
               fill
+              loading="eager"
+              decoding="async"
               sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
               className={
                 plan.id === 1 || plan.id === 2

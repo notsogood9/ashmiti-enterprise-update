@@ -76,7 +76,7 @@ export default function CTA() {
                   src="/hero2.webp"
                   alt="Ashmiti Enterprise printing and IT technology solutions"
                   fill
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   sizes="(max-width: 1280px) 42vw, 480px"
                   className="object-cover"

@@ -28,7 +28,7 @@ export default function BlogCard({ post, homepage = false, priority = false }: {
             fill
             priority={priority}
             fetchPriority={priority ? "high" : undefined}
-            loading={priority ? "eager" : "lazy"}
+            loading={priority || homepage ? "eager" : "lazy"}
             decoding="async"
             sizes={homepage ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             className="object-cover"
