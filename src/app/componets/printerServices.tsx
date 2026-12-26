@@ -2,7 +2,10 @@
 import ProductImage from "./ProductImage";
 
 import React, { useState } from 'react';
-import ProductEnquiryModal, { type ProductSelection } from '@/app/componets/ProductEnquiryModal';
+import dynamic from 'next/dynamic';
+import type { ProductSelection } from '@/app/componets/ProductEnquiryModal';
+
+const ProductEnquiryModal = dynamic(() => import('@/app/componets/ProductEnquiryModal'), { ssr: false });
 
 const cartridgeSupplyCards = [
   {
@@ -91,7 +94,7 @@ const printerCatalog = [
         model: 'LaserJet P1108',
         sku: 'CE651A', 
         type: 'Laser Printer',
-        image: '/printer/HP LaserJet P1108.avif',
+        image: '/printer/HP LaserJet P1108.webp',
         specs: ['18 ppm', '600x600 dpi', '150 Sheet Tray', 'USB 2.0'],
         rentalPrice: '₹700/month',
         purchasePrice: '₹12,000'
@@ -109,7 +112,7 @@ const printerCatalog = [
         model: 'LaserJet Pro M1536dnf MFP',
         sku: 'CE538A',
         type: 'Multifunction Printer',
-        image: '/printer/HP LaserJet Pro M1536dnf MFP.jpg',
+        image: '/printer/HP LaserJet Pro M1536dnf MFP.webp',
         specs: ['26 ppm', '600x600 dpi', '250 Sheet Tray', 'Network/USB'],
         rentalPrice: '₹1,500/month',
         purchasePrice: '₹22,000'
@@ -118,7 +121,7 @@ const printerCatalog = [
         model: 'LaserJet 1007',
         sku: 'CB414A',
         type: 'Laser Printer',
-        image: '/printer/HP LaserJet 1007 Printer.jpg',
+        image: '/printer/HP LaserJet 1007 Printer.webp',
         specs: ['12 ppm', '600x600 dpi', '150 Sheet Tray', 'USB 2.0'],
         rentalPrice: '₹600/month',
         purchasePrice: '₹7,000'
@@ -145,7 +148,7 @@ const printerCatalog = [
         model: 'LaserJet Pro 400 MFP',
         sku: 'CF278A',
         type: 'Multifunction Printer',
-        image: '/printer/HP Laserjet Pro 400 MFP.png',
+        image: '/printer/HP Laserjet Pro 400 MFP.webp',
         specs: ['35 ppm', '1200x1200 dpi', '250 Sheet Tray', 'Network/USB'],
         rentalPrice: '₹1,800/month',
         purchasePrice: '₹28,000'
@@ -159,7 +162,7 @@ const printerCatalog = [
         model: 'LBP2900',
         sku: 'LBP2900',
         type: 'Laser Printer', 
-        image: '/printer/Canon LBP2900-LBP2900B.jpeg',
+        image: '/printer/Canon LBP2900-LBP2900B.webp',
         specs: ['12 ppm', '600x600 dpi', '150 Sheet Tray', 'USB 2.0'],
         rentalPrice: '₹600/month',
         purchasePrice: '₹7,500'
@@ -168,7 +171,7 @@ const printerCatalog = [
         model: 'LBP6200d',
         sku: 'LBP6200d',
         type: 'Laser Printer',
-        image: '/printer/Canon LBP6200d.jpg',
+        image: '/printer/Canon LBP6200d.webp',
         specs: ['25 ppm', '600x600 dpi', '250 Sheet Tray', 'Duplex/USB'],
         rentalPrice: '₹900/month',
         purchasePrice: '₹15,000'
@@ -177,7 +180,7 @@ const printerCatalog = [
         model: 'ImageClass MF246dm',
         sku: 'MF246dm',
         type: 'Multifunction Printer',
-        image: '/printer/ImageClass MF246dm.png',
+        image: '/printer/ImageClass MF246dm.webp',
         specs: ['24 ppm', '600x600 dpi', '250 Sheet Tray', 'WiFi/USB'],
         rentalPrice: '₹1,100/month',
         purchasePrice: '₹19,500'
@@ -191,7 +194,7 @@ const printerCatalog = [
         model: 'HL-L2321D',
         sku: 'HL-L2321D',
         type: 'Laser Printer',
-        image: '/printer/Brother HL-L2321D.png',
+        image: '/printer/Brother HL-L2321D.webp',
         specs: ['30 ppm', '2400x600 dpi', '250 Sheet Tray', 'Duplex/USB'],
         rentalPrice: '₹750/month',
         purchasePrice: '₹13,500'
@@ -200,7 +203,7 @@ const printerCatalog = [
         model: 'DCP-L2520D',
         sku: 'DCP-L2520D',
         type: 'Multifunction Printer',
-        image: '/printer/Brother DCP-L2520D.png',
+        image: '/printer/Brother DCP-L2520D.webp',
         specs: ['30 ppm', '2400x600 dpi', '250 Sheet Tray', 'Duplex/USB'],
         rentalPrice: '₹950/month',
         purchasePrice: '₹16,000'
@@ -209,7 +212,7 @@ const printerCatalog = [
         model: 'DCP-L2541DW',
         sku: 'DCP-L2541DW',
         type: 'Multifunction Printer',
-        image: '/printer/Brother DCP-L2541DW.jpg',
+        image: '/printer/Brother DCP-L2541DW.webp',
         specs: ['30 ppm', '2400x600 dpi', '250 Sheet Tray', 'WiFi/Duplex'],
         rentalPrice: '₹1,000/month',
         purchasePrice: '₹18,000'
@@ -586,8 +589,10 @@ export default function PrinterServices() {
       </div>
     </section>
 
-      {/* modal for buy/rent actions */}
-      <ProductEnquiryModal open={modalOpen} onClose={() => setModalOpen(false)} product={selectedProduct} />
+      {/* modal for buy/rent actions (lazy-loaded only when opened) */}
+      {modalOpen && (
+        <ProductEnquiryModal open={modalOpen} onClose={() => setModalOpen(false)} product={selectedProduct} />
+      )}
     </>
   );
 }

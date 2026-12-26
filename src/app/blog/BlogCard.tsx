@@ -17,6 +17,7 @@ export default function BlogCard({ post, homepage = false }: { post: PostSummary
     <article className="min-w-0">
       <Link
         href={`/blog/${post.id}`}
+        prefetch={false}
         aria-label={post.important ? `Important Read: ${post.title}` : post.title}
         className="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-shadow hover:border-emerald-500 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
       >
@@ -25,6 +26,8 @@ export default function BlogCard({ post, homepage = false }: { post: PostSummary
             src={post.image}
             alt={`${post.title} — Ashmiti Enterprise Vadodara`}
             fill
+            loading="lazy"
+            decoding="async"
             sizes={homepage ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
             className="object-cover"
           />

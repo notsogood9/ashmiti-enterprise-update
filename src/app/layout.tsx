@@ -43,7 +43,7 @@ const organization = {
       "@id": absoluteUrl("/#business"),
       name: business.name,
       url: siteUrl.origin,
-      logo: absoluteUrl("/hero.png"),
+      logo: absoluteUrl("/hero.webp"),
       image: absoluteUrl("/aboutImages/signboard-1200.webp"),
       hasMap: mapUrl,
       telephone: [business.ctaPhone, business.phone, business.bulkEnquiryPhone],
@@ -129,6 +129,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
       <head>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="shortcut icon" href="/icon-192.png" />
@@ -136,7 +137,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="icon" type="image/svg+xml" href="/icon-dark.svg" media="(prefers-color-scheme: dark)" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />
       </head>
-      <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+      <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{localStorage.removeItem('ashmiti-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);var f=document.getElementById('ashmiti-favicon');if(f)f.setAttribute('href',d?'/icon-dark.svg':'/icon-light.svg');var ls=localStorage.getItem('ashmiti-low-spec');var m=navigator.deviceMemory,c=navigator.hardwareConcurrency,s=navigator.connection&&navigator.connection.saveData;var low=ls==='on'||(ls!=='off'&&((typeof m==='number'&&m<=3)||(typeof c==='number'&&c<=2)||!!s));document.documentElement.classList.toggle('low-spec',low);}catch(e){}})();`,

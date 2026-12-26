@@ -73,9 +73,11 @@ export default function CTA() {
             <div className="lg:col-span-5 hidden lg:block">
               <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
                 <Image
-                  src="/hero2.png"
+                  src="/hero2.webp"
                   alt="Ashmiti Enterprise printing and IT technology solutions"
                   fill
+                  loading="lazy"
+                  decoding="async"
                   sizes="(max-width: 1280px) 42vw, 480px"
                   className="object-cover"
                 />

@@ -47,9 +47,11 @@ export default function AboutUs() {
           <div className="lg:col-span-6">
             <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
               <Image
-                src="/owern.jpg"
+                src="/owern.webp"
                 alt="Ashmiti Enterprise toner cartridge remanufacturing and office printing team in Vadodara"
                 fill
+                loading="lazy"
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />

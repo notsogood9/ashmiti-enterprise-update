@@ -59,7 +59,7 @@ export default function AboutHero() {
             <figure className="mx-auto lg:ml-auto w-full max-w-md rounded-xl overflow-hidden border border-gray-200 bg-[#f8f9f8]">
               <div className="relative w-full aspect-[4/3] bg-gray-100">
                 <Image
-                  src="/aboutImages/about-hero-equipment.jpg"
+                  src="/aboutImages/about-hero-equipment.webp"
                   alt="Enterprise laser printer, remanufactured toner cartridges, laptop and desktop workstation at Ashmiti Enterprise"
                   fill
                   priority

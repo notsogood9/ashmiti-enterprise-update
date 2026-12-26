@@ -14,27 +14,29 @@
   },
   "dependencies": {
     "framer-motion": "^12.23.26",
-    "leaflet": "^1.9.4",
     "lucide-react": "^0.563.0",
     "next": "16.4.6",
     "react": "19.1.10",
-    "react-dom": "19.1.10",
-    "react-leaflet": "^5.0.0",
-    "three": "^0.160.1"
+    "react-dom": "19.1.10"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/leaflet": "^1.9.20",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.180.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "safari >= 16.4",
+    "firefox >= 111",
+    "ios_saf >= 16.4"
+  ],
   "engines": {
     "node": ">=20.9.0"
   }

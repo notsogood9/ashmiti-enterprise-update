@@ -105,7 +105,7 @@ export default function ComputerLaptopServices() {
                   <div key={idx} className="border border-gray-200 rounded-lg p-5 hover:border-gray-400 hover:shadow-md transition-all">
                     <h4 className="font-bold text-gray-900 mb-2">{item.name}</h4>
                     <p className="text-sm text-gray-600 mb-3">{item.specs}</p>
-                    <div className="text-2xl font-bold text-green-600 mb-4">{item.price}</div>
+                    <div className="text-2xl font-bold text-emerald-700 mb-4">{item.price}</div>
                     <a href={business.ctaPhoneHref} suppressHydrationWarning className="w-full bg-blue-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors inline-flex items-center justify-center">
                       Rent Now
                     </a>
@@ -133,7 +133,7 @@ export default function ComputerLaptopServices() {
                       </svg>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">{item.specs}</p>
-                    <div className="text-2xl font-bold text-green-600 mb-4">{item.price}</div>
+                    <div className="text-2xl font-bold text-emerald-700 mb-4">{item.price}</div>
                     <Link href="/contact" suppressHydrationWarning className="w-full bg-green-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">Enquire about rental</Link>
                   </div>
                 ))}

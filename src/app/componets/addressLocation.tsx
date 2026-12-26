@@ -66,8 +66,8 @@ export default function AddressLocation() {
                   </svg>
                   Email
                 </h3>
-                <p className="text-gray-700 mb-2"><a href={`mailto:${business.email}`} className="text-green-600 hover:text-green-700 font-medium break-all min-w-0">{business.email}</a></p>
-                <p className="text-gray-700"><a href={`mailto:${business.secondaryEmail}`} className="text-green-600 hover:text-green-700 font-medium break-all min-w-0">{business.secondaryEmail}</a></p>
+                <p className="text-gray-700 mb-2"><a href={`mailto:${business.email}`} className="text-emerald-700 hover:text-emerald-800 font-medium break-all min-w-0">{business.email}</a></p>
+                <p className="text-gray-700"><a href={`mailto:${business.secondaryEmail}`} className="text-emerald-700 hover:text-emerald-800 font-medium break-all min-w-0">{business.secondaryEmail}</a></p>
               </div>
 
               <div>
@@ -77,9 +77,9 @@ export default function AddressLocation() {
                   </svg>
                   Phone
                 </h3>
-                <p className="text-gray-700 mb-2"><a href={business.ctaPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.ctaPhone}</a> / <a href={business.phoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.phone}</a></p>
-                <p className="text-gray-700 text-sm mb-1">Technical Support: <a href={business.techSupportPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.techSupportPhone}</a></p>
-                <p className="text-gray-700 text-sm">For Bulk Enquiry: <a href={business.bulkEnquiryPhoneHref} className="text-green-600 hover:text-green-700 font-medium">{business.bulkEnquiryPhone}</a></p>
+                <p className="text-gray-700 mb-2"><a href={business.ctaPhoneHref} className="text-emerald-700 hover:text-emerald-800 font-medium">{business.ctaPhone}</a> / <a href={business.phoneHref} className="text-emerald-700 hover:text-emerald-800 font-medium">{business.phone}</a></p>
+                <p className="text-gray-700 text-sm mb-1">Technical Support: <a href={business.techSupportPhoneHref} className="text-emerald-700 hover:text-emerald-800 font-medium">{business.techSupportPhone}</a></p>
+                <p className="text-gray-700 text-sm">For Bulk Enquiry: <a href={business.bulkEnquiryPhoneHref} className="text-emerald-700 hover:text-emerald-800 font-medium">{business.bulkEnquiryPhone}</a></p>
               </div>
             </div>
           </div>

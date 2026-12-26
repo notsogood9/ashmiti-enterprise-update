@@ -10,28 +10,28 @@ type ClientItem = {
 };
 
 const featuredClients: ClientItem[] = [
-  { name: "DMart", category: "Retail", logo: "/clients/dmart.jpg" },
+  { name: "DMart", category: "Retail", logo: "/clients/dmart.webp" },
   { name: "L&T", category: "Engineering & Infrastructure", logo: "/clients/OIP.webp" },
-  { name: "Sisecam", category: "Glass & Manufacturing", logo: "/clients/SISE.IS_BIG.png" },
-  { name: "Torrent Power", category: "Energy & Utilities", logo: "/clients/torrent.png" },
-  { name: "Diamond Power", category: "Power & Infrastructure", logo: "/clients/diamond-power.png" },
-  { name: "ONGC", category: "Oil & Gas PSU", logo: "/clients/ongc.svg" },
-  { name: "GAIL", category: "Natural Gas PSU", logo: "/clients/gail.svg" },
-  { name: "Indian Oil", category: "Oil & Gas PSU", logo: "/clients/iocl.gif" },
-  { name: "Essar", category: "Energy & Infrastructure", logo: "/clients/essar.svg" },
-  { name: "ITC Limited", category: "Conglomerate", logo: "/clients/itc.svg" },
-  { name: "IDMC Limited", category: "Engineering & Dairy Tech", logo: "/clients/idmc.png" },
-  { name: "St. Kabir School", category: "Education", logo: "/clients/st-kabir.png" },
-  { name: "Reliance Foundation Schools", category: "Education", logo: "/clients/reliance-foundation-school.png" },
-  { name: "Collabera India", category: "IT & Consulting", logo: "/clients/collabera.png" },
-  { name: "Income Tax Dept. of India", category: "Government of India", logo: "/clients/income-tax.png" },
-  { name: "EPFO", category: "Government Organisation", logo: "/clients/epfo.png" },
-  { name: "The Fern Hotels", category: "Hospitality", logo: "/clients/fern-hotels.svg" },
-  { name: "Lemon Tree Hotels", category: "Hospitality", logo: "/clients/lemon-tree.png" },
+  { name: "Sisecam", category: "Glass & Manufacturing", logo: "/clients/SISE.IS_BIG.webp" },
+  { name: "Torrent Power", category: "Energy & Utilities", logo: "/clients/torrent.webp" },
+  { name: "Diamond Power", category: "Power & Infrastructure", logo: "/clients/diamond-power.webp" },
+  { name: "ONGC", category: "Oil & Gas PSU", logo: "/clients/ongc.webp" },
+  { name: "GAIL", category: "Natural Gas PSU", logo: "/clients/gail.webp" },
+  { name: "Indian Oil", category: "Oil & Gas PSU", logo: "/clients/iocl.webp" },
+  { name: "Essar", category: "Energy & Infrastructure", logo: "/clients/essar.webp" },
+  { name: "ITC Limited", category: "Conglomerate", logo: "/clients/itc.webp" },
+  { name: "IDMC Limited", category: "Engineering & Dairy Tech", logo: "/clients/idmc.webp" },
+  { name: "St. Kabir School", category: "Education", logo: "/clients/st-kabir.webp" },
+  { name: "Reliance Foundation Schools", category: "Education", logo: "/clients/reliance-foundation-school.webp" },
+  { name: "Collabera India", category: "IT & Consulting", logo: "/clients/collabera.webp" },
+  { name: "Income Tax Dept. of India", category: "Government of India", logo: "/clients/income-tax.webp" },
+  { name: "EPFO", category: "Government Organisation", logo: "/clients/epfo.webp" },
+  { name: "The Fern Hotels", category: "Hospitality", logo: "/clients/fern-hotels.webp" },
+  { name: "Lemon Tree Hotels", category: "Hospitality", logo: "/clients/lemon-tree.webp" },
 ];
 
 const moreClients: ClientItem[] = [
-  { name: "AMI", category: "Manufacturing", logo: "/clients/ami.png" },
+  { name: "AMI", category: "Manufacturing", logo: "/clients/ami.webp" },
 ];
 
 export default function ClienteleSection() {

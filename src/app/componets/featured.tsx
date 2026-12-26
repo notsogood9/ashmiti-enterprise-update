@@ -18,7 +18,7 @@ export default function FeaturedPlans() {
       id: 2,
       title: "Printer and Copier Rentals",
       description: "Rent a printer or copier without paying the full purchase price upfront. Choose a monthly plan based on how much your office prints.",
-      image: "/plan-printer-copier.jpg",
+      image: "/plan-printer-copier.webp",
       alt: "Commercial Xerox multifunction printer and copier for office rental",
       features: ["Printer selection based on monthly page count", "Maintenance options for your equipment", "Toner and consumable costs specified in your quote"],
       price: "Monthly rental plans",

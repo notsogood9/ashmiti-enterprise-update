@@ -6,24 +6,24 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { isLowSpecDevice } from "@/lib/device";
 
 const clienteleLogos = [
-  { name: "DMart", logo: "/clients/dmart.jpg" },
+  { name: "DMart", logo: "/clients/dmart.webp" },
   { name: "L&T", logo: "/clients/OIP.webp" },
-  { name: "Sisecam", logo: "/clients/SISE.IS_BIG.png" },
-  { name: "Torrent Power", logo: "/clients/torrent.png" },
-  { name: "Diamond Power", logo: "/clients/diamond-power.png" },
-  { name: "ONGC", logo: "/clients/ongc.svg" },
-  { name: "GAIL", logo: "/clients/gail.svg" },
-  { name: "Indian Oil", logo: "/clients/iocl.gif" },
-  { name: "Essar", logo: "/clients/essar.svg" },
-  { name: "ITC Limited", logo: "/clients/itc.svg" },
-  { name: "IDMC Limited", logo: "/clients/idmc.png" },
-  { name: "St. Kabir School", logo: "/clients/st-kabir.png" },
-  { name: "Reliance Foundation Schools", logo: "/clients/reliance-foundation-school.png" },
-  { name: "Collabera India", logo: "/clients/collabera.png" },
-  { name: "Income Tax Dept. of India", logo: "/clients/income-tax.png" },
-  { name: "EPFO", logo: "/clients/epfo.png" },
-  { name: "The Fern Hotels", logo: "/clients/fern-hotels.svg" },
-  { name: "Lemon Tree Hotels", logo: "/clients/lemon-tree.png" },
+  { name: "Sisecam", logo: "/clients/SISE.IS_BIG.webp" },
+  { name: "Torrent Power", logo: "/clients/torrent.webp" },
+  { name: "Diamond Power", logo: "/clients/diamond-power.webp" },
+  { name: "ONGC", logo: "/clients/ongc.webp" },
+  { name: "GAIL", logo: "/clients/gail.webp" },
+  { name: "Indian Oil", logo: "/clients/iocl.webp" },
+  { name: "Essar", logo: "/clients/essar.webp" },
+  { name: "ITC Limited", logo: "/clients/itc.webp" },
+  { name: "IDMC Limited", logo: "/clients/idmc.webp" },
+  { name: "St. Kabir School", logo: "/clients/st-kabir.webp" },
+  { name: "Reliance Foundation Schools", logo: "/clients/reliance-foundation-school.webp" },
+  { name: "Collabera India", logo: "/clients/collabera.webp" },
+  { name: "Income Tax Dept. of India", logo: "/clients/income-tax.webp" },
+  { name: "EPFO", logo: "/clients/epfo.webp" },
+  { name: "The Fern Hotels", logo: "/clients/fern-hotels.webp" },
+  { name: "Lemon Tree Hotels", logo: "/clients/lemon-tree.webp" },
 ];
 
 export default function HomeClienteleMarquee() {
@@ -237,6 +237,8 @@ export default function HomeClienteleMarquee() {
                         src={client.logo}
                         alt={`${client.name} logo`}
                         fill
+                        loading="lazy"
+                        decoding="async"
                         sizes="112px"
                         className="object-contain mix-blend-multiply pointer-events-none"
                         draggable={false}

@@ -233,7 +233,7 @@ export default function EnquiryForm({
           </div>
           <div className={hasPreselectedService ? "sm:col-span-2" : ""}>
             <label htmlFor={`${id}-email`} className={labelClass}>
-              Email <span className="font-normal text-gray-400">(optional)</span>
+              Email <span className="font-normal text-gray-600">(optional)</span>
             </label>
             <input
               className={inputClass}
@@ -272,7 +272,7 @@ export default function EnquiryForm({
         {/* Quick Requirement Note */}
         <div>
           <label htmlFor={`${id}-message`} className={labelClass}>
-            Quick note <span className="font-normal text-gray-400">(optional)</span>
+            Quick note <span className="font-normal text-gray-600">(optional)</span>
           </label>
           <textarea
             className={textareaClass}

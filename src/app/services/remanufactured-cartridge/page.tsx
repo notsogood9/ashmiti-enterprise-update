@@ -14,7 +14,7 @@ export default function AshmitiRemanufacturedCartridge() {
         title="Ashmiti Remanufactured Cartridge"
         subtitle="Remanufactured in our own Vadodara (Baroda) facility"
         description="We specialize in fully remanufactured laser toner and ink cartridges — including popular HP 12A, 88A, 78A, Canon 337, and Brother TN-2365 series — replacing all major worn components (OPC drum, wiper blade, PCR, and toner) for crisp, leak-free output. Ask about print testing, expected yield, and cartridge compatibility before ordering."
-        imageSrc="/cartdige/HP 12A.jpg"
+        imageSrc="/cartdige/HP 12A.webp"
         imageAlt="Ashmiti Remanufactured Cartridge"
         imageCaption="Print-tested before every dispatch · Up to 2.5x usable life"
         highlights={[

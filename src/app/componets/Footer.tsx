@@ -46,21 +46,21 @@ export default function Footer() {
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
             <div className="mb-5 relative w-56 sm:w-64 h-16 sm:h-20">
               <Image
-                src="/hero-green-white.png"
+                src="/hero-green-white.webp"
                 alt="Ashmiti Enterprise Vadodara — light theme logo"
                 fill
                 className="logo-light object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
                 sizes="256px"
               />
               <Image
-                src="/hero-dark-blue.png"
+                src="/hero-dark-blue.webp"
                 alt="Ashmiti Enterprise Vadodara — dark theme logo"
                 fill
                 className="logo-dark object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
                 sizes="256px"
               />
             </div>
-            <p className="text-gray-400 mb-6 text-sm sm:text-base leading-relaxed max-w-sm">
+            <p className="text-gray-300 mb-6 text-sm sm:text-base leading-relaxed max-w-sm">
               For over 20 years, Ashmiti Enterprise has been the trusted partner for businesses 
               seeking reliable, innovative technology solutions.
             </p>
@@ -218,8 +218,8 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row justify-between items-center gap-4">
           
           {/* Copyright */}
-          <div className="flex items-center text-gray-500 text-xs sm:text-sm">
-             <span className="opacity-75">© {currentYear} Ashmiti Enterprise. All rights reserved.</span>
+          <div className="flex items-center text-gray-300 text-xs sm:text-sm">
+             <span>© {currentYear} Ashmiti Enterprise. All rights reserved.</span>
           </div>
           
           <details className="text-xs text-gray-400">

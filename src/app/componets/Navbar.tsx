@@ -205,15 +205,15 @@ export default function Navbar() {
 
   const isOverHero = isHomePage && !isPastHero && !isOpen;
   const logoSrc = isDark
-    ? "/hero-dark-blue.png"
+    ? "/hero-dark-blue.webp"
     : isOverHero
-      ? "/hero-green-white.png"
-      : "/hero.png";
+      ? "/hero-green-white.webp"
+      : "/hero.webp";
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-[60] transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed top-0 left-0 w-full z-[60] transition-colors duration-200 ease-out ${
           isOpen
             ? "bg-white shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
             : isOverHero
@@ -259,7 +259,7 @@ export default function Navbar() {
                       <Link
                         href="/services"
                         aria-current={pathname === "/services" ? "page" : undefined}
-                        className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium transition-colors duration-[600ms] ${
+                        className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
                           isOverHero
                             ? active
                               ? "text-emerald-300"
@@ -338,7 +338,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`px-3.5 py-2 text-[15px] font-medium transition-colors duration-[600ms] ${
+                    className={`px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
                       isOverHero
                         ? active
                           ? "text-emerald-300"
@@ -354,31 +354,8 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop Right Actions + Low-Spec Mode + Night Mode Switch */}
-            <div className="hidden lg:flex items-center gap-2.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isLowSpec}
-                aria-label={isLowSpec ? "Disable low-spec lite mode" : "Enable low-spec lite mode"}
-                title={isLowSpec ? "Low-Spec Lite Mode: ON (click for full animations)" : "Low-Spec Lite Mode: OFF (click for minimal fast HTML mode)"}
-                onClick={handleToggleLowSpec}
-                className={`inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                  isLowSpec
-                    ? isDark
-                      ? "bg-[#2176d2] border-[#3b82f6] text-white"
-                      : "bg-[#16803c] border-[#16803c] text-white"
-                    : isOverHero
-                      ? "bg-black/25 border-white/35 text-white/90 hover:border-white/70"
-                      : isDark
-                        ? "bg-[#16294a]/70 border-[#3b82f6]/45 text-blue-100 hover:border-[#3b82f6]"
-                        : "bg-gray-100 border-gray-300 text-gray-700 hover:border-emerald-600"
-                }`}
-              >
-                <Zap className="h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>Lite</span>
-              </button>
-
+            {/* Desktop Right Actions + Night Mode Switch */}
+            <div className="hidden lg:flex items-center gap-3">
               <button
                 type="button"
                 role="switch"
@@ -386,7 +363,7 @@ export default function Navbar() {
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 title={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 onClick={toggleNightMode}
-                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-500 cursor-pointer ${
+                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 cursor-pointer ${
                   isDark
                     ? "bg-[#16294a] border-[#3b82f6]/60"
                     : isOverHero
@@ -411,7 +388,7 @@ export default function Navbar() {
 
               <Link
                 href="/contact"
-                className={`px-3 py-2 text-[15px] font-medium transition-colors duration-[600ms] ${
+                className={`px-3 py-2 text-[15px] font-medium transition-colors duration-200 ${
                   isOverHero
                     ? "text-white/95 hover:text-emerald-300"
                     : "text-gray-700 hover:text-emerald-700"
@@ -437,7 +414,7 @@ export default function Navbar() {
                 aria-checked={isDark}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 onClick={toggleNightMode}
-                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-500 cursor-pointer ${
+                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 cursor-pointer ${
                   isDark
                     ? "bg-[#16294a] border-[#3b82f6]/60"
                     : isOverHero
@@ -467,7 +444,7 @@ export default function Navbar() {
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
-                className={`relative inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg transition-colors duration-[600ms] cursor-pointer ${
+                className={`relative inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg transition-colors duration-200 cursor-pointer ${
                   isOverHero
                     ? "text-white hover:bg-white/15"
                     : "text-gray-900 hover:bg-gray-100"

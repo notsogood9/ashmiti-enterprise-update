@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import EnquiryDialog from "./EnquiryDialog";
 import { isLowSpecDevice } from "@/lib/device";
+
+const EnquiryDialog = dynamic(() => import("./EnquiryDialog"), { ssr: false });
 
 const SLIDES = [
   {
     id: 1,
-    image: "/slider/printer.jpg",
+    image: "/slider/printer.webp",
     alt: "Printer Rental and Toner Refilling Services in Vadodara",
     eyebrow: "Vadodara · Trusted since 2002",
     heading: "Printer rental and toner refilling in Vadodara",
@@ -21,7 +23,7 @@ const SLIDES = [
   },
   {
     id: 2,
-    image: "/slider/office.jpg",
+    image: "/slider/office.webp",
     alt: "Printer AMC and On-Site IT Maintenance in Vadodara",
     eyebrow: "Annual Maintenance Contracts · Vadodara & GIDC",
     heading: "Printer AMC and on-site repair in Vadodara",
@@ -32,7 +34,7 @@ const SLIDES = [
   },
   {
     id: 3,
-    image: "/slider/pc.jpg",
+    image: "/slider/pc.webp",
     alt: "Refurbished and Rental Laptops and Desktops in Vadodara",
     eyebrow: "Refurbished & Rental IT Hardware",
     heading: "Laptops and computers on rent in Vadodara",
@@ -43,7 +45,7 @@ const SLIDES = [
   },
   {
     id: 4,
-    image: "/slider/cartridge.jpg",
+    image: "/slider/cartridge.webp",
     alt: "Remanufactured Laser Toner Cartridges in Vadodara",
     eyebrow: "In-House 2.5x Cartridge Remanufacturing",
     heading: "Remanufactured toner cartridges in Vadodara",
@@ -142,7 +144,7 @@ export default function Hero() {
             <div
               key={slide.id}
               aria-hidden={!isCurrent}
-              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              className={`absolute inset-0 transition-opacity duration-400 ease-out ${
                 isCurrent ? "opacity-100 z-10" : "opacity-0 z-0"
               }`}
             >
@@ -176,28 +178,28 @@ export default function Hero() {
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-20 pb-7 sm:pt-28 sm:pb-16">
         <div key={activeSlide.id} className="max-w-2xl text-left">
           <p
-            style={{ animationDelay: "50ms" }}
+            style={{ animationDelay: "0ms" }}
             className="hero-reveal hidden sm:inline-flex items-center rounded-full border border-[#f4f3ee]/30 bg-black/30 backdrop-blur-sm px-3 py-0.5 sm:px-3.5 sm:py-1 text-[11px] sm:text-sm font-medium tracking-wide text-emerald-300 mb-2.5 sm:mb-4"
           >
             {activeSlide.eyebrow}
           </p>
 
           <h1
-            style={{ animationDelay: "180ms" }}
+            style={{ animationDelay: "60ms" }}
             className="hero-reveal font-heading font-normal text-[#f4f3ee] mb-2.5 sm:mb-4"
           >
             {activeSlide.heading}
           </h1>
 
           <p
-            style={{ animationDelay: "320ms" }}
+            style={{ animationDelay: "120ms" }}
             className="hero-reveal hidden sm:block text-[13.5px] sm:text-lg text-[#e5e3dc]/90 leading-relaxed max-w-xl mb-4 sm:mb-7"
           >
             {activeSlide.subtitle}
           </p>
 
           <div
-            style={{ animationDelay: "460ms" }}
+            style={{ animationDelay: "180ms" }}
             className="hero-reveal flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
             <Link
@@ -268,13 +270,15 @@ export default function Hero() {
         />
       </div>
 
-      {/* Hero Quote Popup Form */}
-      <EnquiryDialog
-        open={quoteOpen}
-        onClose={() => setQuoteOpen(false)}
-        title="Request a Quote"
-        defaultService={activeSlide.heading}
-      />
+      {/* Hero Quote Popup Form (lazy-loaded only when opened) */}
+      {quoteOpen && (
+        <EnquiryDialog
+          open={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          title="Request a Quote"
+          defaultService={activeSlide.heading}
+        />
+      )}
     </section>
   );
 }

@@ -13,16 +13,16 @@ import AddressLocation from '../componets/addressLocation'
 import CartridgeTestingProcess from '../componets/CartridgeTestingProcess'
 
 const credentials = [
-  { label: "GST Registered", detail: "Compliant B2B tax invoicing", logo: "/credentials/gst.png", alt: "GST India logo" },
-  { label: "MSME Registered", detail: "Verified Indian enterprise", logo: "/credentials/msme.svg", alt: "Ministry of MSME India logo" },
-  { label: "GeM Registered", detail: "Government e-Marketplace seller", logo: "/credentials/gem.png", alt: "GeM Government e-Marketplace logo" },
-  { label: "Baroda IT Association", detail: "Active industry member", logo: "/credentials/bita.png", alt: "Baroda IT Association (BITA) logo" },
-  { label: "Gujarat Govt. Recognised", detail: "Approved regional supplier", logo: "/credentials/gujarat-govt.svg", alt: "Government of Gujarat official seal" },
+  { label: "GST Registered", detail: "Compliant B2B tax invoicing", logo: "/credentials/gst.webp", alt: "GST India logo" },
+  { label: "MSME Registered", detail: "Verified Indian enterprise", logo: "/credentials/msme.webp", alt: "Ministry of MSME India logo" },
+  { label: "GeM Registered", detail: "Government e-Marketplace seller", logo: "/credentials/gem.webp", alt: "GeM Government e-Marketplace logo" },
+  { label: "Baroda IT Association", detail: "Active industry member", logo: "/credentials/bita.webp", alt: "Baroda IT Association (BITA) logo" },
+  { label: "Gujarat Govt. Recognised", detail: "Approved regional supplier", logo: "/credentials/gujarat-govt.webp", alt: "Government of Gujarat official seal" },
 ];
 
 const facilityPhotos = [
   {
-    src: "/aboutImages/reception-desk.jpg",
+    src: "/aboutImages/reception-desk.webp",
     alt: "Ashmiti Enterprise reception desk with team member in Vadodara",
     title: "Reception & Consultation Desk",
     caption: "Client reception at 403/A Lalita Tower, Dinesh Mill Road, Jetalpur, Vadodara.",
@@ -40,7 +40,7 @@ const facilityPhotos = [
     caption: "Dedicated remanufacturing station for multi-cycle print testing and component upgrades.",
   },
   {
-    src: "/aboutImages/warehouse-inventory.jpg",
+    src: "/aboutImages/warehouse-inventory.webp",
     alt: "Stock inventory of printers and toner cartridges on shelves at Ashmiti Enterprise",
     title: "Warehouse & Stock Inventory",
     caption: "Ready stock of laser printers, MFPs, remanufactured cartridges, and spare parts.",

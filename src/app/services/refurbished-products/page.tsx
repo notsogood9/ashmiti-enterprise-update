@@ -84,7 +84,7 @@ export default function RefurbishedProducts() {
         title="Refurbished Products"
         subtitle="Professionally restored, fully tested, ready to deploy"
         description="High-quality refurbished IT equipment that delivers dependable office performance at a fraction of new hardware costs. Every laptop, desktop, and laser printer undergoes structured restoration and testing before handover."
-        imageSrc="/printer/HP LaserJet 1007 Printer.jpg"
+        imageSrc="/printer/HP LaserJet 1007 Printer.webp"
         imageAlt="Refurbished Laser Printer and IT Equipment"
         imageCaption="Multi-point workshop inspected · Business-grade models"
         highlights={[

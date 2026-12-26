@@ -2,8 +2,11 @@
 
 import ProductImage from './ProductImage';
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { business } from '@/lib/business';
-import ProductEnquiryModal, { type ProductSelection } from './ProductEnquiryModal';
+import type { ProductSelection } from './ProductEnquiryModal';
+
+const ProductEnquiryModal = dynamic(() => import('./ProductEnquiryModal'), { ssr: false });
 
 const createProductName = (brand: string, models: string[], code: string) => {
   const topTwo = models.slice(0, 2).map((model) => `${brand} ${model}`);
@@ -50,7 +53,7 @@ const cartridgeCatalog: {brand: string; items: Cartridge[]}[] = [
         code: '12A',
         sku: 'Q2612A',
         type: 'Compatible Cartridge',
-        image: '/cartdige/HP 12A.jpg',
+        image: '/cartdige/HP 12A.webp',
         models: ['LaserJet 1010', 'LaserJet 1012', 'LaserJet 1015', 'LaserJet 1020', 'LaserJet 1022', 'LaserJet 3050', 'LaserJet 3052', 'LaserJet 3055', 'M1005 MFP']
       },
       {
@@ -92,7 +95,7 @@ const cartridgeCatalog: {brand: string; items: Cartridge[]}[] = [
         code: '77A',
         sku: 'CF277A',
         type: 'Compatible Cartridge',
-        image: '/cartdige/77A.jpg',
+        image: '/cartdige/77A.webp',
         models: ['LaserJet Pro M404', 'LaserJet Pro M428']
       },
       {
@@ -272,7 +275,7 @@ const cartridgeCatalog: {brand: string; items: Cartridge[]}[] = [
         code: '071',
         sku: '071',
         type: 'Compatible Cartridge',
-        image: '/cartdige/71.jpg',
+        image: '/cartdige/71.webp',
         models: ['imageCLASS MF270', 'imageCLASS MF271', 'imageCLASS MF272 series']
       }
     ]
@@ -520,7 +523,7 @@ export default function CartridgeServices() {
                   </span>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-green-600">{item.price}</div>
+                  <div className="text-2xl font-bold text-emerald-700">{item.price}</div>
                 </div>
               </div>
 
@@ -568,7 +571,9 @@ export default function CartridgeServices() {
             </div>
           ))}
         </div>
-        <ProductEnquiryModal open={modalOpen} onClose={() => setModalOpen(false)} product={selectedProduct} />
+        {modalOpen && (
+          <ProductEnquiryModal open={modalOpen} onClose={() => setModalOpen(false)} product={selectedProduct} />
+        )}
       </div>
     </section>
   );
