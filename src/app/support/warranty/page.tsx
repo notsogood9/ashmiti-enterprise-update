@@ -64,12 +64,17 @@ export default function Page() {
           </section>
         ))}
       </div>
-      <Link
-        href="/contact"
-        className="mt-8 inline-flex items-center justify-center bg-[#16803c] text-white rounded-lg px-5 py-3 text-[15px] font-medium hover:bg-[#136c33] transition-colors"
-      >
-        Contact our team
-      </Link>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center bg-[#16803c] text-white rounded-lg px-5 py-3 text-[15px] font-medium hover:bg-[#136c33] transition-colors"
+        >
+          Contact our team
+        </Link>
+        <Link href="/support/returns" className="text-sm font-medium text-emerald-800 underline hover:text-emerald-900">Returns &amp; Exchange</Link>
+        <Link href="/support/faq" className="text-sm font-medium text-emerald-800 underline hover:text-emerald-900">Service FAQs</Link>
+        <Link href="/services/printer-amc" className="text-sm font-medium text-emerald-800 underline hover:text-emerald-900">Printer AMC Plans</Link>
+      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { business } from "@/lib/business";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import ApplicationForm from "./ApplicationForm";
@@ -35,9 +36,8 @@ const jobPostings = [
 const totalPositions = jobPostings.length;
 const totalVacancies = jobPostings.reduce((sum, job) => sum + job.vacancies, 0);
 
-const careersSchema = {
-  "@context": "https://schema.org",
-  "@graph": jobPostings.map((job) => ({
+const careersSchemaGraph = [
+  ...jobPostings.map((job) => ({
     "@type": "JobPosting",
     title: job.title,
     description: job.description,
@@ -64,6 +64,18 @@ const careersSchema = {
       },
     },
   })),
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Careers", item: absoluteUrl("/careers") },
+    ],
+  },
+];
+
+const careersJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": careersSchemaGraph,
 };
 
 export default function CareersPage() {
@@ -71,9 +83,14 @@ export default function CareersPage() {
     <div className="min-h-screen bg-[#f8f9f8] px-5 sm:px-6 lg:px-8 pb-12 pt-24 sm:pt-28">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(careersSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(careersJsonLd) }}
       />
       <div className="mx-auto max-w-6xl">
+        <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-gray-500 mb-6 flex items-center gap-2">
+          <Link href="/" className="hover:text-emerald-700 transition-colors">Home</Link>
+          <span className="text-gray-300">/</span>
+          <span className="text-gray-900 font-medium" aria-current="page">Careers</span>
+        </nav>
         <header className="mb-8 max-w-2xl">
           <div className="mb-3 flex flex-wrap items-center gap-2.5">
             <p className="text-xs sm:text-sm font-medium text-emerald-700">Careers · Vadodara</p>
@@ -91,6 +108,12 @@ export default function CareersPage() {
           </p>
         </header>
         <ApplicationForm />
+        <div className="mt-10 pt-6 border-t border-gray-200 flex flex-wrap items-center gap-4 text-sm">
+          <span className="font-medium text-gray-700">Learn more about Ashmiti Enterprise:</span>
+          <Link href="/aboutus" className="font-medium text-emerald-800 underline hover:text-emerald-900">About Us</Link>
+          <Link href="/services" className="font-medium text-emerald-800 underline hover:text-emerald-900">Printing &amp; IT Solutions</Link>
+          <Link href="/contact" className="font-medium text-emerald-800 underline hover:text-emerald-900">Contact Vadodara Office</Link>
+        </div>
       </div>
     </div>
   );

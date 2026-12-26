@@ -3,8 +3,38 @@ import { business } from "@/lib/business";
 import { serviceDetails } from "@/lib/service-details";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 
+const SERVICE_LINKS: Array<{ slug: keyof typeof serviceDetails; label: string }> = [
+  { slug: "remanufactured-cartridge", label: "Toner Cartridge Refilling & Exchange" },
+  { slug: "printer-amc", label: "Printer Rental & AMC Services" },
+  { slug: "printer-it-equipment", label: "Commercial Printers & IT Equipment" },
+  { slug: "refurbished-products", label: "Refurbished Printers & Laptops" },
+];
+
+const RELATED_GUIDES: Record<keyof typeof serviceDetails, Array<{ href: string; label: string }>> = {
+  "remanufactured-cartridge": [
+    { href: "/blog/toner-refilling-vadodara", label: "Toner Refilling in Vadodara: Fixing Faded Prints" },
+    { href: "/blog/hp-cartridge-chip-warnings", label: "HP Cartridge Chip Warnings Guide" },
+    { href: "/blog/toner-prices-cost-per-page", label: "Compare Toner Cost per Page" },
+  ],
+  "printer-amc": [
+    { href: "/blog/printer-amc-checklist", label: "Printer AMC Checklist Before Signing" },
+    { href: "/blog/printer-repair-charges-vadodara", label: "Printer Repair Charges in Vadodara" },
+    { href: "/blog/printer-service-near-me-vadodara", label: "Printer Service Near Me: Repair vs Rental" },
+  ],
+  "printer-it-equipment": [
+    { href: "/blog/printer-rental-vs-purchase", label: "Printer Rental vs Purchase Cost Comparison" },
+    { href: "/blog/how-to-choose-office-printer", label: "How to Choose an Office Printer" },
+  ],
+  "refurbished-products": [
+    { href: "/blog/printer-rental-vs-purchase", label: "Printer Rental vs Purchase Comparison" },
+    { href: "/blog/how-to-choose-office-printer", label: "How to Shortlist an Office Printer" },
+  ],
+};
+
 export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDetails }) {
   const service = serviceDetails[slug];
+  const siblingServices = SERVICE_LINKS.filter((item) => item.slug !== slug);
+  const guides = RELATED_GUIDES[slug];
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -51,6 +81,44 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
         <div className="mt-8 rounded-xl bg-green-50/70 border border-green-200 p-5 text-sm text-gray-700">
           <strong className="text-gray-900">Local service coverage across Vadodara (Baroda) &amp; nearby industrial belts:</strong>{" "}
           {business.vadodaraAreas.join(", ")} — plus multi-city enterprise support across Gujarat (Ahmedabad, Surat, Rajkot, Mahesana) and partner states.
+        </div>
+
+        {/* Related Services & Technical Guides (Internal Link Mesh) */}
+        <div className="mt-8 grid md:grid-cols-2 gap-6">
+          <div className="rounded-xl bg-white border border-gray-200 p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3">
+              Other Printing &amp; IT Solutions
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {siblingServices.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/services/${item.slug}`}
+                  className="rounded-lg border border-gray-200 bg-[#f8f9f8] px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-emerald-600 hover:text-emerald-800 transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-white border border-gray-200 p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3">
+              Related Vadodara Guides
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {guides.map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  prefetch={false}
+                  className="rounded-lg border border-gray-200 bg-[#f8f9f8] px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-emerald-600 hover:text-emerald-800 transition-colors"
+                >
+                  {guide.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-5 mt-8">

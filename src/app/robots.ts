@@ -1,17 +1,13 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 
-const AI_AND_SEARCH_AGENTS = [
-  "*",
+const SEARCH_AND_AI_AGENTS = [
   "Googlebot",
   "Bingbot",
   "GPTBot",
-  "ChatGPT-User",
   "OAI-SearchBot",
   "PerplexityBot",
   "ClaudeBot",
-  "Google-Extended",
-  "Applebot-Extended",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -20,11 +16,18 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: AI_AND_SEARCH_AGENTS.map((userAgent) => ({
-      userAgent,
-      allow: "/",
-    })),
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/_next/data/"],
+      },
+      ...SEARCH_AND_AI_AGENTS.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: ["/api/"],
+      })),
+    ],
     sitemap: absoluteUrl("/sitemap.xml"),
-    host: absoluteUrl("/").replace(/\/$/, ""),
   };
 }
