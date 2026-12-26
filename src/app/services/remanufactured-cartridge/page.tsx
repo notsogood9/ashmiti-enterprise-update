@@ -1,6 +1,8 @@
 import ServiceDetails from "@/app/componets/ServiceDetails";
+import ModelCompatibilityAccordion from "@/app/componets/ModelCompatibilityAccordion";
 import { pageMetadata } from "@/lib/seo";
 import React from "react";
+import Link from "next/link";
 import OfferingHero from "@/app/componets/OfferingHero";
 import CartridgeServices from "@/app/componets/cartridgeServices";
 import ServiceCTA from "@/app/componets/serviceCTA";
@@ -35,6 +37,36 @@ export default function AshmitiRemanufacturedCartridge() {
 
       {/* Detailed Cartridge Catalog */}
       <CartridgeServices />
+
+      {/* Brand & Model Compatibility Table (Zero-JS SSR) */}
+      <ModelCompatibilityAccordion
+        variant="cartridge"
+        heading="Toner Cartridge Model Compatibility & Indicative Pricing"
+        subheading="Expand your printer brand to check HP, Canon, Brother, Ricoh, Xerox, and Kyocera cartridge codes, page yields, and indicative Vadodara refilling or compatible rates."
+        contextLabel="Toner Cartridge Refilling Vadodara"
+      />
+
+      {/* Cross-link to Bulk Supplier Spoke */}
+      <section className="py-8 bg-white border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-xl bg-green-50/70 border border-green-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">
+                Procuring cartridges in bulk for a factory, school, or multi-branch office?
+              </h2>
+              <p className="text-sm text-gray-700 mt-1">
+                Explore volume B2B rates, GST invoicing, and scheduled monthly replenishment across Gujarat industrial belts.
+              </p>
+            </div>
+            <Link
+              href="/services/bulk-toner-supplier"
+              className="shrink-0 inline-flex items-center px-5 py-2.5 rounded-lg bg-[#16803c] text-white text-sm font-semibold hover:bg-[#136c33] transition-colors"
+            >
+              View Bulk Toner Supply
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <ServiceDetails slug="remanufactured-cartridge" />
       <ServiceCTA />

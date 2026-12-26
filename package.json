@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:enquiry": "node scripts/verify-enquiry.mjs",
+    "verify": "node scripts/verify.mjs",
     "verify:site": "node scripts/verify-site.mjs",
     "verify:production": "node scripts/verify-production.mjs"
   },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ServiceDetails from "@/app/componets/ServiceDetails";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/business";
@@ -90,14 +91,14 @@ export default function ManagedPrintingAndRentalServices() {
   return (
     <div className="overflow-x-hidden">
       <OfferingHero
-        breadcrumbLabel="Printer & AMC Services"
-        badge="Rentals & Maintenance"
-        title="Printer Rental, Repair & AMC in Vadodara"
-        subtitle="We manage your printing, so you can focus on your business"
-        description="Flexible printer rental and Annual Maintenance Contract (AMC) arrangements for office teams, with clear written coverage and prompt local service for continuous uptime. Discuss your print volume, service location, and required coverage with us."
+        breadcrumbLabel="Printer AMC in Vadodara"
+        badge="Annual Maintenance Contracts · Starting from ₹2,500/yr"
+        title="Printer AMC (Annual Maintenance Contracts) in Vadodara"
+        subtitle="Scheduled preventive servicing & priority breakdown cover for office laser printers and MFPs"
+        description="Protect your office printing fleet with transparent Annual Maintenance Contracts (AMC) starting from ₹2,500/year per device (indicative, excl. GST). Choose comprehensive or non-comprehensive SLA coverage backed by our local Vadodara engineers across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, Ankleshwar, and Bharuch."
         imageSrc="/printer/HP LaserJet Pro M1536dnf MFP.webp"
-        imageAlt="Managed Printer Rental and AMC Services"
-        imageCaption="Preventive maintenance · Standby support · Transparent SLAs"
+        imageAlt="Printer Annual Maintenance Contract (AMC) service in Vadodara by Ashmiti Enterprise"
+        imageCaption="Preventive maintenance · Standby support · Transparent written SLAs"
         highlights={[
           {
             label: "Predictable Monthly Costs",
@@ -122,10 +123,18 @@ export default function ManagedPrintingAndRentalServices() {
               Service Models
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
-              Our Managed Printing &amp; AMC Solutions
+              Our Printer AMC &amp; Managed Support Plans
             </h2>
             <p className="text-sm sm:text-base text-gray-600">
-              Choose the engagement model that fits your team size, print volume, and maintenance preference.
+              Choose the annual maintenance tier that fits your fleet size. Need a{" "}
+              <Link href="/services/printer-rental" className="text-emerald-800 underline hover:text-emerald-900">
+                monthly printer rental
+              </Link>{" "}
+              or a single{" "}
+              <Link href="/services/printer-repair" className="text-emerald-800 underline hover:text-emerald-900">
+                on-site printer repair visit
+              </Link>
+              ? Explore our dedicated pages.
             </p>
           </div>
 
@@ -267,7 +276,7 @@ export default function ManagedPrintingAndRentalServices() {
 }
 
 export const metadata = pageMetadata(
-  "Printer Rental & AMC in Vadodara",
-  "Printer AMC, laser printer repair and office equipment support in Vadodara & GIDC. Confirm SLA coverage, spares and preventive maintenance terms.",
+  "Printer AMC in Vadodara | Annual Maintenance Contracts",
+  "Comprehensive & non-comprehensive Printer AMC in Vadodara & GIDC starting from ₹2,500/year. Scheduled preventive visits, spares & standby support.",
   "/services/printer-amc"
 );

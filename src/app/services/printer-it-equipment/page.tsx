@@ -1,6 +1,7 @@
 import ServiceDetails from "@/app/componets/ServiceDetails";
 import { pageMetadata } from "@/lib/seo";
 import React from "react";
+import Link from "next/link";
 import OfferingHero from "@/app/componets/OfferingHero";
 import PrinterServices from "@/app/componets/printerServices";
 import ServiceCTA from "@/app/componets/serviceCTA";
@@ -35,6 +36,36 @@ export default function PrintersITEquipmentAccessories() {
 
       {/* Detailed Printer Catalog */}
       <PrinterServices />
+
+      {/* Cross-link to Rental Spokes */}
+      <section className="py-8 bg-white border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-xl bg-green-50/70 border border-green-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-gray-900">
+                Prefer monthly leasing instead of outright hardware purchase?
+              </h2>
+              <p className="text-sm text-gray-700 mt-1">
+                Compare zero-CapEx monthly plans for commercial printers and corporate laptops across Vadodara &amp; Gujarat.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/services/printer-rental"
+                className="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#16803c] text-white text-sm font-semibold hover:bg-[#136c33] transition-colors"
+              >
+                Printer Rental
+              </Link>
+              <Link
+                href="/services/laptop-rental"
+                className="inline-flex items-center px-4 py-2.5 rounded-lg border border-emerald-700 bg-white text-emerald-800 text-sm font-semibold hover:bg-emerald-50 transition-colors"
+              >
+                Laptop Rental
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <ServiceDetails slug="printer-it-equipment" />
       <ServiceCTA />

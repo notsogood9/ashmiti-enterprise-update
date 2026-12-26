@@ -8,6 +8,33 @@ import PrinterServices from "@/app/componets/printerServices";
 import ComputerLaptopServices from "@/app/componets/computerLaptopServices";
 import ServiceCTA from "../componets/serviceCTA";
 
+const specializedServices = [
+  {
+    title: "Printer Rental in Vadodara",
+    price: "Starting from ₹1,500/mo",
+    summary: "Monthly commercial laser printer, duplex MFP & A3 copier leasing with optional bundled toner.",
+    href: "/services/printer-rental",
+  },
+  {
+    title: "On-Site Printer Repair",
+    price: "Visit starting from ₹350",
+    summary: "Doorstep breakdown repair for fuser films, rollers, paper jams & boards with no contract lock-in.",
+    href: "/services/printer-repair",
+  },
+  {
+    title: "Laptop & Desktop Rental",
+    price: "Starting from ₹1,800/mo",
+    summary: "Commercial Dell, Lenovo & HP laptop and desktop bundles for corporate teams, training & audits.",
+    href: "/services/laptop-rental",
+  },
+  {
+    title: "Bulk Toner Supplier Gujarat",
+    price: "Starting from ₹450/unit",
+    summary: "Wholesale compatible & remanufactured toner supply with GST invoicing across Gujarat GIDC hubs.",
+    href: "/services/bulk-toner-supplier",
+  },
+];
+
 const bulkHighlights = [
   {
     title: "Volume Pricing & GST Invoicing",
@@ -45,6 +72,41 @@ function OurOfferingsPage() {
       />
       <ServiceHero />
       <ServicesOverview />
+
+      {/* Specialized Commercial Service Spokes */}
+      <section className="py-10 sm:py-14 bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-8">
+            <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
+              Dedicated Vadodara &amp; Gujarat Services
+            </p>
+            <h2 className="font-heading font-normal text-gray-950 mb-2">
+              Specialized Rental, Repair &amp; Bulk Supply Programs
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              Jump directly to focused service pages with model compatibility tables and indicative starting rates (excl. GST).
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {specializedServices.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col rounded-xl border border-gray-200 bg-[#f8f9f8] p-5 hover:border-emerald-600 hover:bg-white transition-all"
+              >
+                <span className="text-xs font-semibold text-emerald-800 mb-2">{item.price}</span>
+                <h3 className="font-heading font-normal text-lg text-gray-950 group-hover:text-emerald-800 transition-colors mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed flex-1">{item.summary}</p>
+                <span className="mt-4 inline-flex items-center text-sm font-semibold text-emerald-800">
+                  Explore details →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Corporate & Bulk Supply Band */}
       <section id="products" className="py-12 sm:py-16 bg-white scroll-mt-24">

@@ -1,6 +1,6 @@
 export const serviceDetails = {
   "remanufactured-cartridge": {
-    "title": "Toner cartridge refilling, exchange & bulk corporate supply in Vadodara",
+    "title": "Toner cartridge refilling, remanufacturing & exchange in Vadodara",
     "sections": [
       {
         "heading": "Cartridge model compatibility & exact codes",
@@ -11,75 +11,159 @@ export const serviceDetails = {
         "text": "Original OEM, new compatible, and in-house remanufactured cartridges serve different office budgets. Ask which option is quoted, the estimated cost per page for your typical coverage, and the written replacement terms. Remanufactured cartridges replace worn OPC drums and blades inside inspected shells and are not new OEM units."
       },
       {
-        "heading": "Bulk cartridge procurement for corporate & GIDC fleets",
-        "text": "For multi-department offices, schools, hospitals, and industrial units across Makarpura, Nandesari, Gorwa, Waghodia, Savli, and Halol GIDC, share your monthly consumption by model and delivery location. We structure bulk cartridge procurement with GST invoicing, scheduled replenishment, and model-wise stock planning."
+        "heading": "Indicative pricing & transparent shell inspection",
+        "text": "Toner cartridge refilling starts from ₹250 and compatible cartridges start from ₹450 (indicative, excl. GST — varies by model, chip requirement, and volume). Every unit is stripped, cleaned, fitted with inspected components, and test-printed before delivery."
       },
       {
         "heading": "Empty shell collection & local Vadodara delivery",
-        "text": "Store empty laser cartridges in protective bags to prevent toner spills. Ask our Jetalpur, Vadodara desk about local pickup schedules, exchange terms, and delivery timelines across Vadodara and Gujarat."
+        "text": "Store empty laser cartridges in protective bags to prevent toner spills. Ask our Jetalpur, Vadodara desk about local pickup schedules, exchange terms, and same-day or scheduled delivery across Vadodara and nearby GIDC estates."
       }
     ]
   },
-  "refurbished-products": {
-    "title": "Refurbished printers, desktops & laptops in Vadodara",
+  "bulk-toner-supplier": {
+    "title": "Bulk & corporate compatible toner cartridge supply across Gujarat",
     "sections": [
       {
-        "heading": "Choose the configuration you need",
-        "text": "Send the applications you use, number of users and any printer workload requirements. For computers, specify processor, memory, storage and operating-system needs. For printers, include paper size, duplex and connectivity requirements."
+        "heading": "Volume B2B pricing & compliant GST invoicing",
+        "text": "For multi-department offices, schools, hospitals, CA firms, and industrial plants across Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch, we supply compatible and remanufactured cartridges at structured volume tiers starting from ₹450/unit (indicative, excl. GST) with full GST tax invoices."
       },
       {
-        "heading": "Confirm condition and included items",
-        "text": "Ask for the exact model, supplied configuration, cosmetic condition and included accessories. For a laptop, ask about battery condition and charger. For a printer, ask about page count where available and consumable condition."
+        "heading": "Model-wise stock planning & scheduled replenishment",
+        "text": "Share your fleet list and approximate monthly consumption by cartridge code. We maintain dedicated buffer stock for recurring HP, Canon, Brother, Ricoh, Xerox, and Kyocera models so billing and dispatch counters never run dry at month-end."
       },
       {
-        "heading": "Request written warranty terms",
-        "text": "Warranty duration and coverage vary by item. Ask which components are covered, where service is provided and which consumables or damage are excluded. The written quotation or invoice should identify the terms for the exact product."
+        "heading": "Batch quality checks & low cost per page",
+        "text": "Every bulk dispatch is verified for dark, smudge-free print density, chip recognition, and clean sealing. Written replacement terms protect your procurement team against defective units."
       },
       {
-        "heading": "Check stock before arranging deployment",
-        "text": "The catalogue illustrates equipment categories and models. Confirm current availability, specifications, setup requirements and delivery charges with the team before ordering. Plan data transfer and licensed software separately where required."
+        "heading": "Empty shell buyback & circular e-waste reduction",
+        "text": "Corporate buyers can pair monthly deliveries with scheduled empty-shell collection to lower per-page printing costs further while keeping plastic and metal shells out of municipal landfills."
       }
     ]
   },
-  "printer-it-equipment": {
-    "title": "Office printers & IT equipment in Vadodara",
+  "printer-rental": {
+    "title": "Monthly printer & MFP rental in Vadodara",
     "sections": [
       {
-        "heading": "Build a requirements list",
-        "text": "Identify whether you need A4 or A3, colour or black-and-white output, scanning and automatic duplex. Include monthly page volume, number of users, network requirements and the space available for installation."
+        "heading": "Zero upfront CapEx with flexible monthly plans",
+        "text": "Office laser printer rentals start from ₹1,500/month (indicative, excl. GST — varies by model, print speed, duplex/ADF features, and monthly page allowance). Scale printer capacity up or down as your Vadodara office or project site expands."
       },
       {
-        "heading": "Compare the full running cost",
-        "text": "Ask about cartridge codes, consumable availability and service support as well as the equipment price. Compare quotations for the same model, configuration and included accessories. Manufacturer specifications should be checked for the exact model suffix."
+        "heading": "Bundled cartridges, spares & preventive maintenance",
+        "text": "Choose equipment-only rental or all-inclusive Managed Print (MPS) plans where compatible toner cartridges, preventive servicing, and wear-and-tear spares are bundled into one predictable monthly GST invoice."
       },
       {
-        "heading": "Plan office setup",
-        "text": "Tell us about your computers, network and delivery location. Ask what installation, drivers, training and accessories are included. Any cabling, software licence or additional configuration should be agreed in the quotation."
+        "heading": "Matched to your monthly print volume",
+        "text": "Share your expected monthly pages, paper size (A4 or A3), monochrome vs. colour requirement, and user count. We recommend proven HP, Canon, Brother, or Kyocera workhorses rather than undersized retail models."
       },
       {
-        "heading": "Request a purchase or rental quotation",
-        "text": "Provide quantities and the required deployment date. Equipment availability, delivery, taxes, warranty and payment terms are confirmed in writing. If you prefer rental or ongoing maintenance, also review our printer AMC and rental service."
+        "heading": "On-site installation & standby continuity",
+        "text": "Our Vadodara engineers handle delivery, network/driver configuration, and user onboarding across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, and nearby Gujarat industrial zones."
+      }
+    ]
+  },
+  "printer-repair": {
+    "title": "On-site printer repair & breakdown service in Vadodara",
+    "sections": [
+      {
+        "heading": "Transparent doorstep inspection & repair charges",
+        "text": "On-site printer inspection visits in Vadodara start from ₹350 (indicative, excl. GST — varies by location and device class). You receive a clear fault diagnosis and written spare-part estimate before any replacement work proceeds."
+      },
+      {
+        "heading": "Common laser printer faults we resolve",
+        "text": "Frequent paper jams, torn fuser films, worn pickup/separation rollers, ghosting or vertical lines, scanner glass/ADF errors, formatter board faults, and network/driver connectivity drops across HP, Canon, Brother, Ricoh, Xerox, and Kyocera printers."
+      },
+      {
+        "heading": "Genuine & tested spare parts in stock",
+        "text": "Our Jetalpur workshop stocks high-turnover fuser sleeves, pressure rollers, pickup kits, laser scanners, and power supplies so most office printers are restored quickly without waiting weeks for parts."
+      },
+      {
+        "heading": "One-off repair or seamless upgrade to AMC",
+        "text": "Need a single urgent breakdown fixed? Book a standalone visit with no contract lock-in. If your office runs multiple printers, we can also share an optional Annual Maintenance Contract (AMC) comparison after the repair."
       }
     ]
   },
   "printer-amc": {
-    "title": "Printer rental, maintenance & AMC in Vadodara",
+    "title": "Printer Annual Maintenance Contracts (AMC) in Vadodara",
     "sections": [
       {
-        "heading": "Printer rental requirements",
-        "text": "Share monthly page volume, paper size, colour needs, number of users and rental duration. Ask about monthly charges, included pages, excess-page rates, deposits, consumables and the minimum contract term."
+        "heading": "Comprehensive vs. non-comprehensive AMC clarity",
+        "text": "Printer AMC plans start from ₹2,500/year per device (indicative, excl. GST — varies by printer class, duty cycle, and spare-part coverage). Comprehensive and non-comprehensive inclusions, exclusions, and consumable terms are documented clearly in writing."
       },
       {
-        "heading": "Annual maintenance coverage",
-        "text": "Provide an equipment list with models, condition and locations. Confirm whether the AMC covers labour, spare parts, preventive visits and consumables. Comprehensive and non-comprehensive labels should be explained in the actual agreement."
+        "heading": "Scheduled preventive maintenance visits",
+        "text": "Rather than waiting for a month-end billing breakdown, our Vadodara technicians clean paper paths, inspect fuser films and rollers, and test print quality on a planned schedule."
       },
       {
-        "heading": "Service hours and response",
-        "text": "Ask how to report a fault, the available support hours and the agreed attendance or response arrangements. Repair completion can depend on diagnosis and parts availability. Do not assume every plan includes round-the-clock service or a replacement device."
+        "heading": "Defined response hours & standby options",
+        "text": "Report faults directly to our technical support desk (Mon–Sat, 10:00 AM – 6:00 PM). Where included in your agreement, standby printers keep critical accounts and dispatch desks running during workshop repairs."
       },
       {
-        "heading": "Support across office branches",
-        "text": "For multiple branches, send the full address list and a contact person for each site. We can discuss the required service arrangement and confirm coverage, travel charges and maintenance schedules in the quotation."
+        "heading": "Multi-branch & GIDC industrial fleet support",
+        "text": "Send your equipment list with models, quantities, and site addresses across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch for a unified fleet AMC proposal."
+      }
+    ]
+  },
+  "laptop-rental": {
+    "title": "Corporate laptop & desktop rental in Vadodara",
+    "sections": [
+      {
+        "heading": "Flexible short-term & long-term business rentals",
+        "text": "Business laptop rentals start from ₹1,800/month (indicative, excl. GST — varies by processor generation, RAM/SSD configuration, quantity, and tenure). Ideal for onboarding new hires, project teams, audits, software training batches, and events."
+      },
+      {
+        "heading": "Commercial-grade HP, Dell & Lenovo fleets",
+        "text": "We deploy enterprise-series Dell Latitude, Lenovo ThinkPad, and HP ProBook/EliteBook laptops plus complete desktop PC + monitor sets — pre-tested for battery health, thermals, keyboards, and ports."
+      },
+      {
+        "heading": "Custom RAM, SSD & OS readiness",
+        "text": "Specify your required processor (Core i5/i7), memory (8 GB–32 GB), NVMe SSD capacity, and pre-deployment setup. Systems arrive cleaned, stress-tested, and ready for immediate office use."
+      },
+      {
+        "heading": "Local replacement & GST corporate billing",
+        "text": "Enjoy quick local hardware swap support in Vadodara and compliant GST monthly invoicing for corporate procurement teams across Gujarat."
+      }
+    ]
+  },
+  "refurbished-products": {
+    "title": "Certified refurbished printers, desktops & laptops in Vadodara",
+    "sections": [
+      {
+        "heading": "Choose the configuration you need",
+        "text": "Send the applications you use, number of users, and printer workload requirements. Indicative starting prices: refurbished laser printers from ₹8,000, commercial desktops from ₹12,000, and business laptops from ₹15,000 (excl. GST — varies by exact model and spec)."
+      },
+      {
+        "heading": "Confirm condition and included items",
+        "text": "Ask for the exact model, supplied configuration, cosmetic condition, and included accessories. For a laptop, confirm battery health and charger; for a printer, confirm fuser/roller servicing and verified test print output."
+      },
+      {
+        "heading": "Request written warranty terms",
+        "text": "Warranty duration and coverage vary by item. Ask which components are covered, where service is provided, and which consumables or physical damage are excluded. Every written quotation identifies the exact terms."
+      },
+      {
+        "heading": "Check ready stock before deployment",
+        "text": "Refurbished inventory rotates by batch. Confirm current ready stock, upgrade options (RAM/SSD), delivery charges, and licensed software planning with our Vadodara team before ordering."
+      }
+    ]
+  },
+  "printer-it-equipment": {
+    "title": "Commercial office printers & IT hardware procurement in Vadodara",
+    "sections": [
+      {
+        "heading": "Build a workload-matched requirements list",
+        "text": "Identify whether you need A4 or A3, colour or monochrome output, automatic duplex, and network scanning. Include monthly page volume, user count, and desk footprint so we recommend the right commercial hardware."
+      },
+      {
+        "heading": "Compare total running cost, not just box price",
+        "text": "Evaluate cartridge codes, compatible toner availability, and long-term spare-part support alongside the purchase price. Low-cost retail printers often cost more per page than business laser workhorses."
+      },
+      {
+        "heading": "End-to-end office IT setup",
+        "text": "We source commercial printers, desktops, workstations, monitors, and networking accessories from reputed B2B distributors — with optional on-site driver installation and configuration."
+      },
+      {
+        "heading": "Outright purchase or flexible rental",
+        "text": "Share quantities and target deployment dates for a written B2B GST quotation. Prefer zero CapEx instead of buying? Explore our dedicated Printer Rental or Laptop Rental plans."
       }
     ]
   }

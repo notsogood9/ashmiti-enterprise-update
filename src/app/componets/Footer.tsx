@@ -22,8 +22,12 @@ export default function Footer() {
 
   const services = [
     { href: "/services/remanufactured-cartridge", label: "Toner Cartridge Refilling & Exchange" },
+    { href: "/services/bulk-toner-supplier", label: "Bulk Toner Supplier Gujarat" },
+    { href: "/services/printer-rental", label: "Printer Rental in Vadodara" },
+    { href: "/services/printer-repair", label: "On-Site Printer Repair" },
+    { href: "/services/printer-amc", label: "Printer AMC Services" },
+    { href: "/services/laptop-rental", label: "Laptop & Desktop Rental" },
     { href: "/services/refurbished-products", label: "Refurbished Printers & Laptops" },
-    { href: "/services/printer-amc", label: "Printer Rental & AMC Services" },
     { href: "/services/printer-it-equipment", label: "Commercial Printers & IT Equipment" },
   ];
 

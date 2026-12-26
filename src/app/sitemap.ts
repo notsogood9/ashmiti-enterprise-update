@@ -10,7 +10,11 @@ const STATIC_ROUTES: Array<{
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/remanufactured-cartridge", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/bulk-toner-supplier", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/printer-rental", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/printer-repair", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/printer-amc", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services/laptop-rental", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/printer-it-equipment", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/refurbished-products", changeFrequency: "weekly", priority: 0.9 },
   { path: "/aboutus", changeFrequency: "monthly", priority: 0.8 },
@@ -22,7 +26,7 @@ const STATIC_ROUTES: Array<{
   { path: "/support/returns", changeFrequency: "yearly", priority: 0.6 },
 ];
 
-const SITE_LAST_MODIFIED = "2026-12-24";
+const SITE_LAST_MODIFIED = "2026-12-27";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

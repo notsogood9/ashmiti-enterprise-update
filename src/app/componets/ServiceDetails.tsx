@@ -5,9 +5,13 @@ import { absoluteUrl, jsonLd } from "@/lib/seo";
 
 const SERVICE_LINKS: Array<{ slug: keyof typeof serviceDetails; label: string }> = [
   { slug: "remanufactured-cartridge", label: "Toner Cartridge Refilling & Exchange" },
-  { slug: "printer-amc", label: "Printer Rental & AMC Services" },
-  { slug: "printer-it-equipment", label: "Commercial Printers & IT Equipment" },
+  { slug: "bulk-toner-supplier", label: "Bulk Toner Cartridge Supplier Gujarat" },
+  { slug: "printer-rental", label: "Printer Rental in Vadodara" },
+  { slug: "printer-repair", label: "On-Site Printer Repair Vadodara" },
+  { slug: "printer-amc", label: "Printer AMC Services Vadodara" },
+  { slug: "laptop-rental", label: "Laptop & Desktop Rental Vadodara" },
   { slug: "refurbished-products", label: "Refurbished Printers & Laptops" },
+  { slug: "printer-it-equipment", label: "Commercial Printers & IT Equipment" },
 ];
 
 const RELATED_GUIDES: Record<keyof typeof serviceDetails, Array<{ href: string; label: string }>> = {
@@ -16,10 +20,29 @@ const RELATED_GUIDES: Record<keyof typeof serviceDetails, Array<{ href: string; 
     { href: "/blog/hp-cartridge-chip-warnings", label: "HP Cartridge Chip Warnings Guide" },
     { href: "/blog/toner-prices-cost-per-page", label: "Compare Toner Cost per Page" },
   ],
+  "bulk-toner-supplier": [
+    { href: "/blog/toner-prices-cost-per-page", label: "Compare Toner Cost per Page" },
+    { href: "/blog/toner-refilling-vadodara", label: "Toner Refilling vs Compatible Cartridges" },
+    { href: "/blog/reduce-office-printing-waste", label: "Reduce Office Printing Waste & Costs" },
+  ],
+  "printer-rental": [
+    { href: "/blog/printer-rental-vs-purchase", label: "Printer Rental vs Purchase Cost Comparison" },
+    { href: "/blog/how-to-choose-office-printer", label: "How to Choose an Office Printer" },
+    { href: "/blog/printer-service-near-me-vadodara", label: "Printer Service Near Me: Repair vs Rental" },
+  ],
+  "printer-repair": [
+    { href: "/blog/printer-repair-charges-vadodara", label: "Printer Repair Charges in Vadodara" },
+    { href: "/blog/common-printer-problems", label: "Common Office Printer Problems & Fixes" },
+    { href: "/blog/printer-maintenance-warning-signs", label: "Printer Maintenance Warning Signs" },
+  ],
   "printer-amc": [
     { href: "/blog/printer-amc-checklist", label: "Printer AMC Checklist Before Signing" },
     { href: "/blog/printer-repair-charges-vadodara", label: "Printer Repair Charges in Vadodara" },
-    { href: "/blog/printer-service-near-me-vadodara", label: "Printer Service Near Me: Repair vs Rental" },
+    { href: "/blog/printer-maintenance-warning-signs", label: "Warning Signs Your Printer Needs Servicing" },
+  ],
+  "laptop-rental": [
+    { href: "/blog/printer-rental-vs-purchase", label: "Rental vs Outright Purchase for Offices" },
+    { href: "/blog/reduce-office-printing-waste", label: "Optimising Office IT & Print Budgets" },
   ],
   "printer-it-equipment": [
     { href: "/blog/printer-rental-vs-purchase", label: "Printer Rental vs Purchase Cost Comparison" },
@@ -46,6 +69,13 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
         provider: { "@id": absoluteUrl("/#business") },
         areaServed: [
           { "@type": "City", name: "Vadodara" },
+          { "@type": "Place", name: "Makarpura GIDC" },
+          { "@type": "Place", name: "Savli GIDC" },
+          { "@type": "Place", name: "Nandesari GIDC" },
+          { "@type": "Place", name: "Waghodia" },
+          { "@type": "City", name: "Halol" },
+          { "@type": "City", name: "Ankleshwar" },
+          { "@type": "City", name: "Bharuch" },
           { "@type": "State", name: "Gujarat" },
         ],
       },
@@ -79,7 +109,7 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
 
         {/* Local Vadodara & GIDC Service Coverage */}
         <div className="mt-8 rounded-xl bg-green-50/70 border border-green-200 p-5 text-sm text-gray-700">
-          <strong className="text-gray-900">Local service coverage across Vadodara (Baroda) &amp; nearby industrial belts:</strong>{" "}
+          <strong className="text-gray-900">Local service coverage across Vadodara (Baroda) &amp; Gujarat industrial corridors:</strong>{" "}
           {business.vadodaraAreas.join(", ")} — plus multi-city enterprise support across Gujarat (Ahmedabad, Surat, Rajkot, Mahesana) and partner states.
         </div>
 
@@ -132,7 +162,7 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
             href="/support/faq"
             className="py-3 text-sm font-semibold text-emerald-800 underline hover:text-emerald-900"
           >
-            Read service FAQs
+            Read Help Center &amp; FAQs
           </Link>
         </div>
       </div>
