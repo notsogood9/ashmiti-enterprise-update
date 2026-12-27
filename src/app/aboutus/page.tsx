@@ -83,6 +83,9 @@ function AboutUs() {
                       src={logo}
                       alt={alt}
                       fill
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       sizes="(max-width: 640px) 140px, 160px"
                       className="object-contain mix-blend-multiply"
                     />
@@ -106,6 +109,9 @@ function AboutUs() {
                   src="/aboutImages/director-1600.webp"
                   alt="Ramnath Mishra, Proprietor of Ashmiti Enterprise in Vadodara"
                   fill
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
@@ -165,6 +171,9 @@ function AboutUs() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                     sizes={idx === 0 ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
                     className="object-cover"
                   />
