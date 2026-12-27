@@ -1,62 +1,172 @@
-import { spawn, spawnSync } from 'node:child_process';
-import { rmSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, rmSync, statSync } from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
 
 const args = new Set(process.argv.slice(2));
 const runLighthouse = args.has('--lighthouse');
 const skipBuild = args.has('--skip-build');
 const port = Number(process.env.VERIFY_PORT || 3100);
 const baseUrl = `http://127.0.0.1:${port}`;
+const outDir = path.resolve(process.cwd(), 'out');
 const env = {
   ...process.env,
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || 'https://ashmitienterprise.com',
   TEST_BASE_URL: baseUrl,
 };
 
-function runStep(label, cmd, cmdArgs) {
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+};
+
+function runStepAsync(label, cmd, cmdArgs) {
   console.log(`\n=== ${label} ===`);
-  const res = spawnSync(cmd, cmdArgs, {
-    stdio: 'inherit',
-    shell: true,
-    env,
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, cmdArgs, { stdio: 'inherit', shell: true, env });
+    child.on('error', reject);
+    child.on('exit', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${label} failed with exit code ${code}`));
+    });
   });
-  if (res.status !== 0) {
-    throw new Error(`${label} failed with exit code ${res.status}`);
+}
+
+function runLighthouseAsync(lhArgs) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('lighthouse', lhArgs, { shell: true, env });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (d) => (stdout += d));
+    child.stderr.on('data', (d) => (stderr += d));
+    child.on('error', reject);
+    child.on('exit', (code) => {
+      if (code === 0) resolve(stdout);
+      else reject(new Error(`Lighthouse failed (${code}): ${stderr}`));
+    });
+  });
+}
+
+function parseRedirects(dir) {
+  const file = path.join(dir, '_redirects');
+  const map = new Map();
+  if (!existsSync(file)) return map;
+  for (const rawLine of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [source, destination, statusStr] = line.split(/\s+/);
+    if (source && destination) {
+      map.set(source, { destination, status: Number(statusStr || 301) });
+    }
+  }
+  return map;
+}
+
+function parseHeaders(dir) {
+  const file = path.join(dir, '_headers');
+  const rules = [];
+  if (!existsSync(file)) return rules;
+  let current = null;
+  for (const rawLine of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    if (!rawLine.trim() || rawLine.trim().startsWith('#')) continue;
+    if (!rawLine.startsWith(' ') && !rawLine.startsWith('\t')) {
+      current = { pattern: rawLine.trim(), headers: [] };
+      rules.push(current);
+    } else if (current) {
+      const idx = rawLine.indexOf(':');
+      if (idx > 0) {
+        current.headers.push([rawLine.slice(0, idx).trim(), rawLine.slice(idx + 1).trim()]);
+      }
+    }
+  }
+  return rules;
+}
+
+function applyHeaders(res, pathname, headerRules) {
+  for (const rule of headerRules) {
+    const prefix = rule.pattern.endsWith('/*') ? rule.pattern.slice(0, -1) : rule.pattern;
+    if (rule.pattern === '/*' || pathname.startsWith(prefix)) {
+      for (const [k, v] of rule.headers) res.setHeader(k, v);
+    }
   }
 }
 
-async function waitForServer(url, timeoutMs = 25000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const res = await fetch(url);
-      if (res.status === 200) return;
-    } catch {
-      // Server still booting
+function startStaticServer(dir, listenPort) {
+  const redirects = parseRedirects(dir);
+  const headerRules = parseHeaders(dir);
+
+  const server = http.createServer((req, res) => {
+    const parsed = new URL(req.url || '/', `http://127.0.0.1:${listenPort}`);
+    const pathname = decodeURIComponent(parsed.pathname);
+    const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+
+    applyHeaders(res, pathname, headerRules);
+
+    const redir = redirects.get(pathname) || redirects.get(trimmed);
+    if (redir) {
+      res.writeHead(redir.status, { Location: `${redir.destination}${parsed.search}` });
+      res.end();
+      return;
     }
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  throw new Error(`Timed out waiting for Next.js server at ${url}`);
+
+    const candidates =
+      pathname === '/'
+        ? [path.join(dir, 'index.html')]
+        : [
+            path.join(dir, pathname),
+            path.join(dir, `${trimmed}.html`),
+            path.join(dir, trimmed, 'index.html'),
+          ];
+
+    for (const candidate of candidates) {
+      if (!candidate.startsWith(dir)) continue;
+      if (existsSync(candidate) && statSync(candidate).isFile()) {
+        const ext = path.extname(candidate).toLowerCase();
+        res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+        res.end(readFileSync(candidate));
+        return;
+      }
+    }
+
+    const notFound = path.join(dir, '404.html');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(existsSync(notFound) ? readFileSync(notFound) : 'Not Found');
+  });
+
+  return new Promise((resolve, reject) => {
+    server.on('error', reject);
+    server.listen(listenPort, '127.0.0.1', () => resolve(server));
+  });
 }
 
 async function main() {
   if (!skipBuild) {
     rmSync('.next/types', { recursive: true, force: true });
-    runStep('Next Route Typegen', 'npx', ['next', 'typegen']);
-    runStep('Typecheck', 'npm', ['run', 'typecheck']);
-    runStep('ESLint', 'npm', ['run', 'lint']);
-    runStep('Production Build', 'npm', ['run', 'build']);
+    rmSync(outDir, { recursive: true, force: true });
+    await runStepAsync('Next Route Typegen', 'npx', ['next', 'typegen']);
+    await runStepAsync('Typecheck', 'npm', ['run', 'typecheck']);
+    await runStepAsync('ESLint', 'npm', ['run', 'lint']);
+    await runStepAsync('Static Export Build (out/)', 'npm', ['run', 'build']);
   }
 
-  console.log(`\n=== Starting Next.js production server on ${baseUrl} ===`);
-  const server = spawn('npx', ['next', 'start', '-p', String(port), '-H', '127.0.0.1'], {
-    stdio: 'ignore',
-    shell: true,
-    env,
-  });
+  console.log(`\n=== Starting Cloudflare-parity static server for out/ on ${baseUrl} ===`);
+  const server = await startStaticServer(outDir, port);
 
   try {
-    await waitForServer(`${baseUrl}/`);
-    runStep('SEO, Redirects, Canonical, Schema & Internal Link Audit', 'node', ['scripts/verify-site.mjs']);
+    await runStepAsync('SEO, Redirects, Headers, Canonical, Schema & Internal Link Audit', 'node', ['scripts/verify-site.mjs']);
 
     if (runLighthouse) {
       const routes = [
@@ -68,7 +178,7 @@ async function main() {
         '/services/laptop-rental',
         '/services/bulk-toner-supplier',
       ];
-      console.log('\n=== Lighthouse Mobile & Desktop Audit ===');
+      console.log('\n=== Lighthouse Mobile & Desktop Audit (Static Export) ===');
       for (const route of routes) {
         for (const preset of ['mobile', 'desktop']) {
           const lhArgs = [
@@ -79,15 +189,8 @@ async function main() {
             '--only-categories=performance,accessibility,best-practices,seo',
             ...(preset === 'desktop' ? ['--preset=desktop'] : []),
           ];
-          const res = spawnSync('lighthouse', lhArgs, {
-            encoding: 'utf8',
-            shell: true,
-            maxBuffer: 20 * 1024 * 1024,
-          });
-          if (res.status !== 0) {
-            throw new Error(`Lighthouse failed on ${route} (${preset}): ${res.stderr}`);
-          }
-          const report = JSON.parse(res.stdout);
+          const stdout = await runLighthouseAsync(lhArgs);
+          const report = JSON.parse(stdout);
           const perf = Math.round((report.categories.performance.score || 0) * 100);
           const a11y = Math.round((report.categories.accessibility.score || 0) * 100);
           const bp = Math.round((report.categories['best-practices'].score || 0) * 100);
@@ -107,13 +210,10 @@ async function main() {
       }
     }
 
-    console.log('\nALL VERIFICATION CHECKS PASSED');
+    console.log('\nALL STATIC EXPORT VERIFICATION CHECKS PASSED');
   } finally {
-    if (process.platform === 'win32') {
-      spawnSync('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
-    } else {
-      server.kill('SIGTERM');
-    }
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
   }
 }
 

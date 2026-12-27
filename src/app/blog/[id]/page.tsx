@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { blogPosts, findPost } from "@/lib/blog-posts";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import ShareButtons from "./ShareButtons";
+export const dynamicParams = false;
 export function generateStaticParams() { return blogPosts.map(post => ({ id: post.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params; const post = findPost(id);

@@ -11,7 +11,10 @@ for (const rule of redirects) {
   assert.ok(!redirects.some((other) => other.source === rule.destination), `Redirect chain detected at ${rule.destination}`);
   for (const suffix of ['', '?utm_source=redirect-check&quote=toner']) {
     const response = await fetch(base + rule.source + suffix, { redirect: 'manual' });
-    assert.equal(response.status, 308, `${rule.source}: expected permanent 308, got ${response.status}`);
+    assert.ok(
+      response.status === 301 || response.status === 308,
+      `${rule.source}: expected permanent 301/308, got ${response.status}`
+    );
     const target = new URL(response.headers.get('location'), base);
     assert.equal(target.pathname, rule.destination, `${rule.source}: destination mismatch`);
     assert.equal(target.search, suffix, `${rule.source}: query string not preserved`);
@@ -22,7 +25,12 @@ for (const rule of redirects) {
   assert.equal(slash.status, 200, `${rule.source}/: expected final 200`);
   assert.equal(new URL(slash.url).pathname, rule.destination, `${rule.source}/: expected ${rule.destination}`);
 }
-console.log(`PASS ${redirects.length} permanent 308 redirects verified (query retention + zero chains)`);
+console.log(`PASS ${redirects.length} permanent redirects verified (query retention + zero chains)`);
+
+const homeRes = await fetch(base + '/');
+assert.equal(homeRes.headers.get('x-content-type-options'), 'nosniff', 'Missing X-Content-Type-Options header');
+assert.equal(homeRes.headers.get('x-frame-options'), 'SAMEORIGIN', 'Missing X-Frame-Options header');
+assert.ok(homeRes.headers.get('strict-transport-security'), 'Missing HSTS header');
 
 const sitemapResponse = await fetch(base + '/sitemap.xml');
 assert.equal(sitemapResponse.status, 200, '/sitemap.xml must return 200');
@@ -122,5 +130,5 @@ for (const path of ['/does-not-exist', '/services/service5', '/blog/999', '/blog
 }
 
 console.log(
-  `PASS ${urls.length} sitemap pages verified (titles, descriptions, canonicals, single H1, JSON-LD, internal links, robots.txt & 404s)`
+  `PASS ${urls.length} sitemap pages verified (titles, descriptions, canonicals, single H1, JSON-LD, internal links, headers, robots.txt & 404s)`
 );

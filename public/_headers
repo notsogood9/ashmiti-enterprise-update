@@ -1,0 +1,31 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-DNS-Prefetch-Control: on
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/slider/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/clients/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/aboutImages/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/printer/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/credentials/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/cartdige/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/hero/*
+  Cache-Control: public, max-age=31536000, immutable
