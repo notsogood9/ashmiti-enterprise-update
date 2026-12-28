@@ -29,7 +29,7 @@ const specializedServices = [
   },
   {
     title: "Bulk Toner Supplier Gujarat",
-    price: "Starting from ₹500/unit",
+    price: "Starting from ₹600/unit",
     summary: "Wholesale compatible & remanufactured toner supply with GST invoicing across Gujarat GIDC hubs.",
     href: "/services/bulk-toner-supplier",
   },

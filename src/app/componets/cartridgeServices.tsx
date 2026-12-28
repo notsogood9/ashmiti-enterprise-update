@@ -18,28 +18,28 @@ const cartridgeTypes = [
     category: "Laser Toner Cartridges",
     range: "Quality Range",
     types: ["HP LaserJet", "Canon ImageClass", "Brother HL Series", "Samsung Xpress"],
-    price: "Starting ₹800",
+    price: "Starting ₹900",
     features: ["Compatible", "Good Print Quality", "Standard Yield"]
   },
   {
     category: "Laser Toner Cartridges",
     range: "Premium Range",
     types: ["HP Original", "Canon Genuine", "Brother Original", "Xerox OEM"],
-    price: "Starting ₹2,500",
+    price: "Starting ₹2,600",
     features: ["Original OEM", "Best Print Quality", "High Yield", "Confirm Warranty Terms"]
   },
   {
     category: "Inkjet Cartridges",
     range: "Quality Range",
     types: ["HP 680/803", "Canon 810/811", "Epson 003/664", "Brother LC Series"],
-    price: "Starting ₹300",
+    price: "Starting ₹400",
     features: ["Compatible", "Good Color Output", "Standard Pages"]
   },
   {
     category: "Inkjet Cartridges",
     range: "Premium Range",
     types: ["HP Original", "Canon Genuine", "Epson Original", "Brother Genuine"],
-    price: "Starting ₹600",
+    price: "Starting ₹700",
     features: ["Original OEM", "Vibrant Colors", "More Pages", "Smudge-Free"]
   }
 ];

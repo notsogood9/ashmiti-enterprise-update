@@ -12,7 +12,7 @@ export const serviceDetails = {
       },
       {
         "heading": "Indicative pricing & transparent shell inspection",
-        "text": "Toner cartridge refilling starts from ₹300 and compatible cartridges start from ₹500 (indicative, excl. GST — varies by model, chip requirement, and volume). Every unit is stripped, cleaned, fitted with inspected components, and test-printed before delivery."
+        "text": "Toner cartridge refilling starts from ₹400 and compatible cartridges start from ₹600 (indicative, excl. GST — varies by model, chip requirement, and volume). Every unit is stripped, cleaned, fitted with inspected components, and test-printed before delivery."
       },
       {
         "heading": "Empty shell collection & local Vadodara delivery",
@@ -25,7 +25,7 @@ export const serviceDetails = {
     "sections": [
       {
         "heading": "Volume B2B pricing & compliant GST invoicing",
-        "text": "For multi-department offices, schools, hospitals, CA firms, and industrial plants across Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch, we supply compatible and remanufactured cartridges at structured volume tiers starting from ₹500/unit (indicative, excl. GST) with full GST tax invoices."
+        "text": "For multi-department offices, schools, hospitals, CA firms, and industrial plants across Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, Halol, Ankleshwar, and Bharuch, we supply compatible and remanufactured cartridges at structured volume tiers starting from ₹600/unit (indicative, excl. GST) with full GST tax invoices."
       },
       {
         "heading": "Model-wise stock planning & scheduled replenishment",
