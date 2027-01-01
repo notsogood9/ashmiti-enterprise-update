@@ -100,7 +100,7 @@ function HandpickStageArt() {
       <g transform="translate(28 74)" opacity="0.45">
         <rect x="0" y="0" width="46" height="22" rx="4" fill="#64748b" />
         <rect x="8" y="6" width="22" height="4" rx="2" fill="#cbd5e1" />
-        <path d="M36 7 L42 13 M42 7 L36 13" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" />
+        <path d="M36 7 L42 13 M42 7 L36 13" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" />
       </g>
 
       {/* Shell 2 (selected & lifted) */}
@@ -198,7 +198,7 @@ function UpgradeStageArt() {
         <rect x="64" y="70" width="112" height="16" rx="8" fill="var(--accent)" />
         <rect x="72" y="74" width="96" height="3" rx="1.5" fill="var(--accent-text)" opacity="0.8" />
         {/* Smart gold chip */}
-        <rect x="164" y="68" width="14" height="14" rx="2.5" fill="#facc15" stroke="#ca8a04" strokeWidth="1" />
+        <rect x="164" y="68" width="14" height="14" rx="2.5" fill="#93c5fd" stroke="#2563eb" strokeWidth="1" />
       </g>
 
       {/* 2.5x Life badge */}

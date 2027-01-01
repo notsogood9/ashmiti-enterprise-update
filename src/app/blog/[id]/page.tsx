@@ -27,7 +27,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ id: s
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Guides", item: absoluteUrl("/blog") }, { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(`/blog/${id}`) }] },
   ] };
   return <article className={`${styles.article} pt-24 sm:pt-28 pb-16 px-4`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} /><div className="max-w-[44rem] mx-auto"><nav aria-label="Breadcrumb" className="text-sm text-gray-600 mb-8"><Link href="/" className="underline">Home</Link> / <Link href="/blog" className="underline">Guides</Link> / <span aria-current="page">{post.category}</span></nav>
-    {"important" in post && post.important && <span className="mb-3 inline-block rounded-full bg-amber-300 px-3 py-1 text-sm font-semibold text-gray-950">Important Read</span>}
+    {"important" in post && post.important && <span className="mb-3 inline-block rounded-full bg-blue-800 px-3 py-1 text-sm font-semibold text-white">Important Read</span>}
     <h1 className="mb-3">{post.title}</h1><p className="text-gray-600 mb-4">{post.excerpt}</p><p className="text-sm text-gray-500 mb-8">{post.author} · Updated <time dateTime={post.modifiedDate}>{post.modifiedDate}</time> · {post.readTime}</p>
     <div className="relative aspect-[2/1] sm:aspect-[5/2] mb-7 overflow-hidden rounded-xl"><Image src={post.image} alt={post.title} fill priority fetchPriority="high" sizes="(max-width: 736px) calc(100vw - 32px), 704px" className="object-cover" /></div>
     <div className="space-y-7">{post.sections.map(section => (

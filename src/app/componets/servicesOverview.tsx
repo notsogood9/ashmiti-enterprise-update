@@ -9,6 +9,7 @@ type OfferingCard = {
   options: string[];
   benefits: string[];
   availability: string;
+  related?: [string, string][];
   href: string;
   ctaLabel: string;
   quoteLabel: string;
@@ -32,6 +33,7 @@ const offerings: OfferingCard[] = [
     ],
     availability:
       "Ready stock across Vadodara (Baroda) & GIDC belts; scheduled pickup and exchange available.",
+    related: [["bulk-toner-supplier", "Bulk toner supply"]],
     href: "/services/remanufactured-cartridge",
     ctaLabel: "Explore Cartridges",
     quoteLabel: "Cartridge Quote",
@@ -74,15 +76,16 @@ const offerings: OfferingCard[] = [
     ],
     availability:
       "On-site support Mon–Sat (10 AM–6 PM IST) in Vadodara, plus multi-city enterprise contracts across 7 states.",
+    related: [["printer-rental", "Printer rental"], ["printer-repair", "Printer repair"]],
     href: "/services/printer-amc",
-    ctaLabel: "Explore AMC & Rentals",
+    ctaLabel: "Explore AMC plans",
     quoteLabel: "AMC Quote",
   },
   {
     badge: "B2B Sourcing",
-    title: "Printers, IT Equipment & Accessories",
+    title: "Computer Repair, Printer & IT Supply",
     summary:
-      "New office printers, multifunction copiers, computers, and genuine accessories sourced from reputed B2B distributors.",
+      "Request desktop or laptop repair, or source office computers, printers, multifunction copiers and accessories.",
     options: [
       "Commercial laser printers, MFPs, and photocopiers",
       "Outright purchase or flexible monthly/yearly rental",
@@ -95,8 +98,9 @@ const offerings: OfferingCard[] = [
     ],
     availability:
       "Standard models ready in Vadodara; bulk and specialized enterprise configurations delivered on order.",
+    related: [["laptop-rental", "Laptop & desktop rental"]],
     href: "/services/printer-it-equipment",
-    ctaLabel: "Explore Equipment",
+    ctaLabel: "Computer Repair & Supply",
     quoteLabel: "Equipment Quote",
   },
 ];
@@ -117,7 +121,7 @@ export default function ServicesOverview() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div id="products" className="grid scroll-mt-24 grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {offerings.map((item) => (
             <article
               key={item.title}
@@ -180,6 +184,15 @@ export default function ServicesOverview() {
                 {item.availability}
               </div>
 
+              {item.related && (
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                  {item.related.map(([slug, label]) => (
+                    <Link key={slug} prefetch={false} href={`/services/${slug}`} className="underline underline-offset-4">
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              )}
               {/* CTA Buttons */}
               <div className="mt-auto pt-2 flex flex-wrap gap-2.5">
                 <Link

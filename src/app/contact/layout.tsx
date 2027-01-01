@@ -1,8 +1,8 @@
 import { absoluteUrl, jsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(
-  "Contact Us – Vadodara Printer Support",
-  "Call or send an enquiry about printer rental, cartridge refilling, AMC and IT equipment. Find Ashmiti Enterprise at 403/A Lalita Tower, Jetalpur, Vadodara.",
+  "Contact Ashmiti in Jetalpur, Vadodara",
+  "Find your Vadodara PIN code and ask about computer repairs, printer rentals or toner delivery in Akota, Gotri, Manjalpur, Nandesari and nearby areas.",
   "/contact"
 );
 

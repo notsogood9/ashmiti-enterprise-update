@@ -117,7 +117,7 @@ export default function Page() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center bg-[#16803c] text-white rounded-lg px-5 py-3 text-[15px] font-medium hover:bg-[#136c33] transition-colors"
+          className="inline-flex items-center justify-center bg-(--accent) text-white rounded-lg px-5 py-3 text-[15px] font-medium hover:bg-(--accent-hover) transition-colors"
         >
           Contact our team
         </Link>

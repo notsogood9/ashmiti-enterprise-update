@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { business } from "@/lib/business";
+import { ArrowUpRight, BookOpen, MapPin, Layers } from "lucide-react";
+import { business, localServiceAreas } from "@/lib/business";
 import { serviceDetails } from "@/lib/service-details";
 import { absoluteUrl, jsonLd } from "@/lib/seo";
 
@@ -11,7 +12,7 @@ const SERVICE_LINKS: Array<{ slug: keyof typeof serviceDetails; label: string }>
   { slug: "printer-amc", label: "Printer AMC Services Vadodara" },
   { slug: "laptop-rental", label: "Laptop & Desktop Rental Vadodara" },
   { slug: "refurbished-products", label: "Refurbished Printers & Laptops" },
-  { slug: "printer-it-equipment", label: "Commercial Printers & IT Equipment" },
+  { slug: "printer-it-equipment", label: "Computer Repair, PC & Printer Supply" },
 ];
 
 const RELATED_GUIDES: Record<keyof typeof serviceDetails, Array<{ href: string; label: string }>> = {
@@ -54,7 +55,13 @@ const RELATED_GUIDES: Record<keyof typeof serviceDetails, Array<{ href: string; 
   ],
 };
 
-export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDetails }) {
+type ServiceDetailsProps = {
+  slug: keyof typeof serviceDetails;
+  description: string;
+  highlights: { label: string; detail: string }[];
+};
+
+export default function ServiceDetails({ slug, description, highlights }: ServiceDetailsProps) {
   const service = serviceDetails[slug];
   const siblingServices = SERVICE_LINKS.filter((item) => item.slug !== slug);
   const guides = RELATED_GUIDES[slug];
@@ -65,11 +72,16 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
         "@type": "Service",
         name: service.title,
         serviceType: service.title,
+        description,
         url: absoluteUrl(`/services/${slug}`),
         provider: { "@id": absoluteUrl("/#business") },
         areaServed: [
           { "@type": "City", name: "Vadodara" },
-          { "@type": "Place", name: "Makarpura GIDC" },
+          ...localServiceAreas.map(({ name, pin }) => ({
+            "@type": "Place",
+            name,
+            address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", postalCode: pin, addressCountry: "IN" },
+          })),
           { "@type": "Place", name: "Savli GIDC" },
           { "@type": "Place", name: "Nandesari GIDC" },
           { "@type": "Place", name: "Waghodia" },
@@ -91,79 +103,105 @@ export default function ServiceDetails({ slug }: { slug: keyof typeof serviceDet
   };
 
   return (
-    <section className="py-14 bg-gray-50 px-4 border-t border-gray-200">
+    <section className="py-7 bg-gray-50 px-4 border-t border-gray-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
       />
-      <div className="max-w-7xl mx-auto sm:px-2 lg:px-4">
-        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8">{service.title}</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          {service.sections.map((section) => (
-            <div key={section.heading} className="rounded-xl bg-white border border-gray-200 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{section.heading}</h3>
-              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">{section.text}</p>
-            </div>
-          ))}
+      <details className="group mx-auto max-w-7xl overflow-hidden rounded-2xl border border-emerald-800/20 shadow-sm">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 service-band px-5 py-5 text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:px-7 [&::-webkit-details-marker]:hidden">
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-emerald-100">Service details</span>
+            <span className="mt-1 block text-base font-semibold sm:text-xl">{service.title}</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+            <span className="hidden sm:inline"><span className="group-open:hidden">View details</span><span className="hidden group-open:inline">Hide details</span></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8 rounded-full border border-white/60 p-1 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+        </summary>
+        <div className="bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-semibold">What the service includes</h2>
+          <p className="mt-3 max-w-4xl leading-relaxed text-gray-700">{description}</p>
+          <dl className="my-6 grid gap-4 sm:grid-cols-3">
+            {highlights.map(item => (
+              <div key={item.label} className="rounded-xl border border-emerald-200 p-4">
+                <dt className="font-semibold">{item.label}</dt>
+                <dd className="mt-1 text-sm text-gray-700">{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="grid md:grid-cols-2 gap-8">
+            {service.sections.map((section) => (
+              <div key={section.heading} className="rounded-xl bg-white border border-gray-200 p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{section.heading}</h3>
+                <p className="text-sm sm:text-base text-gray-700 leading-relaxed">{section.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
+      </details>
 
-        {/* Local Vadodara & GIDC Service Coverage */}
-        <div className="mt-8 rounded-xl bg-green-50/70 border border-green-200 p-5 text-sm text-gray-700">
-          <strong className="text-gray-900">Local service coverage across Vadodara (Baroda) &amp; Gujarat industrial corridors:</strong>{" "}
-          {business.vadodaraAreas.join(", ")} — plus multi-city enterprise support across Gujarat (Ahmedabad, Surat, Rajkot, Mahesana) and partner states.
-        </div>
+      <div className="mx-auto mt-6 max-w-7xl space-y-5">
+        <section id="service-areas" aria-labelledby="coverage-title" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-white p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="coverage-title" className="flex items-center gap-3 text-xl font-semibold text-gray-950">
+              <MapPin aria-hidden="true" className="size-6 shrink-0 text-emerald-700" />
+              Service areas in Vadodara
+            </h2>
+            <Link href="/contact#service-areas" prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900">
+              Check your PIN code <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+          <ul className="my-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+            {localServiceAreas.map(({ name, pin }) => (
+              <li key={name} className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+                <span className="block text-sm font-semibold text-gray-900">{name}</span>
+                <span className="text-sm tabular-nums text-gray-600">{pin}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm leading-relaxed text-gray-700">
+            <strong>Also serving </strong>
+            {business.vadodaraAreas.filter(area => !localServiceAreas.some(({ name }) => name === area)).join(", ")}.
+            {" "}Contact our Jetalpur office to confirm visits and delivery for your address.
+          </p>
+        </section>
 
-        {/* Related Services & Technical Guides (Internal Link Mesh) */}
-        <div className="mt-8 grid md:grid-cols-2 gap-6">
-          <div className="rounded-xl bg-white border border-gray-200 p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <nav aria-labelledby="solutions-title" className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+            <h2 id="solutions-title" className="flex items-center gap-3 text-xl font-semibold text-gray-950">
+              <Layers aria-hidden="true" className="size-6 shrink-0 text-emerald-700" />
               Other Printing &amp; IT Solutions
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {siblingServices.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/services/${item.slug}`}
-                  className="rounded-lg border border-gray-200 bg-[#f8f9f8] px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-emerald-600 hover:text-emerald-800 transition-colors"
-                >
-                  {item.label}
-                </Link>
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {siblingServices.map(item => (
+                <li key={item.slug}>
+                  <Link href={`/services/${item.slug}`} prefetch={false}
+                    className="inline-flex min-h-11 items-center rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-800 hover:border-emerald-700 hover:underline">
+                    {item.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-white border border-gray-200 p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-3">
+            </ul>
+          </nav>
+          <nav aria-labelledby="guides-title" className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+            <h2 id="guides-title" className="flex items-center gap-3 text-xl font-semibold text-gray-950">
+              <BookOpen aria-hidden="true" className="size-6 shrink-0 text-emerald-700" />
               Related Vadodara Guides
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {guides.map((guide) => (
-                <Link
-                  key={guide.href}
-                  href={guide.href}
-                  prefetch={false}
-                  className="rounded-lg border border-gray-200 bg-[#f8f9f8] px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-emerald-600 hover:text-emerald-800 transition-colors"
-                >
-                  {guide.label}
-                </Link>
+            </h2>
+            <ul className="mt-3 divide-y divide-gray-200">
+              {guides.map(guide => (
+                <li key={guide.href}>
+                  <Link href={guide.href} prefetch={false} className="flex min-h-11 items-center justify-between gap-3 py-3 text-sm font-medium text-gray-800 hover:underline">
+                    {guide.label}<ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-emerald-700" />
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-5 mt-8">
-          <Link
-            href="/contact"
-            className="bg-green-700 text-white rounded-lg px-6 py-3 text-sm font-semibold hover:bg-green-800 transition-colors"
-          >
-            Request a quotation
-          </Link>
-          <Link
-            href="/support/faq"
-            className="py-3 text-sm font-semibold text-emerald-800 underline hover:text-emerald-900"
-          >
-            Read Help Center &amp; FAQs
-          </Link>
+            </ul>
+            <Link href="/support/faq" prefetch={false} className="inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800 underline underline-offset-4">Help Centre &amp; FAQs</Link>
+          </nav>
         </div>
       </div>
     </section>

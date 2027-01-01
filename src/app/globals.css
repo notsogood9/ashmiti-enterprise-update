@@ -1087,3 +1087,24 @@ html.low-spec .mobile-bottom-nav,
 html.low-spec .mobile-bottom-solutions {
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12) !important;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ash-panel { animation: ash-enter 200ms ease-out; }
+  @keyframes ash-enter {
+    from { opacity: 0; transform: translateY(14px) scale(.97); }
+  }
+}
+
+.service-band {
+  background-color: var(--band-bg);
+}
+
+html.dark .service-band {
+  background-image: linear-gradient(135deg, #0c182e 0%, #102546 55%, #091324 100%);
+  background-color: var(--band-bg);
+}
+
+/* Align the finder, page title and catalogue grids on both supply pages. */
+.catalogue-shell {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}

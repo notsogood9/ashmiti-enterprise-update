@@ -1,16 +1,16 @@
+import { guideSummaries } from "./guide-summaries";
+
 export const blogPosts = [
   {
+    ...guideSummaries["hp-cartridge-chip-warnings"],
     "id": "hp-cartridge-chip-warnings",
     "important": true,
-    "title": "HP Cartridge Chip Warnings: What to Check Before You Print",
-    "category": "Cartridges",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/slider/printer.webp",
     "excerpt": "Using compatible ink or toner cartridges? Learn how HP firmware updates and Cartridge Protection can affect printing, and when to review your settings.",
     "service": "/services/remanufactured-cartridge",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "3 min read",
     "sections": [
       {
         "heading": "Why Compatible Cartridges Trigger Alerts",
@@ -69,16 +69,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["toner-refilling-vadodara"],
     "id": "toner-refilling-vadodara",
-    "title": "Toner Refilling in Vadodara: Why Are Prints Still Faded?",
-    "category": "Cartridges",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/slider/cartridge.webp",
     "excerpt": "Faint invoices after a refill? Compare a printer test page with your document and learn when to ask for a refill, cartridge exchange or inspection.",
     "service": "/services/remanufactured-cartridge",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Start with a page the printer generates",
@@ -108,16 +106,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["toner-prices-cost-per-page"],
     "id": "toner-prices-cost-per-page",
-    "title": "Toner Prices: Which Cartridge Costs Less per Page?",
-    "category": "Buying Guides",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/printing.webp",
     "excerpt": "Compare toner prices with a worked rupee example. Factor in usable pages, exchange terms and drum costs before choosing a cartridge.",
     "service": "/services/remanufactured-cartridge",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Why the cheaper quote can cost more",
@@ -146,16 +142,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["printer-repair-charges-vadodara"],
     "id": "printer-repair-charges-vadodara",
-    "title": "Printer Repair Charges in Vadodara: How to Check a Quote",
-    "category": "Maintenance",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/preferences.webp",
     "excerpt": "Find out what affects printer repair charges in Vadodara, how to compare service quotes and what to ask before approving a replacement part.",
     "service": "/services/printer-amc",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "What does the first price cover?",
@@ -185,16 +179,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["ink-cartridges-missing-colours"],
     "id": "ink-cartridges-missing-colours",
-    "title": "New Ink Cartridges but Missing Colours? Try These Checks",
-    "category": "Cartridges",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/plan-printer.webp",
     "excerpt": "An inkjet printer can miss a colour even after you change the ink cartridges. Use a test pattern to narrow down the cause before buying another set.",
     "service": "/services/printer-it-equipment",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "When blue prints as pink",
@@ -223,17 +215,15 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["printer-service-near-me-vadodara"],
     "id": "printer-service-near-me-vadodara",
-    "title": "Printer Service Near Me in Vadodara: Repair, Refill or Rental?",
     "seoTitle": "Printer Service Near Me in Vadodara: Repair or Rental?",
-    "category": "Local Services",
     "publishedDate": "2026-12-23",
     "modifiedDate": "2026-12-23",
     "image": "/slider/printer.webp",
     "excerpt": "Looking for a printer near Alkapuri, Akota or other areas of Vadodara? Compare repair, toner refilling and rental options before arranging a visit.",
     "service": "/services/printer-it-equipment",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Start with what you need printed",
@@ -267,16 +257,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["printer-maintenance-warning-signs"],
     "id": "printer-maintenance-warning-signs",
-    "title": "5 Signs Your Office Printer Needs Professional Maintenance",
-    "category": "Maintenance",
     "publishedDate": "2024-03-15",
     "modifiedDate": "2026-12-23",
     "image": "/printer.webp",
     "excerpt": "Recognize repeat paper jams, poor output and error messages, and prepare the information a printer technician needs.",
     "service": "/services/printer-amc",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "1. Paper jams keep returning",
@@ -306,17 +294,15 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["printer-rental-vs-purchase"],
     "id": "printer-rental-vs-purchase",
-    "title": "Printer Rental or Purchase: What Should Your Business Compare?",
     "seoTitle": "Printer Rental vs Purchase: Business Cost Comparison",
-    "category": "Business Tips",
     "publishedDate": "2024-03-10",
     "modifiedDate": "2026-12-23",
     "image": "/printing.webp",
     "excerpt": "Compare printer rental and purchase in Vadodara using monthly print volume, toner costs, contract terms, consumables, and on-site support needs.",
     "service": "/services/printer-it-equipment",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Start with your printing workload",
@@ -344,16 +330,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["how-to-choose-office-printer"],
     "id": "how-to-choose-office-printer",
-    "title": "How to Choose a Printer for Your Office",
-    "category": "Guides",
     "publishedDate": "2024-03-05",
     "modifiedDate": "2026-12-23",
     "image": "/print.webp",
     "excerpt": "Shortlist the right office laser or multifunction printer in Vadodara by comparing paper size, monthly print volume, toner yield, and network setup.",
     "service": "/services/printer-it-equipment",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "List the work the printer must handle",
@@ -383,16 +367,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["reduce-office-printing-waste"],
     "id": "reduce-office-printing-waste",
-    "title": "Practical Ways to Reduce Office Printing Waste",
-    "category": "Sustainability",
     "publishedDate": "2024-02-28",
     "modifiedDate": "2026-12-23",
     "image": "/cartridge.webp",
     "excerpt": "Cut avoidable office printing waste in Vadodara with duplex defaults, print previews, and practical toner cartridge refilling and exchange habits.",
     "service": "/services/remanufactured-cartridge",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Avoid unnecessary pages",
@@ -418,16 +400,14 @@ export const blogPosts = [
     "related": []
   },
   {
+    ...guideSummaries["printer-amc-checklist"],
     "id": "printer-amc-checklist",
-    "title": "Printer AMC: Questions to Ask Before Signing",
-    "category": "Business Tips",
     "publishedDate": "2024-02-20",
     "modifiedDate": "2026-12-23",
     "image": "/preferences.webp",
     "excerpt": "Understand equipment coverage, exclusions, response terms and records before choosing an annual maintenance contract.",
     "service": "/services/printer-amc",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "Identify the equipment covered",
@@ -457,16 +437,14 @@ export const blogPosts = [
     ]
   },
   {
+    ...guideSummaries["common-printer-problems"],
     "id": "common-printer-problems",
-    "title": "10 Common Printer Problems: First Checks to Make",
-    "category": "Troubleshooting",
     "publishedDate": "2024-02-15",
     "modifiedDate": "2026-12-23",
     "image": "/printer.webp",
     "excerpt": "Troubleshoot 10 common office printer problems — paper jams, faded prints, offline errors, and cartridge alerts — before booking a Vadodara technician.",
     "service": "/services/printer-amc",
     "author": "Ashmiti Enterprise Team",
-    "readTime": "2 min read",
     "sections": [
       {
         "heading": "1–2. The printer is offline or jobs are stuck",

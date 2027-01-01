@@ -181,7 +181,7 @@ export default function ApplicationForm() {
                   {job.externalUrl && (
                     <span
                       aria-hidden="true"
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#16803c] px-4 text-sm font-semibold text-white transition-colors group-hover:bg-[#136c33]"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-(--accent) px-4 text-sm font-semibold text-white transition-colors group-hover:bg-(--accent-hover)"
                     >
                       <span>View on {job.externalLabel ?? "Job Board"}</span>
                       <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -244,13 +244,13 @@ export default function ApplicationForm() {
                 placeholder="https://drive.google.com/file/d/…" className={field}
                 aria-describedby="resume-help resume-error" aria-invalid={!!error}
                 onChange={() => setError("")} />
-              <p id="resume-error" role="alert" className="mt-1 text-red-800">{error}</p>
+              <p id="resume-error" role="alert" className="mt-1 text-blue-800">{error}</p>
             </div>
             <label className="flex items-start gap-3 font-normal leading-relaxed sm:col-span-2">
               <input type="checkbox" name="consent" value="Yes" required className="mt-1 size-4 shrink-0 accent-emerald-700" />
               I agree to share my details and résumé link with Ashmiti Enterprise through Formspree for recruitment purposes.
             </label>
-            {status === "failed" && <p role="alert" className="text-red-800 sm:col-span-2">
+            {status === "failed" && <p role="alert" className="text-blue-800 sm:col-span-2">
               We couldn’t confirm your submission. Your entries are still here. Try again or
               {" "}<a className="underline" href={business.phoneHref}>call us at {business.phone}</a> for help.
             </p>}

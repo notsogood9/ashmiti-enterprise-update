@@ -45,7 +45,7 @@ export default function BlogList({ posts }: { posts: PostSummary[] }) {
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-lg bg-[#16803c] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#136c33] transition-colors"
+            className="inline-flex items-center justify-center rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-medium text-white hover:bg-(--accent-hover) transition-colors"
           >
             Contact Help Center
           </Link>

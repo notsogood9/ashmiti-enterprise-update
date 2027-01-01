@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./CartridgeModel.module.css";
 import { isLowSpecDevice } from "@/lib/device";
 
-import CartridgeModel from "./CartridgeModel";
-import { Equipment, Maintenance } from "./OfficeModels";
+import dynamic from "next/dynamic";
+
+const CartridgeModel = dynamic(() => import("./CartridgeModel"), { ssr: false });
+const Equipment = dynamic(() => import("./OfficeModels").then(m => m.Equipment), { ssr: false });
+const Maintenance = dynamic(() => import("./OfficeModels").then(m => m.Maintenance), { ssr: false });
 
 // Marker centres in the expanded illustration's viewBox, after projection.
 const cartridge = [
@@ -64,6 +67,19 @@ export function ModelDetails({ description, kind }: { description: string; kind:
 export default function ServiceModel({ kind }: { kind: Kind }) {
   const { Illustration, parts, label, expand, collapse } = models[kind];
   const root = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "480px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const manualOverride = useRef(false);
   const [open, setOpen] = useState(false);
 
@@ -112,7 +128,7 @@ export default function ServiceModel({ kind }: { kind: Kind }) {
   return (
     <div ref={root} className={styles.model} data-open={open} data-kind={kind}>
       <svg viewBox="0 0 360 214" role="img" aria-label={open ? parts.map(p => p.name).join(", ") : label}>
-        <Illustration />
+        {(nearby || open) && <Illustration />}
         <g className={styles.markers} aria-hidden="true">
           {parts.map(({ name, x, y }, i) => (
             <g key={name} transform={`translate(${x} ${y})`}>

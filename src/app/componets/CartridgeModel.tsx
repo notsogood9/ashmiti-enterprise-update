@@ -9,16 +9,16 @@ export default function CartridgeModel() {
             <stop offset="1" stopColor="#101721"/>
           </linearGradient>
           <linearGradient id="toner-drum" x2="0" y2="1">
-            <stop stopColor="#075653"/><stop offset=".22" stopColor="#12b6a7"/>
-            <stop offset=".36" stopColor="#afffee"/><stop offset=".53" stopColor="#31d0bb"/>
-            <stop offset="1" stopColor="#00645c"/>
+            <stop stopColor="#075653"/><stop offset=".22" stopColor="var(--accent-bright)"/>
+            <stop offset=".36" stopColor="#afffee"/><stop offset=".53" stopColor="var(--accent-bright)"/>
+            <stop offset="1" stopColor="var(--accent-bright)"/>
           </linearGradient>
           <linearGradient id="toner-metal" x2="0" y2="1">
             <stop stopColor="#617085"/><stop offset=".35" stopColor="#edf3fa"/>
             <stop offset=".6" stopColor="#9caabe"/><stop offset="1" stopColor="#475569"/>
           </linearGradient>
           <radialGradient id="toner-shadow">
-            <stop stopColor="#153d35" stopOpacity=".26"/><stop offset="1" stopColor="#153d35" stopOpacity="0"/>
+            <stop stopColor="var(--accent-bright)" stopOpacity=".26"/><stop offset="1" stopColor="var(--accent-bright)" stopOpacity="0"/>
           </radialGradient>
         </defs>
         <g transform="translate(0 30) skewY(-9)">
@@ -28,7 +28,7 @@ export default function CartridgeModel() {
             <path fill="#455568" d="M279 61h17l22 16h-23z"/>
             <path fill="#303d4c" d="M295 77h23v62h-23z"/>
             <rect x="299" y="86" width="15" height="19" rx="2" fill="var(--accent)"/>
-            {[301,305,309].map(x => <rect key={x} x={x} y="90" width="3" height="10" fill="#edbd62"/>)}
+            {[301,305,309].map(x => <rect key={x} x={x} y="90" width="3" height="10" fill="#93c5fd"/>)}
             <circle cx="306" cy="122" r="7" fill="#111827" stroke="#637287"/>
             <circle cx="306" cy="122" r="3" fill="#b1bdc9"/>
           </g>
@@ -68,7 +68,7 @@ export default function CartridgeModel() {
             <path fill="#1b2735" fillRule="evenodd" d="M124 73V54h91l10 7v12z M137 72h74V61h-74z"/>
             <path fill="#526072" d="M124 54l-6-5h90l7 5z"/>
             <rect x="142" y="84" width="84" height="23" rx="2" fill="#edf2f4"/>
-            <rect x="142" y="84" width="9" height="23" fill="#059669"/>
+            <rect x="142" y="84" width="9" height="23" fill="var(--accent-bright)"/>
             <text x="157" y="98" fontSize="9" fontWeight="700" fill="#182537">TONER</text>
             <path stroke="#405068" strokeWidth="12" strokeDasharray="1 2 2 1 1 2" d="M194 95h26"/>
           </g>

@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -30,7 +28,7 @@ export default function AboutUs() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/aboutus"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-[#16803c] text-white rounded-lg text-[15px] font-medium hover:bg-[#136c33] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-(--accent) text-white rounded-lg text-[15px] font-medium hover:bg-(--accent-hover) transition-colors"
               >
                 <span>Read the full story</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -50,7 +48,7 @@ export default function AboutUs() {
                 src="/owern.webp"
                 alt="Ashmiti Enterprise toner cartridge remanufacturing and office printing team in Vadodara"
                 fill
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"

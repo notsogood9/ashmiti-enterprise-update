@@ -14,8 +14,8 @@ const services = [
     key: "rentals_sales",
     href: "/services/printer-it-equipment",
     category: "02 · Equipment",
-    title: "Office Equipment Rentals & Sales",
-    description: "Rent or buy printers, copiers, desktops and laptops for your team.",
+    title: "Computer Repair & Equipment Supply",
+    description: "Ask about PC repairs, equipment rentals or buying computers, printers and copiers.",
   },
   {
     key: "amc_support",

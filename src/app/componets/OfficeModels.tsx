@@ -24,7 +24,7 @@ function PrinterBody({ finish = "printer-shell" }: { finish?: string }) {
       <path fill="#72859c" d="M17 37l8-7h72v7z"/>
       <rect x="106" y="15" width="24" height="13" rx="2" fill="#7dd3fc"/>
       <path stroke="#0c4a6e" strokeWidth="2" d="M110 19h13m-13 4h9"/>
-      <circle cx="126" cy="36" r="3" fill="#4ade80"/>
+      <circle cx="126" cy="36" r="3" fill="var(--accent-bright)"/>
       <path stroke="#6c7d93" strokeWidth="2" d="M7 54h135v18H7z"/>
       <path stroke="#334155" strokeWidth="5" d="M54 58h41"/>
       {[0,1,2,3,4].map(i => <path key={i} d={`M154 ${27+i*4}l13-9`} stroke="#344156" strokeWidth="2"/>)}
@@ -120,7 +120,7 @@ export function Maintenance() {
           <path fill="#475569" d="M0-61h149l23-17v14l-23 17H0z"/>
           <path fill="#f8fafc" stroke="#a8b7ca" d="M0-61l23-17h149l-23 17z"/>
           <path fill="#d6deea" d="M0-61h149v10H0z"/>
-          <path fill="#8b5cf6" d="M110-58h29v4h-29z"/>
+          <path fill="#2563eb" d="M110-58h29v4h-29z"/>
         </g>
       </g>
       <g className={styles.wrench}>
@@ -134,9 +134,9 @@ export function Maintenance() {
       <g className={styles.driver}>
         <g transform="translate(305 111) rotate(-13)">
           <path fill="#64748b" d="M-4 5v-54l-3-12h14L4-49V5z"/>
-          <rect x="-13" y="-3" width="26" height="71" rx="11" fill="#6025a0"/>
-          <rect x="-8" y="6" width="10" height="53" rx="5" fill="#b27df7"/>
-          <rect x="-16" y="-4" width="32" height="9" rx="3" fill="#37235e"/>
+          <rect x="-13" y="-3" width="26" height="71" rx="11" fill="#2563eb"/>
+          <rect x="-8" y="6" width="10" height="53" rx="5" fill="#93c5fd"/>
+          <rect x="-16" y="-4" width="32" height="9" rx="3" fill="#2563eb"/>
         </g>
       </g>
     </g>

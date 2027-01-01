@@ -200,11 +200,16 @@ export default function HomeClienteleMarquee() {
 
         <div
           ref={scrollerRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Client logos"
+          onFocus={() => { isHoveredRef.current = true; }}
+          onBlur={() => { isHoveredRef.current = false; }}
           onMouseEnter={() => {
             isHoveredRef.current = true;
           }}
           onMouseLeave={() => {
-            isHoveredRef.current = false;
+            isHoveredRef.current = document.activeElement === scrollerRef.current;
           }}
           onTouchStart={() => {
             pauseUntilRef.current = performance.now() + 2000;
@@ -237,7 +242,7 @@ export default function HomeClienteleMarquee() {
                         src={client.logo}
                         alt={`${client.name} logo`}
                         fill
-                        loading="eager"
+                        loading="lazy"
                         decoding="async"
                         sizes="112px"
                         className="object-contain mix-blend-multiply pointer-events-none"

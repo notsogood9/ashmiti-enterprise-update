@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import AreaFinder from "./AreaFinder";
 import Link from "next/link";
 import EnquiryForm from "@/app/componets/EnquiryForm";
 import SocialLinks from "@/app/componets/SocialLinks";
@@ -27,14 +27,16 @@ export default function ContactPage() {
               Contact Ashmiti Enterprise
             </h1>
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-              Have questions about our services or need technical support? Reach out to our team and we&apos;ll respond as quickly as possible.
+              <Link className="underline" href="#contact-details">Call or send an enquiry</Link>, or look up your locality below.
             </p>
           </div>
         </div>
       </section>
 
+      <AreaFinder />
+
       {/* Contact Info Cards + Form & Details */}
-      <section className="py-10 sm:py-16 bg-[#f8f9f8]">
+      <section id="contact-details" className="scroll-mt-24 py-10 sm:py-16 bg-[#f8f9f8]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <h2 className="sr-only">Contact details</h2>
           {/* 3 Equal-Height Contact Cards */}
@@ -148,7 +150,7 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-2.5">
                   <a
                     href={business.ctaPhoneHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors min-h-11"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-(--accent) px-5 py-3 text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors min-h-11"
                   >
                     <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

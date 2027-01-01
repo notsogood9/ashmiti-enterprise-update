@@ -12,8 +12,7 @@ const repairServices = [
     name: "On-Site Laser Printer Inspection & Diagnostics",
     badge: "Doorstep Service",
     priceNote: "Starting from ₹350/visit (indicative, excl. GST)",
-    summary:
-      "Trained Vadodara field technician visits your office to diagnose paper jams, faded output, error codes, and connectivity drops with a clear written estimate.",
+    summary: "Get a fault diagnosis and a written repair estimate at your office.",
     points: [
       "Covers HP, Canon, Brother, Ricoh, Xerox, and Kyocera printers",
       "Transparent fault report before replacing any spare part",
@@ -26,8 +25,7 @@ const repairServices = [
     name: "Fuser Film, Pressure Roller & Smudge-Print Repair",
     badge: "Most In-Demand",
     priceNote: "Starting from ₹750 (indicative, excl. GST — model-dependent)",
-    summary:
-      "Fixes crinkled paper, un-fused smeared toner, creaking noises, and recurring exit jams caused by torn fuser sleeves or worn pressure rollers.",
+    summary: "Fix smudged toner, wrinkled pages and jams at the paper exit.",
     points: [
       "High-grade Teflon fuser films & silicone grease servicing",
       "Full fuser assembly inspection and thermal test printing",
@@ -40,8 +38,7 @@ const repairServices = [
     name: "Pickup Roller, Separation Pad & Paper-Jam Overhaul",
     badge: "Fast Turnaround",
     priceNote: "Starting from ₹450 (indicative, excl. GST — model-dependent)",
-    summary:
-      "Resolves multi-page feeding, blank paper feed failures, and tray pickup jams that slow down accounts and billing counters.",
+    summary: "Fix missed pickups, repeated jams and double feeding.",
     points: [
       "Replaces hardened rubber pickup rollers and separation pads",
       "Complete internal dust extraction and paper-path alignment",
@@ -54,8 +51,7 @@ const repairServices = [
     name: "Formatter Board, Laser Scanner & ADF Servicing",
     badge: "Workshop Precision",
     priceNote: "Quoted after diagnosis (excl. GST)",
-    summary:
-      "Component-level troubleshooting for USB/network port failures, blank prints, scanner lamp/CIS errors, and ADF skew on office MFPs.",
+    summary: "Diagnose scanner errors and USB or network connection faults.",
     points: [
       "Tested formatter boards, power supplies, and scanner assemblies",
       "Ideal for high-value HP Pro 400, Canon MF, and Brother MFPs",
@@ -74,24 +70,9 @@ export default function PrinterRepairPage() {
         badge="Doorstep Technicians · No Contract Lock-In"
         title="On-Site Printer Repair & Service in Vadodara"
         subtitle="Fast laser printer & MFP breakdown repair for HP, Canon, Brother, Ricoh, Xerox & Kyocera across Vadodara & GIDC"
-        description="Stop losing billing hours to paper jams, fuser failures, or faded prints. Ashmiti Enterprise provides doorstep printer repair and workshop servicing across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, and Halol — with inspection visits starting from ₹350 (indicative, excl. GST) and clear written spare-part estimates."
         imageSrc="/aboutImages/workshop-1600.webp"
         imageAlt="Ashmiti Enterprise printer repair workshop and technician diagnostics in Vadodara"
         imageCaption="In-house Jetalpur workshop · Transparent diagnostics & tested spares"
-        highlights={[
-          {
-            label: "Visits Starting from ₹350",
-            detail: "Indicative Vadodara inspection charge (excl. GST); spare parts are quoted clearly before replacement.",
-          },
-          {
-            label: "Multi-Brand Expertise",
-            detail: "20+ years repairing HP LaserJet, Canon imageCLASS, Brother DCP/HL, Ricoh, Xerox, and Kyocera fleets.",
-          },
-          {
-            label: "Ready Spare-Part Stock",
-            detail: "Fuser films, pickup rollers, separation pads, and scanner assemblies stocked locally in Vadodara.",
-          },
-        ]}
       />
 
       {/* In-Demand Repair Services */}
@@ -144,7 +125,7 @@ export default function PrinterRepairPage() {
                     href={whatsappHref(item.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-[#16803c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#136c33] transition-colors"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--accent-hover) transition-colors"
                   >
                     Book Repair on WhatsApp
                   </a>
@@ -162,14 +143,37 @@ export default function PrinterRepairPage() {
         contextLabel="Printer Repair Vadodara"
       />
 
-      <ServiceDetails slug="printer-repair" />
+      <section id="printer-repair" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-7">
+        <h2 className="text-xl font-semibold">Printer repair at your office</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-gray-700">For paper jams, tell us which tray feeds the paper and where it stops. For faded prints, include the cartridge code and a sample without confidential details. Ask us to confirm the visit fee for your address in Bhayli, Padra or elsewhere in Vadodara.</p>
+        <Link href="/contact#contact-details" className="mt-3 inline-block font-semibold underline">Request a printer repair estimate</Link>
+      </section>
+
+      <ServiceDetails
+        slug="printer-repair"
+        description="Stop losing billing hours to paper jams, fuser failures, or faded prints. Ashmiti Enterprise provides doorstep printer repair and workshop servicing across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Waghodia, and Halol — with inspection visits starting from ₹350 (indicative, excl. GST) and clear written spare-part estimates."
+        highlights={[
+          {
+            label: "Visits Starting from ₹350",
+            detail: "Indicative Vadodara inspection charge (excl. GST); spare parts are quoted clearly before replacement.",
+          },
+          {
+            label: "Multi-Brand Expertise",
+            detail: "20+ years repairing HP LaserJet, Canon imageCLASS, Brother DCP/HL, Ricoh, Xerox, and Kyocera fleets.",
+          },
+          {
+            label: "Ready Spare-Part Stock",
+            detail: "Fuser films, pickup rollers, separation pads, and scanner assemblies stocked locally in Vadodara.",
+          },
+        ]}
+      />
       <ServiceCTA />
     </div>
   );
 }
 
 export const metadata = pageMetadata(
-  "Printer Repair in Vadodara | On-Site Laser & MFP Service",
-  "Fast on-site laser printer repair in Vadodara for HP, Canon, Brother, Ricoh, Xerox & Kyocera. Inspection visits from ₹350 with transparent spare-part estimates.",
+  "Printer Repair in Vadodara | Laser & MFP Service",
+  "Request on-site laser printer repair for paper jams, faded prints or feed errors in Makarpura GIDC (390010) and across Vadodara. Visits from ₹350 before GST.",
   "/services/printer-repair"
 );

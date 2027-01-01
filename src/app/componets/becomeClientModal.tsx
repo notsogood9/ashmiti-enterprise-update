@@ -1,5 +1,8 @@
 "use client";
-import EnquiryDialog from "./EnquiryDialog";
+import dynamic from "next/dynamic";
+
+const EnquiryDialog = dynamic(() => import("./EnquiryDialog"), { ssr: false });
+
 type Props = {
   open: boolean;
   onClose: () => void;
@@ -20,6 +23,7 @@ export default function BecomeClientModal({
   defaultModel = '',
   isProductForm = false,
 }: Props) {
+  if (!open) return null;
   return (
     <EnquiryDialog
       open={open}

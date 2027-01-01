@@ -231,7 +231,7 @@ export default function Navbar() {
         >
           <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
             {/* Brand Logo anchored cleanly at the far-left corner */}
-            <Link
+            <Link prefetch={false}
               href="/"
               onClick={closeMenu}
               className="flex items-center shrink-0 focus-visible:rounded-md"
@@ -243,7 +243,7 @@ export default function Navbar() {
                 height={78}
                 className="h-[54px] sm:h-[62px] w-auto object-contain object-left scale-[1.06] origin-left saturate-[1.18] contrast-[1.05] transition-transform duration-200 hover:scale-[1.08]"
                 style={{ width: "auto" }}
-                priority
+                fetchPriority="low"
               />
             </Link>
 
@@ -260,7 +260,7 @@ export default function Navbar() {
                       onMouseEnter={openDesktopServices}
                       onMouseLeave={delayedCloseDesktopServices}
                     >
-                      <Link
+                      <Link prefetch={false}
                         href="/services"
                         aria-current={pathname === "/services" ? "page" : undefined}
                         className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium transition-colors duration-200 ${
@@ -312,7 +312,7 @@ export default function Navbar() {
                                 }`}
                               >
                                 <div className="min-w-0">
-                                  <Link
+                                  <Link prefetch={false}
                                     href={serviceLink}
                                     aria-current={isServiceActive ? "page" : undefined}
                                     onClick={() => setDesktopServicesOpenForPath(null)}
@@ -340,7 +340,7 @@ export default function Navbar() {
                 }
 
                 return (
-                  <Link
+                  <Link prefetch={false}
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
@@ -373,7 +373,7 @@ export default function Navbar() {
                   isDark
                     ? "bg-[#16294a] border-[#3b82f6]/60"
                     : isOverHero
-                      ? "bg-[#16803c]/35 border-[#1fa947]/70"
+                      ? "bg-(--accent)/35 border-(--accent-bright)/70"
                       : "bg-emerald-50 border-emerald-600/50"
                 }`}
               >
@@ -381,7 +381,7 @@ export default function Navbar() {
                   className={`flex h-5 w-5 items-center justify-center rounded-full shadow-xs transition-transform duration-300 ${
                     isDark
                       ? "translate-x-6 bg-[#2176d2] text-white"
-                      : "translate-x-0 bg-[#16803c] text-white"
+                      : "translate-x-0 bg-(--accent) text-white"
                   }`}
                 >
                   {isDark ? (
@@ -392,7 +392,7 @@ export default function Navbar() {
                 </span>
               </button>
 
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className={`px-3 py-2 text-[15px] font-medium transition-colors duration-200 ${
                   isOverHero
@@ -405,7 +405,7 @@ export default function Navbar() {
 
               <a
                 href={business.ctaPhoneHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#16803c] px-4 py-2.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-(--accent) px-4 py-2.5 text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Get Support</span>
@@ -424,7 +424,7 @@ export default function Navbar() {
                   isDark
                     ? "bg-[#16294a] border-[#3b82f6]/60"
                     : isOverHero
-                      ? "bg-[#16803c]/35 border-[#1fa947]/70"
+                      ? "bg-(--accent)/35 border-(--accent-bright)/70"
                       : "bg-emerald-50 border-emerald-600/50"
                 }`}
               >
@@ -432,7 +432,7 @@ export default function Navbar() {
                   className={`flex h-5 w-5 items-center justify-center rounded-full shadow-xs transition-transform duration-300 ${
                     isDark
                       ? "translate-x-6 bg-[#2176d2] text-white"
-                      : "translate-x-0 bg-[#16803c] text-white"
+                      : "translate-x-0 bg-(--accent) text-white"
                   }`}
                 >
                   {isDark ? (
@@ -505,19 +505,19 @@ export default function Navbar() {
                     className="menu-item-reveal border-b border-gray-100 last:border-b-0"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <Link
+                      <Link prefetch={false}
                         ref={isFirst ? firstMenuLinkRef : undefined}
                         href={link.href}
                         onClick={closeMenu}
                         aria-current={active ? "page" : undefined}
                         className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
-                          active ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
+                          active ? "text-(--accent-text)" : "text-gray-900 hover:text-(--accent-text)"
                         }`}
                       >
                         <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
                           {active && (
                             <span
-                              className="inline-block h-2 w-2 rounded-full bg-[#1fa947]"
+                              className="inline-block h-2 w-2 rounded-full bg-(--accent-bright)"
                               aria-hidden="true"
                             />
                           )}
@@ -525,7 +525,7 @@ export default function Navbar() {
                         </span>
                         {!("hasDropdown" in link && link.hasDropdown) && (
                           <ArrowUpRight
-                            className={`h-5 w-5 ${active ? "text-[#16803c]" : "text-gray-400"}`}
+                            className={`h-5 w-5 ${active ? "text-(--accent-text)" : "text-gray-400"}`}
                             aria-hidden="true"
                           />
                         )}
@@ -538,11 +538,11 @@ export default function Navbar() {
                           aria-controls="mobile-solutions-submenu"
                           aria-label={isMobileSolutionsOpen ? "Collapse Solutions categories" : "Expand Solutions categories"}
                           onClick={() => setIsMobileSolutionsOpen((prev) => !prev)}
-                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-(--accent-text) transition-colors cursor-pointer"
                         >
                           <ChevronDown
                             className={`h-5 w-5 transition-transform duration-300 ${
-                              isMobileSolutionsOpen ? "rotate-180 text-[#16803c]" : ""
+                              isMobileSolutionsOpen ? "rotate-180 text-(--accent-text)" : ""
                             }`}
                             aria-hidden="true"
                           />
@@ -561,14 +561,14 @@ export default function Navbar() {
                             const serviceHref = `/services/${service.id}`;
                             const serviceActive = pathname === serviceHref;
                             return (
-                              <Link
+                              <Link prefetch={false}
                                 key={service.id}
                                 href={serviceHref}
                                 onClick={closeMenu}
                                 aria-current={serviceActive ? "page" : undefined}
                                 className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
                                   serviceActive
-                                    ? "bg-emerald-50 text-[#16803c] font-medium"
+                                    ? "bg-emerald-50 text-(--accent-text) font-medium"
                                     : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                                 }`}
                               >
@@ -589,22 +589,22 @@ export default function Navbar() {
                 style={{ animationDelay: `${100 + NAV_LINKS.length * 60}ms` }}
                 className="menu-item-reveal border-b border-gray-100"
               >
-                <Link
+                <Link prefetch={false}
                   href="/support/faq"
                   onClick={closeMenu}
                   aria-current={pathname === "/support/faq" ? "page" : undefined}
                   className={`flex items-center justify-between py-3.5 transition-colors ${
-                    pathname === "/support/faq" ? "text-[#16803c]" : "text-gray-900 hover:text-[#16803c]"
+                    pathname === "/support/faq" ? "text-(--accent-text)" : "text-gray-900 hover:text-(--accent-text)"
                   }`}
                 >
                   <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
                     {pathname === "/support/faq" && (
-                      <span className="inline-block h-2 w-2 rounded-full bg-[#1fa947]" aria-hidden="true" />
+                      <span className="inline-block h-2 w-2 rounded-full bg-(--accent-bright)" aria-hidden="true" />
                     )}
                     Help Center &amp; FAQs
                   </span>
                   <ArrowUpRight
-                    className={`h-5 w-5 ${pathname === "/support/faq" ? "text-[#16803c]" : "text-gray-400"}`}
+                    className={`h-5 w-5 ${pathname === "/support/faq" ? "text-(--accent-text)" : "text-gray-400"}`}
                     aria-hidden="true"
                   />
                 </Link>
@@ -615,19 +615,19 @@ export default function Navbar() {
                 className="menu-item-reveal border-b border-gray-100 last:border-b-0"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Link
+                  <Link prefetch={false}
                     href="/support/warranty"
                     onClick={closeMenu}
                     aria-current={pathname === "/support/warranty" || pathname === "/support/returns" ? "page" : undefined}
                     className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
                       pathname === "/support/warranty" || pathname === "/support/returns"
-                        ? "text-[#16803c]"
-                        : "text-gray-900 hover:text-[#16803c]"
+                        ? "text-(--accent-text)"
+                        : "text-gray-900 hover:text-(--accent-text)"
                     }`}
                   >
                     <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
                       {(pathname === "/support/warranty" || pathname === "/support/returns") && (
-                        <span className="inline-block h-2 w-2 rounded-full bg-[#1fa947]" aria-hidden="true" />
+                        <span className="inline-block h-2 w-2 rounded-full bg-(--accent-bright)" aria-hidden="true" />
                       )}
                       Warranty &amp; Returns
                     </span>
@@ -638,11 +638,11 @@ export default function Navbar() {
                     aria-controls="mobile-warranty-returns-submenu"
                     aria-label={isMobileSupportOpen ? "Collapse Warranty and Returns links" : "Expand Warranty and Returns links"}
                     onClick={() => setIsMobileSupportOpen((prev) => !prev)}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-[#16803c] transition-colors cursor-pointer"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-(--accent-text) transition-colors cursor-pointer"
                   >
                     <ChevronDown
                       className={`h-5 w-5 transition-transform duration-300 ${
-                        isMobileSupportOpen ? "rotate-180 text-[#16803c]" : ""
+                        isMobileSupportOpen ? "rotate-180 text-(--accent-text)" : ""
                       }`}
                       aria-hidden="true"
                     />
@@ -651,26 +651,26 @@ export default function Navbar() {
                 {isMobileSupportOpen && (
                   <div id="mobile-warranty-returns-submenu" className="overlay-fade-in overflow-hidden">
                     <div className="pb-3.5 pl-4 space-y-1">
-                      <Link
+                      <Link prefetch={false}
                         href="/support/warranty"
                         onClick={closeMenu}
                         aria-current={pathname === "/support/warranty" ? "page" : undefined}
                         className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
                           pathname === "/support/warranty"
-                            ? "bg-emerald-50 text-[#16803c] font-medium"
+                            ? "bg-emerald-50 text-(--accent-text) font-medium"
                             : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                         }`}
                       >
                         <span>Warranty &amp; Support</span>
                         <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
                       </Link>
-                      <Link
+                      <Link prefetch={false}
                         href="/support/returns"
                         onClick={closeMenu}
                         aria-current={pathname === "/support/returns" ? "page" : undefined}
                         className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
                           pathname === "/support/returns"
-                            ? "bg-emerald-50 text-[#16803c] font-medium"
+                            ? "bg-emerald-50 text-(--accent-text) font-medium"
                             : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                         }`}
                       >
@@ -698,7 +698,7 @@ export default function Navbar() {
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Zap
-                    className={`h-4 w-4 shrink-0 ${isLowSpec ? "text-[#16803c]" : "text-gray-500"}`}
+                    className={`h-4 w-4 shrink-0 ${isLowSpec ? "text-(--accent-text)" : "text-gray-500"}`}
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
@@ -711,7 +711,7 @@ export default function Navbar() {
                 <span
                   className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     isLowSpec
-                      ? "bg-[#16803c] text-white"
+                      ? "bg-(--accent) text-white"
                       : "bg-gray-200 text-gray-700"
                   }`}
                 >
@@ -720,10 +720,10 @@ export default function Navbar() {
               </button>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Link
+                <Link prefetch={false}
                   href="/contact"
                   onClick={closeMenu}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#16803c] px-5 py-3.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-(--accent) px-5 py-3.5 text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors"
                 >
                   <span>Request a Quote</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -733,7 +733,7 @@ export default function Navbar() {
                   onClick={closeMenu}
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3.5 text-[15px] font-medium text-gray-900 hover:border-gray-900 transition-colors"
                 >
-                  <Phone className="h-4 w-4 text-[#16803c]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-(--accent-text)" aria-hidden="true" />
                   <span>Get Support · {business.phone}</span>
                 </a>
               </div>

@@ -141,7 +141,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
           }}
         />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="shortcut icon" href="/icon-192.png" />
         <link id="ashmiti-favicon" rel="icon" type="image/svg+xml" href="/icon-light.svg" />
@@ -163,8 +162,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
         <Navbar />
         <main id="main-content" tabIndex={-1}>{children}</main>
-        <Footer />
         <QuickInfoPopup />
+        <Footer />
       </body>
     </html>
   );

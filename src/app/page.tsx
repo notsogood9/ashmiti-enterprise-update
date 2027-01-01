@@ -6,7 +6,7 @@ export default function RootPage() {
 }
 
 export const metadata = pageMetadata(
-  "Printer Rental & Toner Refill Vadodara",
-  "Printer rental, HP/Canon toner cartridge refilling, printer AMC and IT equipment in Vadodara & GIDC. Request a quotation from Ashmiti Enterprise.",
+  "Printer Rental & Toner Refilling in Vadodara",
+  "Recycle toner cartridges in Vadodara with Ashmiti Enterprise. Ask about HP and Canon cartridge refilling, printer rental, on-site repair and AMC.",
   "/"
 );

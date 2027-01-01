@@ -1,3 +1,4 @@
+import RentalCalculator from "./RentalCalculator";
 import React from "react";
 import Link from "next/link";
 import OfferingHero from "@/app/componets/OfferingHero";
@@ -12,8 +13,7 @@ const rentalProducts = [
     name: "Compact Office Laser Printer (HP 1020 Plus / P1108 / Canon LBP2900B)",
     badge: "Billing & Admin Desks",
     priceNote: "Starting from ₹1,500/month (indicative, excl. GST)",
-    summary:
-      "Reliable A4 monochrome laser printers for reception desks, accounts teams, and small offices printing 1,500–3,000 pages per month.",
+    summary: "A4 black-and-white printing for small offices and reception desks.",
     specs: [
       "Speed: 14–18 ppm crisp monochrome output",
       "Cartridge: HP 12A / 88A or Canon 303 (optional bundled refill)",
@@ -26,8 +26,7 @@ const rentalProducts = [
     name: "All-in-One Duplex Wi-Fi MFP (Brother DCP-L2541DW / Canon MF246dn)",
     badge: "Most In-Demand",
     priceNote: "Starting from ₹2,500/month (indicative, excl. GST)",
-    summary:
-      "Print, scan, and copy with automatic duplex, ADF, and LAN/Wi-Fi sharing — ideal for 5–20 member corporate floors and GIDC offices.",
+    summary: "Print, scan and copy over Wi-Fi with automatic two-sided printing.",
     specs: [
       "Speed: 27–30 ppm with automatic two-sided printing",
       "35-sheet Auto Document Feeder (ADF) for fast invoice scanning",
@@ -40,8 +39,7 @@ const rentalProducts = [
     name: "High-Speed Network Laser MFP (HP Pro 400 M425dn / Kyocera M2040dn)",
     badge: "Heavy-Duty Workgroup",
     priceNote: "Starting from ₹3,000/month (indicative, excl. GST)",
-    summary:
-      "Built for high-volume dispatch, logistics, hospitals, and factory offices across Makarpura, Savli, Nandesari, and Halol GIDC.",
+    summary: "A shared network printer for high-volume office paperwork.",
     specs: [
       "Speed: 33–40 ppm heavy-duty network duplex engine",
       "Handles 10,000+ pages/month with high-yield cartridges",
@@ -54,8 +52,7 @@ const rentalProducts = [
     name: "A3 Departmental Photocopier (Canon iR / Ricoh MP / Kyocera TASKalfa)",
     badge: "Enterprise & GIDC",
     priceNote: "Custom monthly or pay-per-print plan (excl. GST)",
-    summary:
-      "Multi-tray A3/A4 photocopiers for engineering drawings, manufacturing compliance docs, educational institutes, and large branches.",
+    summary: "A3 copying and printing for departments that handle large documents.",
     specs: [
       "A3 & A4 print, scan-to-email, and network copy",
       "Transparent cost-per-copy (CPC) billing with GST invoice",
@@ -74,24 +71,9 @@ export default function PrinterRentalPage() {
         badge="Zero CapEx · Monthly & Pay-Per-Print Plans"
         title="Printer Rental in Vadodara"
         subtitle="Commercial laser printers, duplex MFPs & A3 copiers on flexible monthly rent across Vadodara & Gujarat GIDC"
-        description="Equip your office, factory, or project site with commercial HP, Canon, Brother, Ricoh, and Kyocera printers without heavy upfront capital expenditure. Rental plans start from ₹1,500/month (indicative, excl. GST) with optional bundled toner cartridges, preventive servicing, and doorstep support from our Vadodara engineers."
         imageSrc="/printer/HP Laserjet Pro 400 MFP.webp"
         imageAlt="Commercial HP LaserJet Pro 400 MFP available for printer rental in Vadodara"
         imageCaption="Monthly rental & per-page plans · Installed & supported locally in Vadodara"
-        highlights={[
-          {
-            label: "Starting from ₹1,500/month",
-            detail: "Indicative Vadodara market pricing (excl. GST) tailored to your printer class and monthly page volume.",
-          },
-          {
-            label: "Optional All-Inclusive Cartridges",
-            detail: "Bundle print-tested toner cartridges and preventive maintenance into one predictable GST invoice.",
-          },
-          {
-            label: "Vadodara & GIDC Coverage",
-            detail: "Fast deployment across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol & Ankleshwar.",
-          },
-        ]}
       />
 
       {/* In-Demand Rental Products */}
@@ -105,7 +87,7 @@ export default function PrinterRentalPage() {
               Popular Office Printers &amp; Copiers on Rent
             </h2>
             <p className="text-sm sm:text-base text-gray-600">
-              Compare workhorse models by monthly volume and indicative starting rental. Already own printers and only need maintenance? View our{" "}
+              Compare monthly volumes and starting rents, then <Link className="underline" href="#rental-calculator">calculate your monthly printing cost</Link>. Already own printers and only need maintenance? View our{" "}
               <Link href="/services/printer-amc" className="text-emerald-800 underline hover:text-emerald-900">
                 Printer AMC plans
               </Link>{" "}
@@ -144,7 +126,7 @@ export default function PrinterRentalPage() {
                     href={whatsappHref(item.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-[#16803c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#136c33] transition-colors"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--accent-hover) transition-colors"
                   >
                     Get Rental Quote on WhatsApp
                   </a>
@@ -155,6 +137,8 @@ export default function PrinterRentalPage() {
         </div>
       </section>
 
+      <RentalCalculator />
+
       <ModelCompatibilityAccordion
         variant="printer"
         heading="Supported Commercial Printer Models for Rental"
@@ -162,14 +146,31 @@ export default function PrinterRentalPage() {
         contextLabel="Printer Rental Vadodara"
       />
 
-      <ServiceDetails slug="printer-rental" />
+      <ServiceDetails
+        slug="printer-rental"
+        description="Equip your office, factory, or project site with commercial HP, Canon, Brother, Ricoh, and Kyocera printers without heavy upfront capital expenditure. Rental plans start from ₹1,500/month (indicative, excl. GST) with optional bundled toner cartridges, preventive servicing, and doorstep support from our Vadodara engineers."
+        highlights={[
+          {
+            label: "Starting from ₹1,500/month",
+            detail: "Indicative Vadodara market pricing (excl. GST) tailored to your printer class and monthly page volume.",
+          },
+          {
+            label: "Optional All-Inclusive Cartridges",
+            detail: "Bundle print-tested toner cartridges and preventive maintenance into one predictable GST invoice.",
+          },
+          {
+            label: "Vadodara & GIDC Coverage",
+            detail: "Fast deployment across Jetalpur, Alkapuri, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol & Ankleshwar.",
+          },
+        ]}
+      />
       <ServiceCTA />
     </div>
   );
 }
 
 export const metadata = pageMetadata(
-  "Printer Rental in Vadodara | Monthly MFP & Copier Leasing",
-  "Rent commercial HP, Canon, Brother & Kyocera laser printers and MFPs in Vadodara from ₹1,500/month. Flexible monthly & pay-per-print plans with local support.",
+  "Printer & Photocopier Rental in Vadodara",
+  "Compare laser printer and copier rentals in Vadodara from ₹1,500/month before GST. Estimate monthly costs using your included pages and extra-page rate.",
   "/services/printer-rental"
 );

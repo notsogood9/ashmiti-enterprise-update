@@ -46,37 +46,6 @@ const cartridgeSupplyCards = [
   },
 ];
 
-const printerTypes = [
-  {
-    category: "Laser Printers",
-    range: "Quality Range",
-    types: ["HP LaserJet", "Canon ImageClass", "Brother HL Series", "Samsung Xpress"],
-    price: "Starting ₹650/month",
-    features: ["Fast Printing", "Sharp Text", "Low Cost per Page", "Compact Design"]
-  },
-  {
-    category: "Laser Printers", 
-    range: "Premium Range",
-    types: ["HP Enterprise", "Canon Business", "Brother Business", "Xerox WorkCentre"],
-    price: "Starting ₹1,200/month",
-    features: ["High Speed", "Network Ready", "Large Paper Capacity", "Advanced Features"]
-  },
-  {
-    category: "Multifunction Printers",
-    range: "Quality Range", 
-    types: ["HP DeskJet MFP", "Canon PIXMA MFP", "Epson EcoTank MFP", "Brother DCP Series"],
-    price: "Starting ₹800/month",
-    features: ["Print/Scan/Copy", "Color Printing", "WiFi Connected", "Mobile Printing"]
-  },
-  {
-    category: "Multifunction Printers",
-    range: "Premium Range",
-    types: ["HP LaserJet Pro MFP", "Canon ImageClass MFP", "Brother MFC Series", "Samsung MultiXpress"],
-    price: "Starting ₹1,500/month", 
-    features: ["Professional Quality", "ADF Scanner", "Duplex Printing", "Ethernet & WiFi"]
-  }
-];
-
 const printerCatalog = [
   {
     brand: 'HP',
@@ -177,8 +146,8 @@ const printerCatalog = [
         purchasePrice: '₹15,000'
       },
       {
-        model: 'ImageClass MF246dm',
-        sku: 'MF246dm',
+        model: 'imageCLASS MF246dn',
+        sku: 'MF246dn',
         type: 'Multifunction Printer',
         image: '/printer/ImageClass MF246dm.webp',
         specs: ['24 ppm', '600x600 dpi', '250 Sheet Tray', 'WiFi/USB'],
@@ -250,43 +219,15 @@ export default function PrinterServices() {
 
   return (
     <>
-      <section className="py-10 sm:py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <p className="text-sm text-gray-600 mb-6">Catalogue prices and configurations are indicative. Confirm current price, taxes, stock, specifications and service terms in your quotation before ordering.</p>
-        {/* <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Printer & AMC Services
-          </h2>
-          <p className="text-lg text-gray-600">
-            Quality and Premium options for every business need
-          </p>
-        </div> */}
-
-
-
-
-        {/* Printer Catalog */}
-        <div className="mt-8">
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-4">
-            Printer Catalog - Rental & Purchase Options
-          </h2>
-          <p className="text-center text-gray-600 max-w-3xl mx-auto">
-            Browse our complete range of printers available for monthly rental or outright purchase. Installation, maintenance and support depend on the selected equipment and quotation.
-          </p>
-
-          <div className="mt-6 space-y-7">
+      <section className="pb-10 sm:pb-16">
+      <div className="catalogue-shell">
+        <div>
+          <div className="mt-6 space-y-8">
             {printerCatalog.map((category) => (
               <div key={category.brand}>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900">
-                    {category.brand} Printer Range
-                  </h3>
-                  <span className="text-sm text-gray-500">
-                    All printers are serviced and tested before deployment. Rental includes free maintenance.
-                  </span>
-                </div>
+                <h2 className="mb-3 text-xl text-gray-900">{category.brand} Printers</h2>
 
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
                   {category.items.map((item) => {
                     const productName = `${category.brand} ${item.model}`;
                     const prefilledModel = item.sku && item.sku !== item.model ? `${productName} (${item.sku})` : productName;
@@ -325,6 +266,9 @@ export default function PrinterServices() {
                           </p>
                         </div>
 
+                        <p className="text-[11px] leading-4 text-gray-600 sm:hidden">
+                          {item.specs[0]}<br />{item.specs[item.specs.length - 1]}
+                        </p>
                         <div className="hidden sm:block">
                           <div className="text-xs font-semibold text-gray-500 uppercase mb-1">Category</div>
                           <p className="text-sm text-gray-700">{item.type}</p>
@@ -356,7 +300,7 @@ export default function PrinterServices() {
                           <button
                             type="button"
                             onClick={() => openProductModal({ title: `${productName} — Rental Enquiry`, productName, printerModel: prefilledModel, service: 'Printer Rental' })}
-                            aria-label={`Rent ${productName}`}
+                            aria-label={`Rent Now: ${productName}`}
                             className="bg-green-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-green-700 transition-colors flex items-center justify-center cursor-pointer"
                           >
                             Rent Now
@@ -364,7 +308,7 @@ export default function PrinterServices() {
                           <button
                             type="button"
                             onClick={() => openProductModal({ title: `${productName} — Purchase Enquiry`, productName, printerModel: prefilledModel, service: 'Product Enquiry' })}
-                            aria-label={`Buy ${productName}`}
+                            aria-label={`Buy Now: ${productName}`}
                             className="flex items-center justify-center bg-blue-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[11px] sm:text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer"
                           >
                             Buy Now
@@ -379,6 +323,8 @@ export default function PrinterServices() {
             ))}
           </div>
         </div>
+
+        <p className="mt-6 text-sm text-gray-600">Prices and configurations are indicative. Confirm stock, taxes, installation and maintenance terms in your quotation.</p>
 
         {/* Cartridge Section */}
         <div className="mt-8">
@@ -413,7 +359,7 @@ export default function PrinterServices() {
                   <button
                     type="button"
                     onClick={() => openProductModal({ title: `${supply.title} Enquiry`, productName: supply.productName, printerModel: supply.printerModel, service: 'Product Enquiry' })}
-                    aria-label={`Buy ${supply.title}`}
+                    aria-label={`Buy Now: ${supply.title}`}
                     className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors w-full inline-block text-center"
                   >
                     Buy Now
@@ -464,8 +410,8 @@ export default function PrinterServices() {
               </div>
             </div>
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                 </svg>
               </div>
@@ -519,73 +465,6 @@ export default function PrinterServices() {
           </div>
         </div>
 
-        {/* Printer Types - Moved to End */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {printerTypes.map((item, index) => (
-            <div 
-              key={index}
-              className={`border-2 rounded-xl p-6 ${
-                item.range === "Premium Range" 
-                  ? "border-green-500 bg-green-50" 
-                  : "border-gray-200 bg-white"
-              }`}
-            >
-              {/* Header */}
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900">{item.category} — {item.range}</h3>
-                  <span className={`inline-block mt-2 px-3 py-1 rounded-full text-sm font-medium ${
-                    item.range === "Premium Range"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-200 text-gray-700"
-                  }`}>
-                    {item.range}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-green-600">{item.price}</div>
-                </div>
-              </div>
-
-              {/* Types */}
-              <div className="mb-4">
-                <div className="text-sm font-medium text-gray-700 mb-2">Available Types:</div>
-                <div className="flex flex-wrap gap-2">
-                  {item.types.map((type, idx) => (
-                    <span key={idx} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">
-                      {type}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Features */}
-              <div>
-                <div className="text-sm font-medium text-gray-700 mb-2">Features:</div>
-                <ul className="space-y-1">
-                  {item.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-gray-600">
-                      <svg className="w-4 h-4 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* CTA */}
-              <button
-                type="button"
-                onClick={() => openProductModal({ title: `${item.category} Quote`, productName: `${item.category} (${item.range})`, printerModel: item.types.join(', '), service: 'Product Enquiry' })}
-                suppressHydrationWarning
-                className="mt-6 w-full bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700 transition-colors"
-              >
-                Get Quote
-              </button>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
 

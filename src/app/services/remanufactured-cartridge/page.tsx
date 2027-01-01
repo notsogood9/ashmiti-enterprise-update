@@ -1,41 +1,25 @@
+import CartridgeFinder from "@/app/componets/CartridgeFinder";
 import ServiceDetails from "@/app/componets/ServiceDetails";
 import ModelCompatibilityAccordion from "@/app/componets/ModelCompatibilityAccordion";
 import { pageMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
-import OfferingHero from "@/app/componets/OfferingHero";
 import CartridgeServices from "@/app/componets/cartridgeServices";
 import ServiceCTA from "@/app/componets/serviceCTA";
 
 export default function AshmitiRemanufacturedCartridge() {
   return (
     <div className="overflow-x-hidden">
-      <OfferingHero
-        breadcrumbLabel="Toner Cartridge Refilling & Remanufacturing"
-        badge="Vadodara In-House Facility · Bulk & Corporate Supply"
-        title="Toner Cartridge Refilling & Remanufacturing in Vadodara"
-        subtitle="Compatible & remanufactured laser toner cartridges rebuilt and print-tested in our Vadodara (Baroda) facility"
-        description="Ashmiti Enterprise provides toner cartridge refilling, compatible and remanufactured laser cartridges, empty cartridge exchange, and bulk corporate cartridge procurement across Vadodara, GIDC estates, and Gujarat. Every HP 12A, 88A, 78A, 05A, Canon 337, Brother TN-2365, and Samsung unit is stripped, fitted with fresh OPC drums, wiper blades, and calibrated toner, and test-printed to lower your cost per page for high-volume office and industrial printing."
-        imageSrc="/cartdige/HP 12A.webp"
-        imageAlt="Toner cartridge refilling and remanufacturing in Vadodara by Ashmiti Enterprise"
-        imageCaption="Print-tested before dispatch · Lower cost per page for office & GIDC fleets"
-        highlights={[
-          {
-            label: "Full Component Remanufacturing",
-            detail: "Worn OPC drums, wiper blades, PCRs, and seals are replaced rather than simply topped up for consistent dark output.",
-          },
-          {
-            label: "Corporate & Bulk Procurement",
-            detail: "Scheduled monthly replenishment, GST invoicing, and multi-model compatibility checks for Vadodara offices and GIDC plants.",
-          },
-          {
-            label: "Empty Cartridge Exchange",
-            detail: "Trade empty shells against print-tested compatible or remanufactured cartridges to reduce per-page print costs and e-waste.",
-          },
-        ]}
-      />
-
-      {/* Detailed Cartridge Catalog */}
+      <div className="catalogue-shell pt-20 sm:pt-24">
+        <CartridgeFinder defaultMode="printer" />
+        <div className="mt-6">
+          <h1>Toner Cartridges & Refilling in Vadodara</h1>
+          <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">
+            Find toner by printer model.<br />
+            Compare refills and replacements.
+          </p>
+        </div>
+      </div>
       <CartridgeServices />
 
       {/* Brand & Model Compatibility Table (Zero-JS SSR) */}
@@ -60,7 +44,7 @@ export default function AshmitiRemanufacturedCartridge() {
             </div>
             <Link
               href="/services/bulk-toner-supplier"
-              className="shrink-0 inline-flex items-center px-5 py-2.5 rounded-lg bg-[#16803c] text-white text-sm font-semibold hover:bg-[#136c33] transition-colors"
+              className="shrink-0 inline-flex items-center px-5 py-2.5 rounded-lg bg-(--accent) text-white text-sm font-semibold hover:bg-(--accent-hover) transition-colors"
             >
               View Bulk Toner Supply
             </Link>
@@ -68,7 +52,30 @@ export default function AshmitiRemanufacturedCartridge() {
         </div>
       </section>
 
-      <ServiceDetails slug="remanufactured-cartridge" />
+      <section id="toner-refilling" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-7">
+        <h2 className="text-xl font-semibold">Toner refilling or cartridge exchange?</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-gray-700">A faded page can indicate low toner. Repeating marks may point to a worn drum. Share the printer model, cartridge code and a sample print so we can advise on refilling or exchange. Include your PIN code to check collection options in Gorwa, Harni or Ranoli.</p>
+        <Link href="/contact#contact-details" className="mt-3 inline-block font-semibold underline">Check your cartridge model</Link>
+      </section>
+
+      <ServiceDetails
+        slug="remanufactured-cartridge"
+        description="Ashmiti Enterprise provides toner cartridge refilling, compatible and remanufactured laser cartridges, empty cartridge exchange, and bulk corporate cartridge procurement across Vadodara, GIDC estates, and Gujarat. Every HP 12A, 88A, 78A, 05A, Canon 337, Brother TN-2365, and Samsung unit is stripped, fitted with fresh OPC drums, wiper blades, and calibrated toner, and test-printed to lower your cost per page for high-volume office and industrial printing."
+        highlights={[
+          {
+            label: "Full Component Remanufacturing",
+            detail: "Worn OPC drums, wiper blades, PCRs, and seals are replaced rather than simply topped up for consistent dark output.",
+          },
+          {
+            label: "Corporate & Bulk Procurement",
+            detail: "Scheduled monthly replenishment, GST invoicing, and multi-model compatibility checks for Vadodara offices and GIDC plants.",
+          },
+          {
+            label: "Empty Cartridge Exchange",
+            detail: "Trade empty shells against print-tested compatible or remanufactured cartridges to reduce per-page print costs and e-waste.",
+          },
+        ]}
+      />
       <ServiceCTA />
     </div>
   );
@@ -76,6 +83,6 @@ export default function AshmitiRemanufacturedCartridge() {
 
 export const metadata = pageMetadata(
   "Toner Cartridge Refilling in Vadodara",
-  "Toner cartridge refilling, compatible & remanufactured cartridges, cartridge exchange and bulk corporate supply for HP, Canon & Brother in Vadodara.",
+  "HP 12A and 88A toner refilling, Canon 337 cartridge exchange and compatible laser cartridges for offices in Gorwa (390016) and across Vadodara.",
   "/services/remanufactured-cartridge"
 );

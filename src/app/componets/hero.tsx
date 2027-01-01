@@ -178,7 +178,7 @@ export default function Hero() {
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 pt-20 pb-7 sm:pt-28 sm:pb-16">
         <div className="max-w-2xl text-left">
           <h1 className="font-heading font-normal text-[#f4f3ee] mb-2 sm:mb-3">
-            Printer Rental, Toner Cartridge Refilling &amp; IT Services in Vadodara
+            Printer Rental, Toner Cartridge Recycling &amp; IT Services in Vadodara
           </h1>
 
           <div key={activeSlide.id}>

@@ -98,7 +98,7 @@ const CARTRIDGE_BRANDS: BrandGroup[] = [
         indicativePrice: "Refill from ₹400 · Compatible from ₹650",
       },
       {
-        code: "Brother TN-2609 / TN-B021",
+        code: "Brother TN-2570 / TN-B021",
         models: "HL-L2440DW, DCP-L2640DW, HL-B2000D, DCP-B7500D, DCP-B7535DW",
         yieldOrSpec: "~2,600–3,000 pages",
         indicativePrice: "Starting from ₹650",
@@ -217,13 +217,13 @@ const PRINTER_BRANDS: BrandGroup[] = [
       {
         code: "Brother HL-L2321D / HL-L2440DW",
         models: "High-speed auto-duplex laser printer (30–34 ppm)",
-        yieldOrSpec: "Toner: TN-2365 / TN-2609 · Accounts & dispatch",
+        yieldOrSpec: "Toner: TN-2365 / TN-2570 · Accounts & dispatch",
         indicativePrice: "Rental from ₹1,600/mo · Repair visit from ₹350",
       },
       {
         code: "Brother DCP-L2520D / DCP-L2541DW / DCP-L2640DW",
         models: "Auto-duplex Print/Scan/Copy MFP with ADF & network",
-        yieldOrSpec: "Toner: TN-2365 / TN-2609 · Multi-user offices",
+        yieldOrSpec: "Toner: TN-2365 / TN-2570 · Multi-user offices",
         indicativePrice: "Rental from ₹2,500/mo · Repair visit from ₹400",
       },
     ],
@@ -376,7 +376,7 @@ export default function ModelCompatibilityAccordion({
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center rounded-md bg-[#16803c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#136c33] transition-colors"
+                            className="inline-flex items-center rounded-md bg-(--accent) px-3 py-1.5 text-xs font-semibold text-white hover:bg-(--accent-hover) transition-colors"
                           >
                             Get Quote
                           </a>

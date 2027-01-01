@@ -93,7 +93,7 @@ const titles = [...pages.values()].map((html) => html.match(/<title>(.*?)<\/titl
 assert.equal(new Set(titles).size, urls.length, 'Duplicate <title> tags detected across pages');
 
 assert.ok(
-  pages.get('/').includes('Printer Rental, Toner Cartridge Refilling &amp; IT Services in Vadodara'),
+  pages.get('/').match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1] === 'Rent Printers, Recycle Toner Cartridges &amp; Get IT Support in Vadodara',
   'Homepage primary H1 missing in SSR HTML'
 );
 

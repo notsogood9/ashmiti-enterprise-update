@@ -1,4 +1,13 @@
 // Central source of public business information. Confirm any changes with the owner.
+// Representative PINs for service enquiries, not additional business locations.
+export const localServiceAreas = [
+  { name: "Jetalpur", pin: "390007" },
+  { name: "Alkapuri", pin: "390007" },
+  { name: "Sayajigunj", pin: "390020" },
+  { name: "Gorwa", pin: "390016" },
+  { name: "Makarpura GIDC", pin: "390010" },
+];
+
 export const business = {
   name: "Ashmiti Enterprise",
   googlePlaceId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID?.trim() || "ChIJray95kjJXzkR7anqsdFpZak",
@@ -23,13 +32,9 @@ export const business = {
   geo: { latitude: 22.3094, longitude: 73.1753 },
   hoursNote: "Mon–Sat: 10:00 AM – 6:00 PM. Sunday: Closed (holiday).",
   vadodaraAreas: [
-    "Jetalpur",
-    "Alkapuri",
-    "Sayajigunj",
-    "Makarpura GIDC",
+    ...localServiceAreas.map(({ name }) => name),
     "Savli GIDC",
     "Nandesari GIDC",
-    "Gorwa",
     "Gotri",
     "Waghodia",
     "Halol",

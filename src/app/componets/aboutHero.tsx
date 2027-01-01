@@ -36,7 +36,7 @@ export default function AboutHero() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-lg bg-[#16803c] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors min-h-11"
+                className="inline-flex items-center justify-center rounded-lg bg-(--accent) px-5 py-3 text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors min-h-11"
               >
                 Contact Us
               </Link>

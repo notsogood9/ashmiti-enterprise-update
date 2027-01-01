@@ -10,17 +10,17 @@ export default function ServiceHeroCTA() {
 
   return (
     <>
-      <div className="mt-6 flex flex-col sm:flex-row gap-3">
+      <div className="mt-5 flex flex-wrap gap-3">
         <button
           onClick={() => { setDefaultType('Product Enquiry'); setModalOpen(true); }}
-          className="inline-flex items-center justify-center px-6 py-3 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 transition"
+          className="inline-flex items-center justify-center px-4 sm:px-6 py-3 bg-emerald-800 text-white rounded-lg font-semibold hover:bg-green-700 transition"
         >
           Get a Quote
         </button>
 
         <a
           href={business.ctaPhoneHref}
-          className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-800 rounded-lg font-semibold hover:border-gray-400 transition"
+          className="inline-flex items-center justify-center px-4 sm:px-6 py-3 border border-gray-300 text-gray-800 rounded-lg font-semibold hover:border-gray-400 transition"
         >
           Call Now
         </a>

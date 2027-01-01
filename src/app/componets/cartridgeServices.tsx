@@ -1,5 +1,6 @@
 "use client";
 
+import { cartridgeCatalog } from '@/lib/cartridges';
 import ProductImage from './ProductImage';
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -15,15 +16,15 @@ const createProductName = (brand: string, models: string[], code: string) => {
 
 const cartridgeTypes = [
   {
-    category: "Laser Toner Cartridges",
+    category: "Toner Cartridges",
     range: "Quality Range",
     types: ["HP LaserJet", "Canon ImageClass", "Brother HL Series", "Samsung Xpress"],
     price: "Starting ₹900",
     features: ["Compatible", "Good Print Quality", "Standard Yield"]
   },
   {
-    category: "Laser Toner Cartridges",
-    range: "Premium Range",
+    category: "Toner Cartridges",
+    range: "Compatible Range",
     types: ["HP Original", "Canon Genuine", "Brother Original", "Xerox OEM"],
     price: "Starting ₹2,600",
     features: ["Original OEM", "Best Print Quality", "High Yield", "Confirm Warranty Terms"]
@@ -37,314 +38,10 @@ const cartridgeTypes = [
   },
   {
     category: "Inkjet Cartridges",
-    range: "Premium Range",
+    range: "Genuine Range",
     types: ["HP Original", "Canon Genuine", "Epson Original", "Brother Genuine"],
     price: "Starting ₹700",
     features: ["Original OEM", "Vibrant Colors", "More Pages", "Smudge-Free"]
-  }
-];
-
-type Cartridge = {code: string; sku: string; type: string; image?: string; models: string[]; availability?: 'in-stock' | 'out-of-stock' | 'unknown'};
-const cartridgeCatalog: {brand: string; items: Cartridge[]}[] = [
-  {
-    brand: 'HP',
-    items: [
-      {
-        code: '12A',
-        sku: 'Q2612A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/HP 12A.webp',
-        models: ['LaserJet 1010', 'LaserJet 1012', 'LaserJet 1015', 'LaserJet 1020', 'LaserJet 1022', 'LaserJet 3050', 'LaserJet 3052', 'LaserJet 3055', 'M1005 MFP']
-      },
-      {
-        code: '88A',
-        sku: 'CE288A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/88A.webp',
-        models: ['LaserJet Pro P1007', 'LaserJet Pro P1008', 'LaserJet Pro M1213', 'LaserJet Pro M1216', 'LaserJet Pro M1218', 'LaserJet Pro M1136 MFP']
-      },
-      {
-        code: '337A',
-        sku: 'CF337A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/337A.webp',
-        models: ['LaserJet Enterprise M506', 'LaserJet Enterprise M527']
-      },
-      {
-        code: '328A',
-        sku: 'CE328A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['LaserJet Pro P1606dn', 'LaserJet Pro M1536dnf']
-      },
-      {
-        code: '28A',
-        sku: 'CF228A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['LaserJet Pro M402', 'LaserJet Pro M426']
-      },
-      {
-        code: '137A',
-        sku: 'W1370A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['LaserJet M110', 'LaserJet M111', 'LaserJet M140']
-      },
-      {
-        code: '77A',
-        sku: 'CF277A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/77A.webp',
-        models: ['LaserJet Pro M404', 'LaserJet Pro M428']
-      },
-      {
-        code: '152A',
-        sku: 'W1520A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['LaserJet Pro 4003', 'LaserJet Pro MFP 4103']
-      },
-      {
-        code: '05A',
-        sku: 'CE505A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/05A-1.webp',
-        models: ['LaserJet P2035', 'LaserJet P2055']
-      },
-      {
-        code: '05A-2',
-        sku: 'CE505A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/05A-2.webp',
-        models: ['LaserJet P2035', 'LaserJet P2055']
-      },
-      {
-        code: '80A',
-        sku: 'CF280A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/80A.webp',
-        models: ['LaserJet Pro 400 M401', 'LaserJet Pro 400 M425']
-      },
-      {
-        code: '49A',
-        sku: 'Q5949A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/49A.webp',
-        models: ['LaserJet 1160', 'LaserJet 1320', 'LaserJet 3390', 'LaserJet 3392']
-      },
-      {
-        code: '53A',
-        sku: 'Q7553A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/53A.webp',
-        models: ['LaserJet P2014', 'LaserJet P2015', 'LaserJet M2727 MFP']
-      },
-      {
-        code: '78A',
-        sku: 'CE278A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/78A.webp',
-        models: ['LaserJet Pro P1566', 'LaserJet Pro P1606dn', 'LaserJet Pro M1536dnf']
-      },
-      {
-        code: '166A',
-        sku: 'W1660A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['LaserJet 1000 series', 'LaserJet 1200 series']
-      },
-      {
-        code: '83A',
-        sku: 'CF283A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/83A.webp',
-        models: ['LaserJet Pro M125', 'LaserJet Pro M127', 'LaserJet Pro M128']
-      },
-      {
-        code: '87A',
-        sku: 'CF287A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/87A-1.webp',
-        models: ['LaserJet Enterprise M506', 'LaserJet Enterprise M527']
-      },
-      {
-        code: '87A-2',
-        sku: 'CF287A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/87A-2.webp',
-        models: ['LaserJet Enterprise M506', 'LaserJet Enterprise M527']
-      },
-      {
-        code: '401A',
-        sku: 'CF400A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/401A.webp',
-        models: ['Color LaserJet Pro M252', 'Color LaserJet Pro M277']
-      },
-      {
-        code: '402A',
-        sku: 'CF401A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/401A.webp',
-        models: ['Color LaserJet Pro M252', 'Color LaserJet Pro M277']
-      },
-      {
-        code: '403A',
-        sku: 'CF403A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/401A.webp',
-        models: ['Color LaserJet Pro M252', 'Color LaserJet Pro M277']
-      },
-      {
-        code: '404A',
-        sku: 'CF404A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/401A.webp',
-        models: ['Color LaserJet Pro M252', 'Color LaserJet Pro M277']
-      },
-      {
-        code: '501A',
-        sku: 'Q6470A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['Color LaserJet 3600', 'Color LaserJet 3800', 'Color LaserJet CP3505']
-      },
-      {
-        code: '502A',
-        sku: 'Q6471A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['Color LaserJet 3600', 'Color LaserJet 3800', 'Color LaserJet CP3505']
-      },
-      {
-        code: '503A',
-        sku: 'Q6473A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['Color LaserJet 3600', 'Color LaserJet 3800', 'Color LaserJet CP3505']
-      },
-      {
-        code: '504A',
-        sku: 'Q6472A',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['Color LaserJet 3600', 'Color LaserJet 3800', 'Color LaserJet CP3505']
-      },
-      {
-        code: '30A',
-        sku: 'CF230A',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/30A.webp',
-        models: ['LaserJet Pro M203', 'LaserJet Pro M227']
-      },
-      {
-        code: '31A',
-        sku: 'CF231A',
-        type: 'Drum Unit',
-        image: '/cartdige/31A.avif',
-        models: ['LaserJet Pro M203', 'LaserJet Pro M227']
-      }
-    ]
-  },
-  {
-    brand: 'Canon',
-    items: [
-      {
-        code: '925',
-        sku: 'Cartridge 925',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/925-1.webp',
-        models: ['LBP 6000', 'LBP 6020', 'LBP 6030']
-      },
-      {
-        code: '925-2',
-        sku: 'Cartridge 925',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/925-2.webp',
-        models: ['LBP 6000', 'LBP 6020', 'LBP 6030']
-      },
-      {
-        code: '072',
-        sku: '072',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['imageCLASS MF272dw', 'imageCLASS MF274dw']
-      },
-      {
-        code: '071',
-        sku: '071',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/71.webp',
-        models: ['imageCLASS MF270', 'imageCLASS MF271', 'imageCLASS MF272 series']
-      }
-    ]
-  },
-  {
-    brand: 'Brother',
-    items: [
-      {
-        code: '2365',
-        sku: 'TN-2365',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/2365.webp',
-        models: ['DCP-L2520D', 'DCP-L2541DW', 'HL-L2321D']
-      },
-      {
-        code: '420',
-        sku: 'TN-420',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['HL-2130', 'DCP-7055', 'MFC-7360']
-      },
-      {
-        code: '021',
-        sku: 'TN-2021',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['HL-2130', 'HL-2240', 'DCP-7055']
-      },
-      {
-        code: '2570',
-        sku: 'TN-2570',
-        type: 'Compatible Cartridge',
-        image: undefined,
-        models: ['DCP-L2640DW', 'HL-L2440DW']
-      }
-    ]
-  },
-  {
-    brand: 'Samsung',
-    items: [
-      {
-        code: '101',
-        sku: 'MLT-D101S',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/101.webp',
-        models: ['ML-2161', 'SCX-3401', 'M2070']
-      },
-      {
-        code: '111',
-        sku: 'MLT-D111S',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/205S.webp',
-        models: ['Xpress M2020', 'Xpress M2070 series']
-      },
-      {
-        code: '205',
-        sku: 'MLT-D205S',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/205.webp',
-        models: ['ML-3310', 'ML-3710', 'SCX-4833', 'SCX-5637']
-      },
-      {
-        code: '203',
-        sku: 'MLT-D203S',
-        type: 'Compatible Cartridge',
-        image: '/cartdige/205S.webp',
-        models: ['ProXpress M3320', 'ProXpress M3370', 'ProXpress M3820', 'ProXpress M3870']
-      }
-    ]
   }
 ];
 
@@ -358,32 +55,17 @@ export default function CartridgeServices() {
   };
 
   return (
-    <section className="py-10 sm:py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        {/* Cartridge Catalog */}
+    <section className="pb-10 sm:pb-16">
+      <div className="catalogue-shell">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-4">
-            Compatible Cartridges
-          </h2>
-          <p className="text-center text-gray-600 max-w-3xl mx-auto">
-            Browse our most popular compatible cartridges with ready-to-ship inventory for HP, Canon, Brother, and Samsung printers.
-          </p>
-
-          <div className="mt-6 space-y-7">
+          <div className="mt-6 space-y-8">
             {cartridgeCatalog.map((category) => (
               <div key={category.brand}>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
-                  <h3 className="text-xl font-semibold text-gray-900">
-                    {category.brand} Range
-                  </h3>
-                  <span className="text-sm text-gray-500">
-                    Confirm the cartridge code, compatible printer models and expected yield before ordering.
-                  </span>
-                </div>
+                <h2 className="mb-3 text-xl text-gray-900">{category.brand} Cartridges</h2>
 
                 <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   {category.items.map((item) => {
-                    const productName = createProductName(category.brand, item.models, item.code);
+                    const productName = item.type === 'Drum Unit' ? category.brand + ' ' + item.code + ' Drum Unit' : createProductName(category.brand, item.models, item.code);
                     const compatibleModels = item.models.map(model => `${category.brand} ${model}`).join(', ');
                     const prefilledModel = `${compatibleModels} (${category.brand} ${item.code} / ${item.sku})`.slice(0, 250);
                     const selection: ProductSelection = {
@@ -401,7 +83,7 @@ export default function CartridgeServices() {
                           aria-label={`Enquire about ${productName}`}
                           className="w-full text-left cursor-pointer rounded-lg sm:rounded-xl"
                         >
-                          <ProductImage compact src={item.image} availability={item.availability} alt={`${category.brand} ${item.code} compatible cartridge`} />
+                          <ProductImage compact src={item.image} availability={item.availability} alt={productName} />
                         </button>
 
                         <div className="mt-2 sm:mt-3 space-y-1 sm:space-y-2 flex-1 flex flex-col min-w-0">
@@ -442,7 +124,7 @@ export default function CartridgeServices() {
                           <div className="pt-2 sm:pt-4 border-t border-gray-100 mt-auto">
                             <div className="flex flex-col sm:flex-row gap-1 sm:gap-2">
                                 <button type="button" onClick={() => openProductModal(selection)} className="flex-1 bg-blue-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer">
-                                  Buy Now
+                                  Get quote
                                 </button>
                                 <a href={business.ctaPhoneHref} className="flex-1 bg-green-600 text-white py-1.5 sm:py-2 px-1 rounded-md sm:rounded-lg text-[10px] sm:text-sm font-medium hover:bg-green-700 transition-colors text-center flex items-center justify-center">
                                   Call
@@ -486,8 +168,8 @@ export default function CartridgeServices() {
               </div>
             </div>
             <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
               </div>
@@ -505,7 +187,7 @@ export default function CartridgeServices() {
             <div 
               key={index}
               className={`border-2 rounded-xl p-6 ${
-                item.range === "Premium Range" 
+                item.range === "Compatible Range"
                   ? "border-green-500 bg-green-50" 
                   : "border-gray-200 bg-white"
               }`}
@@ -515,9 +197,9 @@ export default function CartridgeServices() {
                 <div>
                   <h3 className="text-xl font-bold text-gray-900">{item.category} — {item.range}</h3>
                   <span className={`inline-block mt-2 px-3 py-1 rounded-full text-sm font-medium ${
-                    item.range === "Premium Range"
+                item.range === "Compatible Range"
                       ? "bg-green-600 text-white"
-                      : "bg-gray-200 text-gray-700"
+                      : "bg-gray-200 text-[#263548]"
                   }`}>
                     {item.range}
                   </span>

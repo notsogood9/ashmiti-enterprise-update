@@ -11,8 +11,7 @@ const laptopRentalPlans = [
     name: "Business Core i5 Laptops (Dell Latitude / Lenovo ThinkPad / HP ProBook)",
     badge: "Most In-Demand",
     priceNote: "Starting from ₹2,500/month (indicative, excl. GST)",
-    summary:
-      "Commercial-grade laptops ideal for office staff, accounting/Tally, CRM, sales teams, and remote employees across Vadodara & Gujarat.",
+    summary: "Business laptops for Tally, email and everyday office work.",
     specs: [
       "Intel Core i5 (8th–11th Gen), 8 GB / 16 GB RAM, 256 GB / 512 GB SSD",
       "14-inch Full HD anti-glare display, tested battery & original charger",
@@ -25,8 +24,7 @@ const laptopRentalPlans = [
     name: "High-Performance Core i7 / Workstation Laptops",
     badge: "Engineering & Dev",
     priceNote: "Starting from ₹3,500/month (indicative, excl. GST)",
-    summary:
-      "Higher-spec business laptops for software developers, AutoCAD/engineering teams, analytics, and project consultants in GIDC hubs.",
+    summary: "Higher-spec laptops for development, analytics and design work.",
     specs: [
       "Intel Core i7, 16 GB / 32 GB RAM, 512 GB NVMe SSD",
       "HP EliteBook, Dell Latitude/Precision, or Lenovo ThinkPad series",
@@ -39,8 +37,7 @@ const laptopRentalPlans = [
     name: "Corporate Desktop PC + Monitor Bundles",
     badge: "Office & Call Centres",
     priceNote: "Starting from ₹1,500/month (indicative, excl. GST)",
-    summary:
-      "Complete commercial desktop tower, LED monitor, keyboard, and mouse setups for billing floors, back-office operations, and BPO desks.",
+    summary: "A complete desktop setup for billing and back-office teams.",
     specs: [
       "HP, Dell, or Lenovo commercial SFF/tower chassis with SSD",
       "19-inch to 22-inch LED monitors included",
@@ -53,8 +50,7 @@ const laptopRentalPlans = [
     name: "Short-Term Training, Audit & Event Batches (5–50+ Units)",
     badge: "Bulk & Short-Term",
     priceNote: "Custom weekly / monthly batch pricing (excl. GST)",
-    summary:
-      "Matched batches of laptops deployed for corporate training workshops, campus exams, seasonal audits, and temporary project offices.",
+    summary: "Matching laptops for training, exams and temporary projects.",
     specs: [
       "Matched hardware batch delivered & tested across Vadodara & Gujarat",
       "Optional backup units included on bulk orders",
@@ -100,24 +96,9 @@ export default function LaptopRentalPage() {
         badge="Corporate IT Rentals · Bulk & Monthly Plans"
         title="Corporate Laptop & Desktop Rental in Vadodara"
         subtitle="Business-grade Dell Latitude, Lenovo ThinkPad & HP ProBook rentals for offices, training batches & GIDC teams"
-        description="Scale your workforce without locking up capital in rapidly depreciating hardware. Ashmiti Enterprise supplies tested business laptops and desktop PC bundles on monthly or project-term rent across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, Ankleshwar, and Bharuch — starting from ₹2,500/month for corporate Core i5 laptops and ₹1,500/month for desktop PCs (indicative, excl. GST) with GST invoicing and local replacement support."
         imageSrc="/plan-laptop.webp"
         imageAlt="Business laptop available for corporate rental in Vadodara by Ashmiti Enterprise"
         imageCaption="Tested commercial series · RAM/SSD configured · Local Vadodara support"
-        highlights={[
-          {
-            label: "Starting from ₹2,500/month",
-            detail: "Indicative Vadodara market pricing (excl. GST) for commercial Core i5 laptops with SSD.",
-          },
-          {
-            label: "Bulk & Short-Term Ready",
-            detail: "Deploy 1 to 50+ matched systems for new hires, audits, training batches, or project offices.",
-          },
-          {
-            label: "Quick Local Replacement",
-            detail: "Direct hardware support from our Jetalpur, Vadodara technical desk to keep teams productive.",
-          },
-        ]}
       />
 
       {/* In-Demand Rental Plans */}
@@ -170,7 +151,7 @@ export default function LaptopRentalPage() {
                     href={whatsappHref(item.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-[#16803c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#136c33] transition-colors"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-(--accent) px-4 py-2.5 text-sm font-semibold text-white hover:bg-(--accent-hover) transition-colors"
                   >
                     Request Rental Quote on WhatsApp
                   </a>
@@ -196,7 +177,7 @@ export default function LaptopRentalPage() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white overflow-x-auto">
+          <div tabIndex={0} role="region" aria-label="Laptop rental plan comparison" className="rounded-xl border border-gray-200 bg-white overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-gray-50 text-xs uppercase tracking-wider text-gray-600 border-b border-gray-200">
@@ -225,7 +206,24 @@ export default function LaptopRentalPage() {
         </div>
       </section>
 
-      <ServiceDetails slug="laptop-rental" />
+      <ServiceDetails
+        slug="laptop-rental"
+        description="Scale your workforce without locking up capital in rapidly depreciating hardware. Ashmiti Enterprise supplies tested business laptops and desktop PC bundles on monthly or project-term rent across Vadodara, Makarpura GIDC, Savli GIDC, Nandesari GIDC, Halol, Ankleshwar, and Bharuch — starting from ₹2,500/month for corporate Core i5 laptops and ₹1,500/month for desktop PCs (indicative, excl. GST) with GST invoicing and local replacement support."
+        highlights={[
+          {
+            label: "Starting from ₹2,500/month",
+            detail: "Indicative Vadodara market pricing (excl. GST) for commercial Core i5 laptops with SSD.",
+          },
+          {
+            label: "Bulk & Short-Term Ready",
+            detail: "Deploy 1 to 50+ matched systems for new hires, audits, training batches, or project offices.",
+          },
+          {
+            label: "Quick Local Replacement",
+            detail: "Direct hardware support from our Jetalpur, Vadodara technical desk to keep teams productive.",
+          },
+        ]}
+      />
       <ServiceCTA />
     </div>
   );

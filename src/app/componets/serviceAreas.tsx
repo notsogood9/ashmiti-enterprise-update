@@ -201,7 +201,7 @@ export default function ServiceAreas() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#16803c] text-white text-sm font-medium hover:bg-[#136c33] transition-colors"
+                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-(--accent) text-white text-sm font-medium hover:bg-(--accent-hover) transition-colors"
               >
                 Contact Us
               </Link>

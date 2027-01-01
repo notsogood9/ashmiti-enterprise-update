@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   BookOpen,
@@ -15,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { business, whatsappHref } from "@/lib/business";
-import { blogPosts } from "@/lib/blog-posts";
+import { guideSummaries } from "@/lib/guide-summaries";
 import { submitEnquiry } from "@/lib/submit-enquiry";
 
 type BlogSuggestion = {
@@ -121,10 +120,10 @@ function uid() {
 }
 
 function pickBlogs(...ids: string[]): BlogSuggestion[] {
-  return ids
-    .map((id) => blogPosts.find((p) => p.id === id))
-    .filter((p): p is (typeof blogPosts)[number] => Boolean(p))
-    .map(({ id, title, category, readTime }) => ({ id, title, category, readTime }));
+  return ids.flatMap(id => {
+    if (!Object.hasOwn(guideSummaries, id)) return [];
+    return [{ id, ...guideSummaries[id as keyof typeof guideSummaries] }];
+  });
 }
 
 function getKnowledgeReply(input: string): Omit<BotMessage, "id" | "sender"> {
@@ -409,7 +408,6 @@ export default function SupportBot({
   const dragOriginRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   const handleClose = () => {
     setPos({ x: 0, y: 0 });
@@ -638,20 +636,16 @@ export default function SupportBot({
             : "Ask a question or search guides…";
 
   return (
-    <AnimatePresence>
+    <>
       {open && (
         <div
           style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)` }}
           className="fixed bottom-[5.5rem] right-3 sm:right-5 md:bottom-5 md:right-[5rem] z-[65] w-[calc(100vw-1.5rem)] max-w-[360px] will-change-transform"
         >
-          <motion.aside
+          <aside
             role="dialog"
             aria-label="Ash — Ashmiti Help Assistant"
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14, scale: prefersReducedMotion ? 1 : 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: prefersReducedMotion ? 0 : 10, scale: prefersReducedMotion ? 1 : 0.97 }}
-            transition={{ duration: prefersReducedMotion ? 0.01 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col w-full h-[min(70dvh,490px)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--foreground)] shadow-2xl overflow-hidden"
+            className="ash-panel flex flex-col w-full h-[min(70dvh,490px)] rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--foreground)] shadow-2xl overflow-hidden"
           >
             {/* Minimal Clean Draggable Header */}
             <div
@@ -921,9 +915,9 @@ export default function SupportBot({
                 </a>
               </div>
             </div>
-          </motion.aside>
+          </aside>
         </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }

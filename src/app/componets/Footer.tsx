@@ -186,7 +186,7 @@ export default function Footer() {
                <p className="font-heading font-normal text-xl sm:text-2xl text-white mb-3">Need a quotation?</p>
                <p className="text-sm text-gray-400 mb-4">Share your printer model, quantity and location.</p>
                <div className="flex flex-wrap gap-2.5">
-                 <Link href="/contact" className="inline-block rounded-lg bg-[#16803c] px-4 py-2.5 text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors">Send an enquiry</Link>
+                 <Link href="/contact" className="inline-block rounded-lg bg-(--accent) px-4 py-2.5 text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors">Send an enquiry</Link>
                  <LatestUpdatesButton mode="updates" label="Latest Updates" />
                  <WhatsAppChatButton label="WhatsApp" />
                </div>

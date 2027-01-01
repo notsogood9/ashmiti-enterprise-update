@@ -22,12 +22,12 @@ export default function BlogCard({ post, homepage = false, priority = false }: {
           fill
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
-          loading={priority || homepage ? "eager" : "lazy"}
+          loading={priority ? "eager" : "lazy"}
           decoding="async"
           sizes={homepage ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"}
           className="object-cover"
         />
-        {post.important && <span className="absolute left-3 top-3 rounded-full bg-amber-300 px-3 py-1 text-sm font-semibold text-gray-950 shadow">Important Read</span>}
+        {post.important && <span className="absolute left-3 top-3 rounded-full bg-blue-800 px-3 py-1 text-sm font-semibold text-white shadow">Important Read</span>}
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="mb-2 text-sm text-gray-500">{post.category} · {post.readTime}</p>

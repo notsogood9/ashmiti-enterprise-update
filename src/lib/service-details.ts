@@ -147,8 +147,16 @@ export const serviceDetails = {
     ]
   },
   "printer-it-equipment": {
-    "title": "Commercial office printers & IT hardware procurement in Vadodara",
+    "title": "Computer repair, desktop PC and printer supply in Vadodara",
     "sections": [
+      {
+        "heading": "Computer repair enquiries",
+        "text": "For desktop PC or laptop repair in Vadodara, share the make, model and fault. Tell us if the computer fails to start, runs slowly or cannot connect to a printer. We will confirm service availability for your model and PIN code."
+      },
+      {
+        "heading": "Buying computers for your office",
+        "text": "For a desktop computer or laptop supply quote, send the number of users, software requirements, preferred memory and storage, and delivery PIN code. Include any monitors or printers you need."
+      },
       {
         "heading": "Build a workload-matched requirements list",
         "text": "Identify whether you need A4 or A3, colour or monochrome output, automatic duplex, and network scanning. Include monthly page volume, user count, and desk footprint so we recommend the right commercial hardware."

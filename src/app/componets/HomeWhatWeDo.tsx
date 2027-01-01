@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -139,39 +137,50 @@ export default function HomeWhatWeDo() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">
-              Cartridge Supplies · Printer Rentals · Servicing
+              Vadodara · Since 2002
             </p>
             <h2
               id="what-we-do-heading"
               className="font-heading font-normal text-gray-950 mb-4"
             >
-              What we do
+              How can we help with your printer?
             </h2>
-            <div className="space-y-3 text-gray-600 leading-relaxed">
-              <p>
-                We help businesses keep their printing budgets predictable and their office machines dependable when heavy workloads, billing cycles, and tight deadlines demand nonstop output.
-              </p>
-              <p>
-                Instead of letting empty cartridges turn into recurring replacement costs, we rebuild each <strong className="font-medium text-gray-800">laser toner cartridge</strong> in-house — stripping down the shell, replacing worn OPC drums, wiper blades, and rollers, refilling calibrated toner, and test-printing every unit so your printer can reuse it smoothly cycle after cycle.
-              </p>
-              <p>
-                Beyond cartridge supplies, our <strong className="font-medium text-gray-800">Vadodara</strong> technicians deploy duty-cycle matched <strong className="font-medium text-gray-800">rental printers</strong> and handle component-level fuser, roller, and <strong className="font-medium text-gray-800">printer AMC servicing</strong> so your team stays productive without unexpected downtime.
-              </p>
-            </div>
+            <p className="text-gray-600 leading-relaxed">
+              Tell us your printer model or monthly print volume. Our Vadodara team can help you choose a rental, refill a cartridge or arrange a repair.
+            </p>
+            <nav aria-label="Printer services" className="mt-5 grid grid-cols-2 auto-rows-fr gap-2 sm:gap-3">
+              {[
+                ["printer-rental", "Rent a printer", "Compare monthly plans"],
+                ["remanufactured-cartridge", "Refill a toner cartridge", "From ₹400 before GST, depending on model"],
+                ["printer-repair", "Book a repair", "Get help with jams and print quality"],
+                ["printer-amc", "Annual maintenance", "Check service coverage"],
+              ].map(([slug, title, detail]) => (
+                <Link prefetch={false} key={slug} href={`/services/${slug}`} className="group min-w-0 rounded-xl border border-gray-300 p-2.5 sm:p-4 hover:border-emerald-600 focus-visible:outline-2">
+                  <span className="flex min-w-0 items-center justify-between gap-2 text-sm sm:text-base font-semibold">
+                    <span className="min-w-0">{title}</span><ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </span>
+                  <span className="mt-1 block text-xs leading-4 sm:text-sm text-gray-600">{detail}</span>
+                </Link>
+              ))}
+            </nav>
+            <Link prefetch={false} href="/services/remanufactured-cartridge#cartridge-finder"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800 underline underline-offset-4">
+              Find a cartridge or matching printer <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
+              <Link prefetch={false}
                 href="/services"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-[#16803c] text-white rounded-lg text-[15px] font-medium hover:bg-[#136c33] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 bg-(--accent) text-white rounded-lg text-[15px] font-medium hover:bg-(--accent-hover) transition-colors"
               >
-                <span>Explore our offerings</span>
+                <span>All services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/contact"
-                className="inline-flex items-center justify-center px-5 py-3 min-h-11 border border-gray-300 bg-white text-gray-900 rounded-lg text-[15px] font-medium hover:border-gray-900 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-11 border border-gray-300 bg-white text-gray-900 rounded-lg text-[15px] font-medium hover:border-gray-900 transition-colors"
               >
-                Request a quote
+                Request a quote <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

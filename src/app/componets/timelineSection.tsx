@@ -24,27 +24,27 @@ const milestones = [
     title: "Diversified to Rentals",
     description:
       "Added Printer & IT Equipment Rental Services — cost-effective and maintenance-free.",
-    gradient: "from-purple-500 to-purple-600",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     year: "2014",
     title: "Serving PSUs & MNCs",
     description:
       "Began catering to PSUs and MNCs; long-term partnerships established.",
-    gradient: "from-orange-500 to-orange-600",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     year: "2017",
     title: "Multi-State Operations",
     description: "Strengthened service networks across regions.",
-    gradient: "from-cyan-500 to-cyan-600",
+    gradient: "from-blue-500 to-blue-600",
   },
   {
     year: "2024",
     title: "Continuing Business Support",
     description:
       "Continued development of printing, cartridge and IT services.",
-    gradient: "from-red-500 to-pink-600",
+    gradient: "from-blue-500 to-blue-600",
   },
 ];
 

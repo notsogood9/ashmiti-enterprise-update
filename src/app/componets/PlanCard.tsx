@@ -168,7 +168,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
               src={plan.image}
               alt={plan.alt}
               fill
-              loading="eager"
+              loading="lazy"
               decoding="async"
               sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw"
               className={
@@ -221,7 +221,7 @@ export default function PlanCard({ plan }: { plan: Plan }) {
       </div>
       <Link
         href={plan.link}
-        className="mt-3 rounded-lg bg-[#16803c] px-4 py-3 text-center text-[15px] font-medium text-white hover:bg-[#136c33] transition-colors"
+        className="mt-3 rounded-lg bg-(--accent) px-4 py-3 text-center text-[15px] font-medium text-white hover:bg-(--accent-hover) transition-colors"
       >
         {plan.action}
       </Link>
