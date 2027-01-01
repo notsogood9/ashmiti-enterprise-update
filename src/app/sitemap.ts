@@ -10,6 +10,7 @@ const STATIC_ROUTES: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/cartridge-finder", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/remanufactured-cartridge", changeFrequency: "weekly", priority: 0.9 },
   { path: "/services/bulk-toner-supplier", changeFrequency: "weekly", priority: 0.9 },
@@ -28,7 +29,7 @@ const STATIC_ROUTES: Array<{
   { path: "/support/returns", changeFrequency: "yearly", priority: 0.6 },
 ];
 
-const SITE_LAST_MODIFIED = "2026-12-27";
+const SITE_LAST_MODIFIED = "2027-01-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

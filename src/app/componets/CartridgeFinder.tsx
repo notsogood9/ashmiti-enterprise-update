@@ -20,7 +20,7 @@ const details: Record<string, string> = {
   'CRG-303': 'Approx. 2,000 pages · Refill from ₹400 · Compatible from ₹600',
 };
 
-export default function CartridgeFinder({ defaultMode }: { defaultMode: 'printer' | 'cartridge' }) {
+export default function CartridgeFinder({ defaultMode }: { defaultMode: 'both' | 'printer' | 'cartridge' }) {
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState('');
   const [mode, setMode] = useState<string>(defaultMode);

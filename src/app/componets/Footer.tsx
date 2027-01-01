@@ -15,6 +15,7 @@ export default function Footer() {
     { href: "/aboutus", label: "About Us" },
     { href: "/careers", label: "Careers" },
     { href: "/services", label: "Services" },
+    { href: "/cartridge-finder", label: "Cartridge Finder" },
     { href: "/services#products", label: "Products" },
     { href: "/contact", label: "Contact" },
     { href: "/blog", label: "Blog" },

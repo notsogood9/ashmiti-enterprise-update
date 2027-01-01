@@ -163,7 +163,7 @@ export default function HomeWhatWeDo() {
                 </Link>
               ))}
             </nav>
-            <Link prefetch={false} href="/services/remanufactured-cartridge#cartridge-finder"
+            <Link prefetch={false} href="/cartridge-finder"
               className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800 underline underline-offset-4">
               Find a cartridge or matching printer <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
