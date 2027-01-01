@@ -24,7 +24,7 @@ This document maps every active route, UI section, shared module, and archived f
 │   │   ├── careers/                # Careers route (/careers) + ApplicationForm
 │   │   ├── contact/                # Contact route (/contact) + layout metadata
 │   │   └── support/                # Help center static pages (/support/faq, /warranty, /returns)
-│   └── lib/                        # Central data, business details, SEO helpers & Formspree submission
+│   └── lib/                        # Central data, business details, SEO helpers & website enquiry submission
 ├── archive/unused-code/            # Preserved unused components excluded from builds/typecheck/lint
 ├── public/                         # Static images, logos, product cutouts, slider photography, llms.txt
 ├── scripts/                        # Verification scripts (site, production, enquiry, callback)
@@ -107,7 +107,7 @@ Rendered top-to-bottom:
 
 ### E. Careers (`/careers`)
 - `src/app/careers/page.tsx` — Header, open-positions count badge, and `JobPosting` JSON-LD schema.
-- `src/app/careers/ApplicationForm.tsx` — Interactive job opening cards (including **Tally Accountant** linked to Indeed) + Google Drive/Docs résumé validation & Formspree application form.
+- `src/app/careers/ApplicationForm.tsx` — Three job cards that link directly to Indeed. Applications are handled there.
 
 ### F. Contact & Support (`/contact`, `/support/*`)
 - `src/app/contact/page.tsx` + `layout.tsx` — Contact cards, phone lines (Sales, Tech Support, Bulk Enquiry), Google Maps/Reviews links, `SocialLinks.tsx`, and `EnquiryForm.tsx`.
@@ -121,11 +121,11 @@ Rendered top-to-bottom:
 
 | Module | Responsibility |
 | --- | --- |
-| `src/lib/business.ts` | Single source of truth for phone numbers, WhatsApp helpers, emails, Vadodara address, hours, service areas, Formspree endpoint, Google Maps/Review URLs, and social links. |
+| `src/lib/business.ts` | Single source of truth for phone numbers, WhatsApp helpers, emails, Vadodara address, hours, service areas, Google Maps/Review URLs, and social links. |
 | `src/lib/blog-posts.ts` | Full content store for all 12 blog/guide articles + `findPost(id)` helper (also consumed by Ash Help Bot). |
 | `src/lib/service-details.ts` | Structured content data for the 4 `/services/*` detail pages. |
 | `src/lib/seo.ts` | `siteUrl`, `absoluteUrl`, `pageMetadata`, and safe `jsonLd` serializer. |
-| `src/lib/submit-enquiry.ts` | Shared Formspree POST helper with timeout and error handling. |
+| `src/lib/submit-enquiry.ts` | Shared website enquiry POST helper with timeout and error handling. |
 | `src/lib/callback.ts` | Callback request helper utilities. |
 
 ---

@@ -4,7 +4,7 @@ This update supersedes conflicting historical notes below. Original homepage cou
 
 All enquiry forms share optional callback day and half-hour slots in IST and an optional 300-character requirement with suggestion chips. Native select menus provide platform scrolling. Single-line form controls share heights; the textarea remains taller and resizable. Missing/broken photos use the shared toner illustration. Cartridge availability can explicitly be marked out-of-stock; existing unknown stock is not guessed. Compatibility lists use comma-separated text from all original model arrays.
 
-Formspree still uses the existing configured endpoint. Its recipient must be verified as sales@ashmitienterprise.com in the Formspree account; changing website text does not change external routing. No live email was sent. No deployment performed.
+See [website enquiry setup](WEBSITE-ENQUIRIES.md).
 
 Responsive source fixes were applied; visual browser QA remains outstanding because Chromium was unavailable and its download was blocked. Before publication, check 320/375/390, 768/820, and 1024/1280/1440px widths including dialogs, menus, cards and hover previews.
 
@@ -23,7 +23,7 @@ This ZIP contains the complete Next.js source and public assets. It does not pub
 ## Before publishing: three owner checks
 
 1. **Confirm the real public domain.** The supplied code hardcoded `aashmiti.com` in article markup, while contact email uses `ashmitirefilling.com`. Neither proves the current website domain. No domain redirect has been invented. Set `NEXT_PUBLIC_SITE_URL` to the actual public HTTPS origin before building. It must have no path, query string or credentials.
-2. **Confirm enquiry receipt.** The supplied Formspree endpoint (`https://formspree.io/f/xovgwkeq`) is retained. Check its account ownership and send one identifiable test enquiry yourself, then verify receipt in the intended inbox. Our tests used mocked responses; no test messages were sent. If this endpoint belongs to the original developer, replace it with the correct endpoint in `.env.local` and rebuild.
+2. **Confirm enquiry receipt.** Check Leads → Website enquiries in Ashmiti Call Log.
 3. **Business facts.** Owner-approved hours are Monday–Saturday 10:00–18:00 IST; Sunday closed. Original homepage counters and original section-specific coverage lists are restored. Confirm current catalogue prices, model specifications, stock and commercial terms before publication.
 
 ## Run on your computer
@@ -37,7 +37,7 @@ npm ci
 Copy-Item .env.example .env.local
 ```
 
-Open `.env.local` in your editor. Fill in `NEXT_PUBLIC_SITE_URL` with the actual website origin, including `https://`. Keep the existing Formspree endpoint only if it is yours. There is no need to paste any account password or private API key into these variables.
+Set NEXT_PUBLIC_SITE_URL in .env.local to the website origin, including https://.
 
 For local development:
 
@@ -59,7 +59,7 @@ npm run start
 
 Deploy the source using the site's existing Next.js hosting process. Configure the environment values in that hosting service too. This is a Next.js application, not a folder of static HTML files; don't simply upload `src` to an ordinary static web host.
 
-`NEXT_PUBLIC_*` values are built into the application. Changing the public origin or Formspree endpoint requires a rebuild. Keep `.env.local` out of Git. `.env.example` contains no secret.
+Rebuild after changing the public origin. Keep database secrets in the Worker.
 
 ## Redirects — exact mapping
 
@@ -95,7 +95,7 @@ Deploy the source using the site's existing Next.js hosting process. Configure t
 
 ### Enquiries and navigation
 
-- Quote, contact and client enquiry forms now share the real Formspree submission implementation.
+- Customer forms use the shared /api/enquiry endpoint.
 - Success requires acknowledgement; failure retains the entered details and shows phone/email alternatives.
 - Added pending state, duplicate-click prevention, a honeypot field and a timeout. Timeouts tell visitors delivery could not be confirmed rather than claiming failure or success definitively.
 - Forms retain native action/method fallback when JavaScript is unavailable.
@@ -146,7 +146,7 @@ Tests cover redirects, tracking query parameters, trailing slashes, destination 
 ## What still needs a live account or deployment
 
 - Actual Google indexing, Search Console ownership, sitemap submission and Google Business Profile changes.
-- Real enquiry delivery and Formspree account configuration/spam settings.
+- Verify receipt in the admin app after deployment.
 - Mobile browser interaction and measured Core Web Vitals/PageSpeed on the deployed site. No browser visual QA or live traffic measurement was performed for this ZIP.
 - Verification of the Maps result/pin, business hours, real client endorsements, stock, catalogue prices and approved commercial/privacy terms.
 

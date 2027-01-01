@@ -41,7 +41,6 @@ export const business = {
     "Ankleshwar",
     "Bharuch",
   ],
-  formEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/xovgwkeq",
   socialLinks: [
     { name: "WhatsApp", href: "https://wa.me/919898055058" },
     { name: "X", href: "https://x.com/ashmitionline" },

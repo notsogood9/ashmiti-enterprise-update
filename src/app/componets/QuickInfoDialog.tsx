@@ -11,7 +11,7 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [updatesOptIn, setUpdatesOptIn] = useState(true);
+  const [updatesOptIn, setUpdatesOptIn] = useState(mode === "updates");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pending = useRef(false);
   const id = useId();
@@ -38,11 +38,11 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
     setStatus("sending");
     setMessage("");
     try {
-      await submitEnquiry(business.formEndpoint, data);
+      await submitEnquiry(data);
       setStatus("success");
       setMessage(
         mode === "updates"
-          ? "You're subscribed! We'll only share occasional updates — never daily emails."
+          ? "Thanks! We've saved your request for occasional updates."
           : "Thanks! We've received your request and will share the information shortly."
       );
       form.reset();
@@ -96,6 +96,7 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
               type="button"
               onClick={() => {
                 setMode("info");
+                setUpdatesOptIn(false);
                 setStatus("idle");
                 setMessage("");
               }}
@@ -145,20 +146,11 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
+          <form action="/api/enquiry" method="post" onSubmit={handleSubmit} className="space-y-3.5">
             <input
               type="hidden"
               name="source"
               value={mode === "updates" ? "Latest Updates Popup" : "Quick Info Popup"}
-            />
-            <input
-              type="hidden"
-              name="_subject"
-              value={
-                mode === "updates"
-                  ? "Website latest updates subscription (no daily emails)"
-                  : "Website quick information request"
-              }
             />
             <div hidden aria-hidden="true">
               <input name="_gotcha" tabIndex={-1} autoComplete="off" />
@@ -168,15 +160,20 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
               disabled={status === "sending" || status === "success"}
               className="space-y-3.5 disabled:opacity-70"
             >
+              {mode === "info" && (
+                <label className="block text-xs font-semibold text-gray-700">Full name *
+                  <input name="name" className={inputClass} required autoComplete="name" maxLength={120} />
+                </label>
+              )}
               <div>
                 <label htmlFor={`${id}-email`} className="block text-xs font-semibold text-gray-700 mb-1">
-                  Email address {mode === "updates" ? "*" : "(optional)"}
+                  Email address {updatesOptIn ? "*" : "(optional)"}
                 </label>
                 <input
                   id={`${id}-email`}
                   name="email"
                   type="email"
-                  required={mode === "updates"}
+                  required={mode === "updates" || updatesOptIn}
                   maxLength={254}
                   autoComplete="email"
                   placeholder="name@company.com"
@@ -220,6 +217,7 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
               <label className="flex items-start gap-2.5 text-xs text-gray-600 cursor-pointer">
                 <input
                   type="checkbox"
+                  required={mode === "updates"}
                   checked={updatesOptIn}
                   onChange={(e) => setUpdatesOptIn(e.target.checked)}
                   className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-green-600 accent-green-600"

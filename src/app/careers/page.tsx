@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { business } from "@/lib/business";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
-import ApplicationForm from "./ApplicationForm";
+import JobOpenings from "./ApplicationForm";
 
 export const metadata = pageMetadata(
   "Careers in Vadodara (0–1 Yr Exp)",
@@ -100,14 +100,10 @@ export default function CareersPage() {
           </div>
           <h1 className="font-heading font-normal text-gray-950 mb-4">Work with Ashmiti Enterprise</h1>
           <p className="leading-relaxed text-gray-600">
-            Explore our {totalPositions} entry-level (0–1 year experience) openings below or{" "}
-            <a href="#application" className="font-medium text-emerald-800 underline">
-              send a general application
-            </a>
-            . Freshers with strong willingness to learn are welcome.
+            Explore our {totalPositions} entry-level openings. Select a role to apply on Indeed. Freshers are welcome.
           </p>
         </header>
-        <ApplicationForm />
+        <JobOpenings />
         <div className="mt-10 pt-6 border-t border-gray-200 flex flex-wrap items-center gap-4 text-sm">
           <span className="font-medium text-gray-700">Learn more about Ashmiti Enterprise:</span>
           <Link href="/aboutus" className="font-medium text-emerald-800 underline hover:text-emerald-900">About Us</Link>

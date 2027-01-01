@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { LocationFields, SupplyFields } from "./EnquiryFields";
 import { business } from "@/lib/business";
 import { submitEnquiry } from "@/lib/submit-enquiry";
 import { callbackDays, callbackSlots, callbackValid } from "@/lib/callback";
@@ -48,6 +49,7 @@ export default function EnquiryForm({
   const [printerModels, setPrinterModels] = useState(defaultModel);
   const [updatesOptIn, setUpdatesOptIn] = useState(false);
 
+  const showSupply = ["Product Enquiry", "Bulk Cartridge Supply", "Refurbished Products", "IT Equipment"].includes(selectedService);
   const hasPreselectedProduct = Boolean(defaultProduct);
   const hasPreselectedService = Boolean(defaultService && isProductForm);
 
@@ -104,7 +106,7 @@ export default function EnquiryForm({
     setStatus("sending");
     setMessage("");
     try {
-      await submitEnquiry(business.formEndpoint, data);
+      await submitEnquiry(data);
       setStatus("success");
       setMessage(
         "Thank you! Your enquiry has been received. Our Vadodara team will get in touch shortly."
@@ -132,13 +134,19 @@ export default function EnquiryForm({
 
   return (
     <form
-      action={business.formEndpoint}
+      action="/api/enquiry"
       method="POST"
       onSubmit={handleSubmit}
       className="enquiry-form space-y-4"
     >
       <input type="hidden" name="source" value={source} />
-      {/* Pre-selected product metadata: submitted to us only, not displayed as a client-side field */}
+      {(hasPreselectedProduct || defaultModel) && (
+        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-green-950">
+          <p className="text-xs font-semibold uppercase tracking-wide text-green-700">Selected item</p>
+          <p className="break-words font-semibold">{defaultProduct || selectedService}</p>
+          {defaultModel && <p className="mt-1 break-words text-xs">{defaultModel}</p>}
+        </div>
+      )}
       {hasPreselectedProduct && (
         <input type="hidden" name="productName" value={defaultProduct} />
       )}
@@ -148,15 +156,6 @@ export default function EnquiryForm({
       {defaultModel && (
         <input type="hidden" name="preselectedModel" value={defaultModel} />
       )}
-      <input
-        type="hidden"
-        name="_subject"
-        value={
-          defaultProduct
-            ? `Website enquiry: ${source} — ${defaultProduct}`
-            : `Website enquiry: ${source}`
-        }
-      />
       <div hidden aria-hidden="true">
         <label>
           Leave empty
@@ -195,6 +194,7 @@ export default function EnquiryForm({
       )}
 
       <fieldset
+        key={status === "success" ? "sent" : "entry"}
         disabled={status === "sending" || status === "success"}
         className="space-y-4 disabled:opacity-70"
       >
@@ -231,7 +231,10 @@ export default function EnquiryForm({
               placeholder="+91 98980 55058"
             />
           </div>
-          <div className={hasPreselectedService ? "sm:col-span-2" : ""}>
+          <label className={labelClass}>Company / Office name (optional)
+            <input className={inputClass} name="company" maxLength={180} autoComplete="organization" placeholder="Company or organisation" />
+          </label>
+          <div>
             <label htmlFor={`${id}-email`} className={labelClass}>
               Email <span className="font-normal text-gray-600">(optional)</span>
             </label>
@@ -239,6 +242,7 @@ export default function EnquiryForm({
               className={inputClass}
               id={`${id}-email`}
               name="email"
+              required={updatesOptIn}
               type="email"
               maxLength={254}
               autoComplete="email"
@@ -269,6 +273,8 @@ export default function EnquiryForm({
           )}
         </div>
 
+        {showSupply && <SupplyFields inputClass={inputClass} labelClass={labelClass} />}
+        <LocationFields inputClass={inputClass} labelClass={labelClass} />
         {/* Quick Requirement Note */}
         <div>
           <label htmlFor={`${id}-message`} className={labelClass}>
@@ -289,34 +295,14 @@ export default function EnquiryForm({
         {/* Collapsible Extra Details (for users who want to share more) */}
         <details className="rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-sm">
           <summary className="cursor-pointer select-none text-xs font-semibold text-gray-700 hover:text-green-700">
-            + Add more details (company, quantity, preferred callback time)
+            + Equipment, rental and callback details
           </summary>
           <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
-            <div>
-              <label htmlFor={`${id}-company`} className={labelClass}>
-                Company / Office name
+            {!showSupply && (
+              <label className={labelClass}>Quantity (optional)
+                <input name="quantity" type="number" min={1} max={2147483647} step={1} inputMode="numeric" className={inputClass} />
               </label>
-              <input
-                className={inputClass}
-                id={`${id}-company`}
-                name="company"
-                maxLength={180}
-                autoComplete="organization"
-                placeholder="Company or organisation"
-              />
-            </div>
-            <div>
-              <label htmlFor={`${id}-quantity`} className={labelClass}>
-                Quantity / monthly volume
-              </label>
-              <input
-                className={inputClass}
-                id={`${id}-quantity`}
-                name="quantity"
-                maxLength={120}
-                placeholder="e.g. 25 cartridges / month"
-              />
-            </div>
+            )}
             {!defaultModel && (
               <div className="sm:col-span-2">
                 <label htmlFor={`${id}-models`} className={labelClass}>

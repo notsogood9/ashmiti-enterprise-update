@@ -532,7 +532,6 @@ export default function SupportBot({
     setIntakeStep("submitting");
     const formData = new FormData();
     formData.set("source", "Help Center Bot");
-    formData.set("_subject", `Help Bot Request: ${finalData.need}`);
     formData.set("requirement", finalData.need);
     formData.set("model", finalData.model);
     formData.set("location", finalData.location);
@@ -545,7 +544,7 @@ export default function SupportBot({
     const waSummary = `Hi Ashmiti Enterprise, I shared my details via the website Help Assistant:\n• Need: ${finalData.need}\n• Model: ${finalData.model}\n• Area: ${finalData.location}\n• Contact: ${finalData.contact}`;
 
     try {
-      await submitEnquiry(business.formEndpoint, formData);
+      await submitEnquiry(formData);
       setIntakeStep("done");
       appendMessages({
         id: uid(),

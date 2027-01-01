@@ -2,7 +2,7 @@
 
 Footer address now uses a dedicated 32px icon column, a 12px gap and a shrinkable wrapping text column. Address/PIN content is unchanged.
 
-All active contact, quotation, client and product enquiries use the shared EnquiryForm and submitEnquiry implementation with business.formEndpoint. The email fallback is sales@ashmitienterprise.com. The original info address remains a secondary general contact, as previously requested. The current endpoint is https://formspree.io/f/xovgwkeq unless overridden by NEXT_PUBLIC_FORMSPREE_ENDPOINT. Its recipient is controlled in Formspree and has NOT been verified or changed in the account. Set the Email workflow target to the verified sales@ashmitienterprise.com address; an HTML recipient field cannot perform this configuration. Mock tests do not prove inbox delivery.
+See [website enquiry verification](WEBSITE-ENQUIRIES.md).
 
 ---
 
@@ -20,7 +20,7 @@ Visual browser verification remains unavailable. No deployment or real enquiry s
 
 ESLint, TypeScript, production build, mocked enquiry acknowledgement tests, callback boundary tests, and the production route verifier passed. The route verifier covers all 18 sitemap pages and the four legacy redirects. Callback checks cover 16 slots, final 17:30–18:00 slot, elapsed times, Sunday exclusion, date horizon and IST midnight.
 
-Visual viewport checks and actual Formspree inbox delivery remain unverified. No live enquiry or deployment was performed. Historical security checks below were not rerun for this source-only update.
+Visual viewport checks and live database delivery remain unverified.
 
 ---
 
@@ -75,6 +75,6 @@ The production build used `https://seo-preview.invalid` as an isolated test orig
 
 The verifier normalizes the equivalent homepage origin with and without its final `/` when comparing URLs. Normal old service URLs redirect in one hop; trailing-slash cleanup may add Next.js's standard normalization hop.
 
-No real Formspree requests were sent. Acknowledgement handling was tested using mocked HTTP responses, not inbox access. Enquiry account ownership and actual receipt remain owner checks. No browser interaction/visual test, live PageSpeed measurement, Google indexing review or Google Business Profile change was performed.
+Enquiry tests use mocked HTTP responses.
 
 See `SETUP-AND-CHANGES.md` for owner checks and repeatable commands.
