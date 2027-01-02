@@ -43,7 +43,7 @@ const organization = {
       "@id": absoluteUrl("/#business"),
       name: business.name,
       url: siteUrl.origin,
-      logo: absoluteUrl("/hero.webp"),
+      logo: absoluteUrl("/icon-512.png"),
       image: absoluteUrl("/aboutImages/signboard-1200.webp"),
       hasMap: mapUrl,
       telephone: [business.ctaPhone, business.phone, business.bulkEnquiryPhone],
@@ -135,17 +135,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${instrumentSerif.variable} ${geist.variable}`}>
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P37PLTFM" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
-          }}
-        />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-        <link rel="shortcut icon" href="/icon-192.png" />
         <link id="ashmiti-favicon" rel="icon" type="image/svg+xml" href="/icon-light.svg" />
         <link rel="icon" type="image/svg+xml" href="/icon-dark.svg" media="(prefers-color-scheme: dark)" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon.png" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt — AI & Agentic Site Guide" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var loaded=false;function loadGtm(){if(loaded)return;loaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-P37PLTFM';document.head.appendChild(s);}['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,loadGtm,{once:true,passive:true});});window.addEventListener('load',function(){if('requestIdleCallback' in window){requestIdleCallback(loadGtm,{timeout:2500});}else{setTimeout(loadGtm,2500);}},{once:true});})();`,
+          }}
+        />
       </head>
       <body className="font-sans antialiased bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
         <script

@@ -34,8 +34,9 @@
 .model[data-open="false"] .lid { transform: translateY(46px); }
 .model[data-open="false"] .tray { transform: translate(23px, -20px); }
 .model[data-open="false"] .feed { transform: translateY(18px); opacity: 0; }
-.model[data-open="false"] .wrench { transform: translate(33px, 9px); }
-.model[data-open="false"] .driver { transform: translate(-30px, 9px); }
+.model[data-open="false"] .fuser { transform: translate(52px, 12px); opacity: 0; }
+.model[data-open="false"] .guides { opacity: 0; }
+.model[data-open="true"] .guides { opacity: 0.42; }
 
 .model svg g > * {
   transition: transform 650ms cubic-bezier(.22,.8,.2,1), opacity 350ms;

@@ -9,7 +9,7 @@ export function SupplyFields({ inputClass, labelClass }: Props) {
   const [type, setType] = useState("");
   return (
     <fieldset className="space-y-3">
-      <legend className={labelClass}>Order type (optional)</legend>
+      <legend className={labelClass}>Order type</legend>
       <div className="grid grid-cols-2 gap-2">
         {["Bulk Order", "Regular Supply"].map(option => (
           <button key={option} type="button" aria-pressed={type === option}
@@ -22,7 +22,7 @@ export function SupplyFields({ inputClass, labelClass }: Props) {
       <input type="hidden" name="requirementType" value={type} />
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClass}>
-          {type === "Regular Supply" ? "Units per delivery *" : type ? "Quantity *" : "Quantity (optional)"}
+          {type === "Regular Supply" ? "Units per delivery *" : type ? "Quantity *" : "Quantity"}
           <input name="quantity" type="number" inputMode="numeric" min={1} max={2147483647}
             step={1} required={!!type} className={inputClass} placeholder="Number of units" />
         </label>
@@ -81,8 +81,8 @@ export function LocationFields({ inputClass, labelClass }: Props) {
   }
 
   return (
-    <details className="rounded-xl border border-gray-200 p-3 text-sm">
-      <summary className="cursor-pointer font-semibold text-green-800">Delivery or service location (optional)</summary>
+    <div className="rounded-xl border border-gray-200 bg-white p-3.5 text-sm">
+      <p className="font-semibold text-xs text-gray-700">Delivery or service location</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2" onChange={clear}>
         <label className={labelClass + " sm:col-span-2"}>Street address
           <input name="address" autoComplete="street-address" maxLength={300} className={inputClass} />
@@ -114,6 +114,6 @@ export function LocationFields({ inputClass, labelClass }: Props) {
           <input disabled={!share} type="hidden" name="accuracy" value={pin.accuracy} />
         </div>
       )}
-    </details>
+    </div>
   );
 }

@@ -12,7 +12,8 @@
     "test:enquiry": "node scripts/verify-enquiry.mjs",
     "verify": "node scripts/verify.mjs",
     "verify:site": "node scripts/verify-site.mjs",
-    "verify:production": "node scripts/verify-production.mjs"
+    "verify:production": "node scripts/verify-production.mjs",
+    "verify:domains": "node scripts/verify-domains.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.563.0",

@@ -12,13 +12,13 @@ const Maintenance = dynamic(() => import("./OfficeModels").then(m => m.Maintenan
 
 // Marker centres in the expanded illustration's viewBox, after projection.
 const cartridge = [
-  { name: "Toner hopper", x: 112, y: 72 },
-  { name: "Developer roller", x: 240, y: 74 },
-  { name: "Blade", x: 146, y: 109 },
-  { name: "Imaging drum", x: 206, y: 126 },
-  { name: "Waste housing", x: 121, y: 184 },
-  { name: "Left end cap", x: 34, y: 111 },
-  { name: "Right end cap", x: 331, y: 80 },
+  { name: "Toner hopper", x: 112, y: 66 },
+  { name: "Developer roller", x: 242, y: 74 },
+  { name: "Doctor & wiper blade", x: 146, y: 108 },
+  { name: "OPC imaging drum", x: 210, y: 126 },
+  { name: "Waste toner housing", x: 122, y: 184 },
+  { name: "Drive gear end cap", x: 34, y: 111 },
+  { name: "Smart IC chip cap", x: 328, y: 79 },
 ];
 
 const models = {
@@ -37,14 +37,14 @@ const models = {
     ],
   },
   amc_support: {
-    Illustration: Maintenance, label: "Printer maintenance",
+    Illustration: Maintenance, label: "Laser printer internal dissection",
     expand: "Explore service parts", collapse: "Close printer",
     parts: [
-      { name: "Scanner lid", x: 185, y: 29 },
-      { name: "Feed roller", x: 183, y: 82 },
-      { name: "Paper tray", x: 163, y: 183 },
-      { name: "Wrench", x: 42, y: 140 },
-      { name: "Screwdriver", x: 312, y: 147 },
+      { name: "Scanner & ADF lid", x: 196, y: 27 },
+      { name: "Cartridge & laser bay", x: 262, y: 100 },
+      { name: "Fuser heat unit", x: 56, y: 122 },
+      { name: "Pickup & feed rollers", x: 192, y: 74 },
+      { name: "Paper input cassette", x: 174, y: 184 },
     ],
   },
 };

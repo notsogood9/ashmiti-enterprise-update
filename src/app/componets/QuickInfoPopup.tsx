@@ -59,8 +59,8 @@ export function WhatsAppChatButton({
       href={business.ctaWhatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      title="Chat on WhatsApp (+91 9898055058)"
-      aria-label="Chat on WhatsApp with +91 9898055058"
+      title={`Chat on WhatsApp (${business.ctaPhone})`}
+      aria-label={`Chat on WhatsApp with ${business.ctaPhone}`}
       className={className}
     >
       <svg className={iconOnly ? "w-6 h-6 shrink-0" : "w-4 h-4 shrink-0"} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

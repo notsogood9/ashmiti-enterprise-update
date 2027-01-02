@@ -77,6 +77,8 @@ function parseEnquiry(data) {
     : { table: "website_enquiries", row };
 }
 
+const NON_HTML_ASSET_RE = /\.(?:json|webmanifest|xml|txt|js|mjs|cjs|css|map|ico|png|jpe?g|webp|avif|gif|svg|woff2?|ttf|eot|pdf|mp4|webm)$/i;
+
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -84,6 +86,16 @@ const worker = {
       const response = await env.ASSETS.fetch(request);
       if (response.status === 404 && url.pathname !== "/"
           && (request.method === "GET" || request.method === "HEAD")) {
+        const trimmed = url.pathname.replace(/\/+$/, "");
+        if (trimmed && trimmed !== url.pathname) {
+          const normalized = new URL(trimmed + url.search, url);
+          const retry = await env.ASSETS.fetch(new Request(normalized, request));
+          if (retry.status >= 300 && retry.status < 400) return retry;
+          if (retry.status !== 404) return Response.redirect(normalized, 301);
+        }
+        if (NON_HTML_ASSET_RE.test(url.pathname) || url.pathname.startsWith("/_next/") || url.pathname.startsWith("/.well-known/")) {
+          return response;
+        }
         return Response.redirect(new URL("/", url), 302);
       }
       return response;
