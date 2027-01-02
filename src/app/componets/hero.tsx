@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { isLowSpecDevice } from "@/lib/device";
 
 const EnquiryDialog = dynamic(() => import("./EnquiryDialog"), { ssr: false });
@@ -15,6 +15,7 @@ const SLIDES = [
     image: "/slider/printer.webp",
     alt: "Printer Rental and Toner Refilling Services in Vadodara",
     eyebrow: "Vadodara · Trusted since 2002",
+    service: "Printer Rental",
     heading: "Printer rental and toner refilling in Vadodara",
     subtitle:
       "Rent commercial laser printers, photocopiers, and MFPs or book reliable cartridge refilling and repair across Vadodara, GIDC estates, and Gujarat.",
@@ -26,6 +27,7 @@ const SLIDES = [
     image: "/slider/office.webp",
     alt: "Printer AMC and On-Site IT Maintenance in Vadodara",
     eyebrow: "Annual Maintenance Contracts · Vadodara & GIDC",
+    service: "Printer AMC / Repair",
     heading: "Printer AMC and on-site repair in Vadodara",
     subtitle:
       "Keep office laser printers, desktops, and laptops running smoothly with preventive AMC plans, genuine spares, and prompt doorstep support.",
@@ -37,6 +39,7 @@ const SLIDES = [
     image: "/slider/pc.webp",
     alt: "Refurbished and Rental Laptops and Desktops in Vadodara",
     eyebrow: "Refurbished & Rental IT Hardware",
+    service: "Refurbished Products",
     heading: "Laptops and computers on rent in Vadodara",
     subtitle:
       "Equip your office team with workshop-tested business laptops, desktop PCs, and refurbished laser printers on flexible purchase or monthly rental plans.",
@@ -48,6 +51,7 @@ const SLIDES = [
     image: "/slider/cartridge.webp",
     alt: "Remanufactured Laser Toner Cartridges in Vadodara",
     eyebrow: "In-House 2.5x Cartridge Remanufacturing",
+    service: "Cartridge Refilling / Exchange",
     heading: "Remanufactured toner cartridges in Vadodara",
     subtitle:
       "Exchange empty HP 12A, 88A, 78A, Canon, and Brother toner cartridges for print-tested remanufactured units rebuilt with fresh drums and blades.",
@@ -226,8 +230,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Slide Indicators & Manual Prev/Next Controls */}
-        <div className="mt-5 sm:mt-8 flex items-center justify-between gap-4">
+        {/* Slide Indicators */}
+        <div className="mt-5 sm:mt-8 flex items-center gap-4">
           <div className="flex items-center gap-1" role="tablist" aria-label="Hero slides">
             {SLIDES.map((slide, index) => (
               <button
@@ -250,25 +254,6 @@ export default function Hero() {
               </button>
             ))}
           </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Previous slide"
-              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm hover:bg-white/20 transition cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Next slide"
-              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm hover:bg-white/20 transition cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-            </button>
-          </div>
         </div>
       </div>
 
@@ -287,7 +272,7 @@ export default function Hero() {
           open={quoteOpen}
           onClose={() => setQuoteOpen(false)}
           title="Request a Quote"
-          defaultService={activeSlide.heading}
+          defaultService={activeSlide.service}
         />
       )}
     </section>

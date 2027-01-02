@@ -48,20 +48,20 @@ export default function Footer() {
           
           {/* 1. COMPANY INFO */}
           <div className="col-span-1 sm:col-span-2 xl:col-span-1">
-            <div className="mb-5 relative w-56 sm:w-64 h-16 sm:h-20">
+            <div className="mb-5 relative w-44 sm:w-48 h-12 sm:h-14">
               <Image
                 src="/hero-green-white.webp"
                 alt="Ashmiti Enterprise Vadodara — light theme logo"
                 fill
-                className="logo-light object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
-                sizes="256px"
+                className="logo-light object-contain object-left saturate-[1.15] contrast-[1.04]"
+                sizes="192px"
               />
               <Image
                 src="/hero-dark-blue.webp"
                 alt="Ashmiti Enterprise Vadodara — dark theme logo"
                 fill
-                className="logo-dark object-contain object-left scale-[1.12] origin-left saturate-[1.2] contrast-[1.06]"
-                sizes="256px"
+                className="logo-dark object-contain object-left saturate-[1.15] contrast-[1.04]"
+                sizes="192px"
               />
             </div>
             <p className="text-gray-300 mb-6 text-sm sm:text-base leading-relaxed max-w-sm">

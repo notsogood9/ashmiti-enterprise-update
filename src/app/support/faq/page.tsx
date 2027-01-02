@@ -83,33 +83,33 @@ export default function Page() {
         <span aria-current="page" className="text-gray-900 font-medium">Help Center &amp; FAQs</span>
       </nav>
       <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-3">Help Center · Vadodara</p>
-      <h1 className="font-heading font-normal mb-4 text-gray-950">
+      <h1 className="support-page-heading font-heading font-normal mb-3 sm:mb-4 text-gray-950">
         Help Center &amp; FAQs
       </h1>
-      <p className="text-gray-600 mb-8 leading-relaxed">
+      <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8 leading-relaxed">
         Common questions about <strong className="font-medium text-gray-800">toner cartridge refilling, printer rentals, AMC support, and refurbished IT equipment</strong> in <strong className="font-medium text-gray-800">Vadodara</strong>.
       </p>
-      <div className="space-y-3">
+      <div className="space-y-2.5 sm:space-y-3">
         {faqs.map((item) => (
           <details
             key={item.q}
             className="group rounded-xl border border-gray-200 bg-white transition-colors hover:border-emerald-600/50 open:border-emerald-600/60"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-              <h2 className="font-heading font-normal text-xl sm:text-2xl text-gray-950 m-0">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-5 [&::-webkit-details-marker]:hidden">
+              <h2 className="support-accordion-heading font-heading font-normal text-gray-950 m-0">
                 {item.q}
               </h2>
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-[#f8f9f8] text-gray-600 transition-transform duration-200 group-open:rotate-180 group-open:border-emerald-600/40 group-open:text-emerald-700"
+                className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-[#f8f9f8] text-gray-600 transition-transform duration-200 group-open:rotate-180 group-open:border-emerald-600/40 group-open:text-emerald-700"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </summary>
-            <div className="border-t border-gray-100 px-5 pb-5 pt-3.5">
-              <p className="text-gray-600 leading-relaxed">{item.a}</p>
+            <div className="border-t border-gray-100 px-3.5 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-3.5">
+              <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">{item.a}</p>
             </div>
           </details>
         ))}

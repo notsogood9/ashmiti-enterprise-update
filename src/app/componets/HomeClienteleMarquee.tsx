@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { isLowSpecDevice } from "@/lib/device";
 
 const clienteleLogos = [
@@ -30,12 +29,16 @@ export default function HomeClienteleMarquee() {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const isHoveredRef = useRef(false);
   const isDraggingRef = useRef(false);
-  const pauseUntilRef = useRef(0);
+  const isTouchingRef = useRef(false);
+  const velocityRef = useRef(52);
+  const scrollPosRef = useRef(0);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
+  const lastDragXRef = useRef(0);
+  const lastDragTimeRef = useRef(0);
   const [dragging, setDragging] = useState(false);
 
-  // Seamless continuous auto-scroll — pauses automatically when offscreen, tab hidden, hovered, or dragging (zero idle CPU)
+  // Free-flowing continuous marquee with smooth friction deceleration on hover & natural drag momentum
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
@@ -45,7 +48,11 @@ export default function HomeClienteleMarquee() {
     let isVisible = false;
     let halfWidth = el.scrollWidth / 2;
     let lastTime = performance.now();
-    const speedPxPerSec = 52;
+    const baseSpeedPxPerSec = 52;
+    const hoverFriction = 2.0; // Smooth inertia coast to a gentle stop when hovered
+    const resumeEase = 2.6; // Smooth acceleration back to cruise speed when unhovered
+
+    scrollPosRef.current = el.scrollLeft;
 
     const resizeObserver = new ResizeObserver(() => {
       halfWidth = el.scrollWidth / 2;
@@ -67,15 +74,41 @@ export default function HomeClienteleMarquee() {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      if (halfWidth > 0) {
-        if (!isHoveredRef.current && !isDraggingRef.current && now >= pauseUntilRef.current) {
-          el.scrollLeft += speedPxPerSec * dt;
+      if (halfWidth > 0 && !isDraggingRef.current && !isTouchingRef.current) {
+        // Sync if native scroll (e.g., trackpad/touch momentum) shifted scrollLeft externally
+        if (Math.abs(el.scrollLeft - scrollPosRef.current) > 2) {
+          scrollPosRef.current = el.scrollLeft;
         }
+
+        if (isHoveredRef.current) {
+          // Continue at current speed and coast slowly to a stop with smooth friction
+          velocityRef.current *= Math.exp(-hoverFriction * dt);
+          if (Math.abs(velocityRef.current) < 0.35) {
+            velocityRef.current = 0;
+          }
+        } else {
+          // Smoothly ease from current velocity (0 or flick momentum) back to cruise speed
+          velocityRef.current +=
+            (baseSpeedPxPerSec - velocityRef.current) * (1 - Math.exp(-resumeEase * dt));
+        }
+
+        if (velocityRef.current !== 0) {
+          scrollPosRef.current += velocityRef.current * dt;
+          if (scrollPosRef.current >= halfWidth) {
+            scrollPosRef.current -= halfWidth;
+          } else if (scrollPosRef.current < 0) {
+            scrollPosRef.current += halfWidth;
+          }
+          el.scrollLeft = scrollPosRef.current;
+        }
+      } else if (halfWidth > 0) {
+        // Keep seamless wrap active during drag/touch
         if (el.scrollLeft >= halfWidth) {
           el.scrollLeft -= halfWidth;
         } else if (el.scrollLeft < 0) {
           el.scrollLeft += halfWidth;
         }
+        scrollPosRef.current = el.scrollLeft;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -111,18 +144,6 @@ export default function HomeClienteleMarquee() {
     };
   }, []);
 
-  const stepScroll = (direction: -1 | 1) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const halfWidth = el.scrollWidth / 2;
-    pauseUntilRef.current = performance.now() + 1800;
-
-    if (direction === -1 && el.scrollLeft < 240 && halfWidth > 0) {
-      el.scrollLeft += halfWidth;
-    }
-    el.scrollBy({ left: direction * 260, behavior: "smooth" });
-  };
-
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const el = scrollerRef.current;
@@ -131,6 +152,9 @@ export default function HomeClienteleMarquee() {
     setDragging(true);
     dragStartXRef.current = e.clientX;
     dragStartScrollRef.current = el.scrollLeft;
+    lastDragXRef.current = e.clientX;
+    lastDragTimeRef.current = performance.now();
+    velocityRef.current = 0;
     el.setPointerCapture(e.pointerId);
   };
 
@@ -138,15 +162,23 @@ export default function HomeClienteleMarquee() {
     if (!isDraggingRef.current) return;
     const el = scrollerRef.current;
     if (!el) return;
+    const now = performance.now();
+    const dt = (now - lastDragTimeRef.current) / 1000;
+    if (dt > 0.004) {
+      const instantVelocity = (lastDragXRef.current - e.clientX) / dt;
+      velocityRef.current = Math.max(-900, Math.min(900, instantVelocity * 0.65 + velocityRef.current * 0.35));
+      lastDragXRef.current = e.clientX;
+      lastDragTimeRef.current = now;
+    }
     const delta = e.clientX - dragStartXRef.current;
     el.scrollLeft = dragStartScrollRef.current - delta;
+    scrollPosRef.current = el.scrollLeft;
   };
 
   const onPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
     setDragging(false);
-    pauseUntilRef.current = performance.now() + 1200;
     try {
       scrollerRef.current?.releasePointerCapture(e.pointerId);
     } catch {
@@ -157,47 +189,18 @@ export default function HomeClienteleMarquee() {
   return (
     <section
       aria-labelledby="home-clientele-heading"
-      className="py-10 sm:py-14 bg-white overflow-hidden"
+      className="py-5 sm:py-6 bg-white border-b border-gray-100 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 mb-8 flex items-end justify-between gap-4">
-        <div>
-          <p className="text-xs sm:text-sm font-medium text-emerald-700 mb-2">
-            Our Clientele
-          </p>
-          <h2
-            id="home-clientele-heading"
-            className="font-heading font-normal text-gray-950"
-          >
-            Trusted by leading enterprises and PSUs
-          </h2>
-        </div>
-
-        {/* Manual Left / Right Slide Controls */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => stepScroll(-1)}
-            aria-label="Slide clientele left"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 hover:border-emerald-600/50 hover:text-emerald-700 transition cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => stepScroll(1)}
-            aria-label="Slide clientele right"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 hover:border-emerald-600/50 hover:text-emerald-700 transition cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
+        <h2
+          id="home-clientele-heading"
+          className="clientele-inline-heading font-sans font-semibold uppercase tracking-wider text-emerald-700"
+        >
+          Our Clientele
+        </h2>
       </div>
 
       <div className="relative w-full">
-        {/* Subtle edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10" />
-
         <div
           ref={scrollerRef}
           tabIndex={0}
@@ -212,10 +215,13 @@ export default function HomeClienteleMarquee() {
             isHoveredRef.current = document.activeElement === scrollerRef.current;
           }}
           onTouchStart={() => {
-            pauseUntilRef.current = performance.now() + 2000;
+            isTouchingRef.current = true;
           }}
           onTouchEnd={() => {
-            pauseUntilRef.current = performance.now() + 1400;
+            isTouchingRef.current = false;
+            if (scrollerRef.current) {
+              scrollPosRef.current = scrollerRef.current.scrollLeft;
+            }
           }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

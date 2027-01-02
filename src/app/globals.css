@@ -259,6 +259,26 @@ main h2 {
   letter-spacing: -0.01em;
 }
 
+/* Single-line compact heading for the homepage clientele strip below the hero */
+main h2.clientele-inline-heading {
+  font-size: clamp(0.8125rem, 0.7rem + 0.65vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-wrap: nowrap;
+}
+
+/* Mobile-friendly heading scale for FAQ, Warranty, and Returns support pages */
+main h1.support-page-heading {
+  font-size: clamp(1.5rem, 1.25rem + 1.15vw, 2.5rem);
+  line-height: 1.15;
+}
+
+main h2.support-accordion-heading {
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
 /* Sub-headings & card H3: same Instrument Serif font, 24px on mobile */
 main h3 {
   font-family: var(--font-instrument-serif), Georgia, serif;
@@ -367,9 +387,25 @@ html.dark .bg-white\/90 {
   background-color: rgba(19, 28, 46, 0.78) !important;
 }
 
-html.dark header.nav-scrolled {
-  background-color: rgba(21, 31, 50, 0.76) !important;
-  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.5) !important;
+html.dark .nav-pill-scrolled {
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(147, 197, 253, 0.2) !important;
+  box-shadow:
+    0 12px 32px -10px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(191, 219, 254, 0.14) !important;
+}
+
+@media (width >= 64rem) {
+  html.dark .nav-pill-scrolled {
+    background-color: rgba(21, 31, 50, 0.78) !important;
+    border-color: transparent !important;
+    box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.5) !important;
+  }
+}
+
+html.dark .nav-pill-open {
+  background-color: rgba(19, 27, 44, 0.96) !important;
+  border-color: rgba(147, 197, 253, 0.22) !important;
 }
 
 html.dark .bg-gray-50,
@@ -796,11 +832,11 @@ a[href^="mailto:"] {
 @keyframes scanBeam {
   0%, 100% {
     transform: translateX(0);
-    opacity: 0.35;
+    opacity: 0.4;
   }
   50% {
-    transform: translateX(132px);
-    opacity: 0.9;
+    transform: translateX(142px);
+    opacity: 0.95;
   }
 }
 
@@ -809,27 +845,27 @@ a[href^="mailto:"] {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(7px);
+    transform: translateY(9px);
   }
 }
 
 .printer-sheet {
-  animation: sheetPrint 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: sheetPrint 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .printer-line-1 {
-  transform-origin: 120px 146px;
-  animation: lineReveal 3.6s ease-out infinite;
+  transform-origin: 136px 149px;
+  animation: lineReveal 3.8s ease-out infinite;
 }
 
 .printer-line-2 {
-  transform-origin: 120px 158px;
-  animation: lineReveal 3.6s ease-out 0.14s infinite;
+  transform-origin: 136px 159px;
+  animation: lineReveal 3.8s ease-out 0.14s infinite;
 }
 
 .printer-line-3 {
-  transform-origin: 120px 170px;
-  animation: lineReveal 3.6s ease-out 0.28s infinite;
+  transform-origin: 136px 169px;
+  animation: lineReveal 3.8s ease-out 0.28s infinite;
 }
 
 .printer-scan {
@@ -837,7 +873,7 @@ a[href^="mailto:"] {
 }
 
 .printer-feed {
-  animation: feedPaper 3.6s ease-in-out infinite;
+  animation: feedPaper 3.8s ease-in-out infinite;
 }
 
 /* Clientele horizontal marquee scrollbar hiding (moved from inline <style>) */
@@ -1078,9 +1114,13 @@ html.low-spec .hero-ken-burns {
   filter: none !important;
 }
 
-html.low-spec header {
-  box-shadow: none !important;
-  border-bottom: 1px solid var(--border-subtle);
+html.low-spec .nav-pill {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12) !important;
+  background-color: var(--background) !important;
+}
+
+html.low-spec .nav-pill-hero {
+  background-color: rgba(15, 23, 42, 0.92) !important;
 }
 
 html.low-spec .mobile-bottom-nav,

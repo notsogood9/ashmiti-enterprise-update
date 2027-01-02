@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { Phone, ArrowUpRight, ChevronDown, Moon, Sun, Zap } from "lucide-react";
+import { Phone, ArrowUpRight, ChevronDown, Zap } from "lucide-react";
 import { business } from "@/lib/business";
 import {
   getLowSpecSnapshot,
@@ -64,13 +64,93 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+function SunThemeToggle({
+  isDark,
+  isOverHero,
+  onToggle,
+  maskId,
+}: {
+  isDark: boolean;
+  isOverHero: boolean;
+  onToggle: () => void;
+  maskId: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={onToggle}
+      className={`group relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+        isDark
+          ? "border-[#3b82f6]/45 bg-[#132340] text-[#7cc0ff] hover:border-[#60a5fa]/80 hover:bg-[#1a3057] shadow-[0_0_14px_-3px_rgba(77,166,255,0.45)]"
+          : isOverHero
+            ? "border-amber-200/45 bg-white/10 text-amber-300 hover:border-amber-200/80 hover:bg-white/20 backdrop-blur-sm"
+            : "border-emerald-600/25 bg-emerald-50/80 text-amber-500 hover:border-amber-400/70 hover:bg-amber-50"
+      }`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+        className={`h-[19px] w-[19px] transition-transform duration-500 ease-out ${
+          isDark
+            ? "-rotate-20 scale-95"
+            : "rotate-0 scale-100 group-hover:rotate-30"
+        }`}
+      >
+        <defs>
+          <mask id={maskId}>
+            <rect width="24" height="24" fill="white" />
+            <circle
+              cx={isDark ? 16 : 26}
+              cy={isDark ? 8.5 : 4}
+              r={isDark ? 5.5 : 0}
+              fill="black"
+              className="transition-all duration-300 ease-out"
+            />
+          </mask>
+        </defs>
+
+        <g
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          className={`origin-center transition-all duration-300 ease-out ${
+            isDark ? "scale-75 opacity-30" : "scale-100 opacity-100"
+          }`}
+        >
+          <line x1="12" y1="2.2" x2="12" y2="4.4" />
+          <line x1="12" y1="19.6" x2="12" y2="21.8" />
+          <line x1="2.2" y1="12" x2="4.4" y2="12" />
+          <line x1="19.6" y1="12" x2="21.8" y2="12" />
+          <line x1="5.07" y1="5.07" x2="6.63" y2="6.63" />
+          <line x1="17.37" y1="17.37" x2="18.93" y2="18.93" />
+          <line x1="18.93" y1="5.07" x2="17.37" y2="6.63" />
+          <line x1="6.63" y1="17.37" x2="5.07" y2="18.93" />
+        </g>
+
+        <circle
+          cx="12"
+          cy="12"
+          r={isDark ? 6 : 4.75}
+          fill="currentColor"
+          mask={`url(#${maskId})`}
+          className="transition-all duration-300 ease-out"
+        />
+      </svg>
+    </button>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [isPastHero, setIsPastHero] = useState(false);
   const [desktopServicesOpenForPath, setDesktopServicesOpenForPath] = useState<string | null>(null);
   const [isMobileSolutionsOpen, setIsMobileSolutionsOpen] = useState(false);
-  const [isMobileSupportOpen, setIsMobileSupportOpen] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -128,7 +208,6 @@ export default function Navbar() {
   const closeMenu = useCallback(() => {
     setOpenForPath(null);
     setIsMobileSolutionsOpen(false);
-    setIsMobileSupportOpen(false);
   }, []);
 
   // Track hero visibility with zero-CPU IntersectionObserver (no per-scroll layout reads)
@@ -216,32 +295,30 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 w-full z-[60] transition-colors duration-200 ease-out ${
-          isOpen
-            ? "bg-white shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
-            : isOverHero
-              ? "bg-black/30 backdrop-blur-[12px] shadow-[0_4px_22px_-6px_rgba(0,0,0,0.28)]"
-              : "nav-scrolled bg-white/90 backdrop-blur-[12px] shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
-        }`}
-      >
+      <header className="pointer-events-none fixed top-0 left-0 right-0 z-[60] px-3 pt-3 sm:px-5 sm:pt-3.5 lg:pointer-events-auto lg:px-0 lg:pt-0">
         <nav
           aria-label="Main Navigation"
-          className="w-full px-3 sm:px-5 lg:px-6"
+          className={`nav-pill pointer-events-auto mx-auto w-full max-w-7xl rounded-[9999px] border px-4 sm:px-5 transition-[background-color,border-color,box-shadow] duration-200 ease-out lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-0 ${
+            isOpen
+              ? "nav-pill-open bg-white/95 backdrop-blur-md border-gray-200/80 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.14)] lg:bg-white lg:border-transparent lg:shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
+              : isOverHero
+                ? "nav-pill-hero bg-black/32 backdrop-blur-[14px] backdrop-saturate-150 border-white/20 shadow-[0_10px_32px_-10px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)] lg:bg-black/30 lg:backdrop-blur-[12px] lg:border-transparent lg:shadow-[0_4px_22px_-6px_rgba(0,0,0,0.28)]"
+                : "nav-pill-scrolled bg-white/72 backdrop-blur-[14px] backdrop-saturate-150 border-slate-900/10 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.16),0_2px_8px_-2px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.75)] lg:bg-white/90 lg:backdrop-blur-[12px] lg:border-transparent lg:shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
+          }`}
         >
-          <div className="flex h-16 sm:h-[72px] items-center justify-between gap-4">
-            {/* Brand Logo anchored cleanly at the far-left corner */}
+          <div className="flex h-14 sm:h-[60px] lg:h-[72px] lg:mx-auto lg:max-w-7xl lg:px-8 items-center justify-between gap-3 sm:gap-4">
+            {/* Brand Logo */}
             <Link prefetch={false}
               href="/"
               onClick={closeMenu}
-              className="flex items-center shrink-0 focus-visible:rounded-md"
+              className="flex items-center shrink-0 focus-visible:rounded-full lg:focus-visible:rounded-md"
             >
               <Image
                 src={logoSrc}
                 alt="Ashmiti Enterprise Logo"
-                width={260}
-                height={78}
-                className="h-[54px] sm:h-[62px] w-auto object-contain object-left scale-[1.06] origin-left saturate-[1.18] contrast-[1.05] transition-transform duration-200 hover:scale-[1.08]"
+                width={349}
+                height={179}
+                className="h-8 sm:h-10 lg:h-12 w-auto object-contain object-left saturate-[1.15] contrast-[1.04] transition-transform duration-200 hover:scale-[1.03]"
                 style={{ width: "auto" }}
                 fetchPriority="low"
               />
@@ -360,37 +437,14 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Desktop Right Actions + Night Mode Switch */}
+            {/* Desktop Right Actions + Sun Theme Toggle */}
             <div className="hidden lg:flex items-center gap-3">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isDark}
-                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                onClick={toggleNightMode}
-                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 cursor-pointer ${
-                  isDark
-                    ? "bg-[#16294a] border-[#3b82f6]/60"
-                    : isOverHero
-                      ? "bg-(--accent)/35 border-(--accent-bright)/70"
-                      : "bg-emerald-50 border-emerald-600/50"
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full shadow-xs transition-transform duration-300 ${
-                    isDark
-                      ? "translate-x-6 bg-[#2176d2] text-white"
-                      : "translate-x-0 bg-(--accent) text-white"
-                  }`}
-                >
-                  {isDark ? (
-                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </span>
-              </button>
+              <SunThemeToggle
+                isDark={isDark}
+                isOverHero={isOverHero}
+                onToggle={toggleNightMode}
+                maskId="sun-theme-mask-desktop"
+              />
 
               <Link prefetch={false}
                 href="/contact"
@@ -412,36 +466,14 @@ export default function Navbar() {
               </a>
             </div>
 
-            {/* Mobile Right Controls: Night Mode Switch + Hamburger Menu */}
+            {/* Mobile Right Controls: Sun Theme Toggle + Hamburger Menu */}
             <div className="lg:hidden flex items-center gap-2">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={isDark}
-                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                onClick={toggleNightMode}
-                className={`relative inline-flex h-7 w-[52px] shrink-0 items-center rounded-full border p-0.5 transition-colors duration-200 cursor-pointer ${
-                  isDark
-                    ? "bg-[#16294a] border-[#3b82f6]/60"
-                    : isOverHero
-                      ? "bg-(--accent)/35 border-(--accent-bright)/70"
-                      : "bg-emerald-50 border-emerald-600/50"
-                }`}
-              >
-                <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full shadow-xs transition-transform duration-300 ${
-                    isDark
-                      ? "translate-x-6 bg-[#2176d2] text-white"
-                      : "translate-x-0 bg-(--accent) text-white"
-                  }`}
-                >
-                  {isDark ? (
-                    <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </span>
-              </button>
+              <SunThemeToggle
+                isDark={isDark}
+                isOverHero={isOverHero}
+                onToggle={toggleNightMode}
+                maskId="sun-theme-mask-mobile"
+              />
 
               <button
                 ref={menuButtonRef}
@@ -450,10 +482,10 @@ export default function Navbar() {
                 aria-expanded={isOpen}
                 aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
                 onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
-                className={`relative inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg transition-colors duration-200 cursor-pointer ${
+                className={`relative inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition-colors duration-200 cursor-pointer ${
                   isOverHero
                     ? "text-white hover:bg-white/15"
-                    : "text-gray-900 hover:bg-gray-100"
+                    : "text-gray-900 hover:bg-gray-100/80"
                 }`}
               >
                 <span className="sr-only">
@@ -489,7 +521,7 @@ export default function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="overlay-fade-in lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-white flex flex-col pt-16"
+          className="overlay-fade-in lg:hidden fixed inset-0 z-50 h-[100dvh] w-full bg-white flex flex-col pt-20"
         >
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-7 flex flex-col justify-between">
             {/* Primary Links with 60ms stagger */}
@@ -583,104 +615,6 @@ export default function Navbar() {
                   </div>
                 );
               })}
-
-              {/* Mobile-only Support Links: Help Center & FAQs + Warranty & Returns */}
-              <div
-                style={{ animationDelay: `${100 + NAV_LINKS.length * 60}ms` }}
-                className="menu-item-reveal border-b border-gray-100"
-              >
-                <Link prefetch={false}
-                  href="/support/faq"
-                  onClick={closeMenu}
-                  aria-current={pathname === "/support/faq" ? "page" : undefined}
-                  className={`flex items-center justify-between py-3.5 transition-colors ${
-                    pathname === "/support/faq" ? "text-(--accent-text)" : "text-gray-900 hover:text-(--accent-text)"
-                  }`}
-                >
-                  <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
-                    {pathname === "/support/faq" && (
-                      <span className="inline-block h-2 w-2 rounded-full bg-(--accent-bright)" aria-hidden="true" />
-                    )}
-                    Help Center &amp; FAQs
-                  </span>
-                  <ArrowUpRight
-                    className={`h-5 w-5 ${pathname === "/support/faq" ? "text-(--accent-text)" : "text-gray-400"}`}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-
-              <div
-                style={{ animationDelay: `${100 + (NAV_LINKS.length + 1) * 60}ms` }}
-                className="menu-item-reveal border-b border-gray-100 last:border-b-0"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Link prefetch={false}
-                    href="/support/warranty"
-                    onClick={closeMenu}
-                    aria-current={pathname === "/support/warranty" || pathname === "/support/returns" ? "page" : undefined}
-                    className={`flex-1 flex items-center justify-between py-3.5 transition-colors ${
-                      pathname === "/support/warranty" || pathname === "/support/returns"
-                        ? "text-(--accent-text)"
-                        : "text-gray-900 hover:text-(--accent-text)"
-                    }`}
-                  >
-                    <span className="font-heading text-[30px] leading-[1.15] font-normal tracking-tight flex items-center gap-2.5">
-                      {(pathname === "/support/warranty" || pathname === "/support/returns") && (
-                        <span className="inline-block h-2 w-2 rounded-full bg-(--accent-bright)" aria-hidden="true" />
-                      )}
-                      Warranty &amp; Returns
-                    </span>
-                  </Link>
-                  <button
-                    type="button"
-                    aria-expanded={isMobileSupportOpen}
-                    aria-controls="mobile-warranty-returns-submenu"
-                    aria-label={isMobileSupportOpen ? "Collapse Warranty and Returns links" : "Expand Warranty and Returns links"}
-                    onClick={() => setIsMobileSupportOpen((prev) => !prev)}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-(--accent-text) transition-colors cursor-pointer"
-                  >
-                    <ChevronDown
-                      className={`h-5 w-5 transition-transform duration-300 ${
-                        isMobileSupportOpen ? "rotate-180 text-(--accent-text)" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-                {isMobileSupportOpen && (
-                  <div id="mobile-warranty-returns-submenu" className="overlay-fade-in overflow-hidden">
-                    <div className="pb-3.5 pl-4 space-y-1">
-                      <Link prefetch={false}
-                        href="/support/warranty"
-                        onClick={closeMenu}
-                        aria-current={pathname === "/support/warranty" ? "page" : undefined}
-                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
-                          pathname === "/support/warranty"
-                            ? "bg-emerald-50 text-(--accent-text) font-medium"
-                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                        }`}
-                      >
-                        <span>Warranty &amp; Support</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
-                      </Link>
-                      <Link prefetch={false}
-                        href="/support/returns"
-                        onClick={closeMenu}
-                        aria-current={pathname === "/support/returns" ? "page" : undefined}
-                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-[15px] transition-colors ${
-                          pathname === "/support/returns"
-                            ? "bg-emerald-50 text-(--accent-text) font-medium"
-                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                        }`}
-                      >
-                        <span>Returns &amp; Exchange</span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
             </nav>
 
             {/* Enquiry, Lite Mode & Support Actions */}
