@@ -16,6 +16,7 @@ const Home = () => {
   return (
     <div className='homepage w-full'>
       <Hero />
+      <ScrollReveal><HomeClienteleMarquee /></ScrollReveal>
       <ScrollReveal><HomeWhatWeDo /></ScrollReveal>
       <ScrollReveal><Stats /></ScrollReveal>
       <ScrollReveal><ServicesOverview /></ScrollReveal>
@@ -23,7 +24,6 @@ const Home = () => {
       <ScrollReveal><AboutUs /></ScrollReveal>
       <ScrollReveal><Industries /></ScrollReveal>
       <ScrollReveal><GoogleReviewsSection /></ScrollReveal>
-      <ScrollReveal><HomeClienteleMarquee /></ScrollReveal>
       <ScrollReveal><Blogs /></ScrollReveal>
       <ScrollReveal><CTA /></ScrollReveal>
     </div>
