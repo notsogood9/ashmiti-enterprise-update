@@ -1,6 +1,6 @@
 # Moving ashmitirefilling.com
 
-The legacy Cloudflare Worker serves the old apex and www hostnames. It redirects published page paths and known aliases directly to the replacement site. Review old access logs and add any additional equivalent paths to `public/_redirects` before rollout. Unmatched paths use a 302 fallback to the Enterprise homepage so a specific mapping can be added later.
+The legacy Cloudflare Worker serves the old apex and www hostnames. It redirects published page paths and known aliases directly to the replacement site. Review old access logs and add any additional equivalent paths to `public/_redirects` before rollout. Unmatched paths use a 301 fallback to the Enterprise homepage.
 
 ## Move DNS from GoDaddy
 
@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Site build failed' }
 npx wrangler deploy --config wrangler.legacy.jsonc
 ```
 
-After activation, check the old homepage and a mapped service on both hostnames over HTTP and HTTPS. Inspect the first response for a 301 and the final response for a 200. Check that an unknown path redirects to https://ashmitienterprise.com/ with a 302. Submit the replacement sitemap and Change of Address in Google Search Console once the redirects are live. Rebuild and redeploy the legacy Worker when the page inventory or aliases change.
+After activation, check the old homepage and a mapped service on both hostnames over HTTP and HTTPS. Inspect the first response for a 301 and the final response for a 200. Check that an unknown path redirects to https://ashmitienterprise.com/ with a 301. Submit the replacement sitemap and Change of Address in Google Search Console once the redirects are live. Rebuild and redeploy the legacy Worker when the page inventory or aliases change.
 
 ## Transfer registration and renewals
 

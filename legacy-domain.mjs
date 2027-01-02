@@ -28,7 +28,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "").replace(/\/index\.html$/, "").replace(/\.html$/, "") || "/";
     const target = aliases.get(path) ?? path;
-    if (!paths.has(target)) return Response.redirect(origin + "/", 302);
+    if (!paths.has(target)) return Response.redirect(origin + "/", 301);
     return Response.redirect(origin + target + url.search, 301);
   },
 };
