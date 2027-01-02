@@ -80,7 +80,14 @@ function parseEnquiry(data) {
 const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/enquiry") return env.ASSETS.fetch(request);
+    if (url.pathname !== "/api/enquiry") {
+      const response = await env.ASSETS.fetch(request);
+      if (response.status === 404 && url.pathname !== "/"
+          && (request.method === "GET" || request.method === "HEAD")) {
+        return Response.redirect(new URL("/", url), 302);
+      }
+      return response;
+    }
     const fail = status => Response.json({ ok: false }, { status });
     if (request.method !== "POST") return fail(405);
     if (request.headers.get("Origin") !== url.origin) return fail(403);

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ashmiti-legacy-domain",
+  "main": "legacy-domain.mjs",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "ashmitirefilling.com", "custom_domain": true },
+    { "pattern": "www.ashmitirefilling.com", "custom_domain": true }
+  ],
+  "rules": [
+    { "type": "Text", "globs": ["**/_redirects", "**/sitemap.xml"], "fallthrough": true }
+  ]
+}
