@@ -306,7 +306,7 @@ export default function Navbar() {
                 : "nav-pill-scrolled bg-white/72 backdrop-blur-[14px] backdrop-saturate-150 border-slate-900/10 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.16),0_2px_8px_-2px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.75)] lg:bg-white/90 lg:backdrop-blur-[12px] lg:border-transparent lg:shadow-[0_4px_18px_-6px_rgba(15,23,42,0.12)]"
           }`}
         >
-          <div className="flex h-14 sm:h-[60px] lg:h-[72px] lg:mx-auto lg:max-w-7xl lg:px-8 items-center justify-between gap-3 sm:gap-4">
+          <div className="flex h-14 sm:h-16 lg:h-[72px] lg:mx-auto lg:max-w-7xl lg:px-8 items-center justify-between gap-3 sm:gap-4">
             {/* Brand Logo */}
             <Link prefetch={false}
               href="/"
@@ -318,7 +318,7 @@ export default function Navbar() {
                 alt="Ashmiti Enterprise Logo"
                 width={349}
                 height={179}
-                className="h-8 sm:h-10 lg:h-12 w-auto object-contain object-left saturate-[1.15] contrast-[1.04] transition-transform duration-200 hover:scale-[1.03]"
+                className="h-[38px] sm:h-11 lg:h-12 w-auto object-contain object-left saturate-[1.15] contrast-[1.04] transition-transform duration-200 hover:scale-[1.03]"
                 style={{ width: "auto" }}
                 fetchPriority="low"
               />

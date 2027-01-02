@@ -125,7 +125,7 @@ export default function ServicesOverview() {
           {offerings.map((item) => (
             <article
               key={item.title}
-              className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 sm:p-7 flex flex-col gap-5 hover:border-green-400 hover:shadow-md transition-all"
+              className="group relative cursor-pointer bg-white border border-gray-200 rounded-2xl shadow-sm p-5 sm:p-7 flex flex-col gap-5 hover:border-green-400 hover:shadow-md transition-all"
             >
               {/* Header */}
               <div>
@@ -133,7 +133,13 @@ export default function ServicesOverview() {
                   {item.badge}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
-                  {item.title}
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className="after:absolute after:inset-0 after:z-10 after:rounded-2xl group-hover:text-green-800 transition-colors focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-green-600"
+                  >
+                    {item.title}
+                  </Link>
                 </h3>
                 <p className="mt-2 text-sm text-gray-600 leading-relaxed">
                   {item.summary}
@@ -185,9 +191,9 @@ export default function ServicesOverview() {
               </div>
 
               {item.related && (
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                <div className="relative z-20 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                   {item.related.map(([slug, label]) => (
-                    <Link key={slug} prefetch={false} href={`/services/${slug}`} className="underline underline-offset-4">
+                    <Link key={slug} prefetch={false} href={`/services/${slug}`} className="underline underline-offset-4 hover:text-green-800">
                       {label}
                     </Link>
                   ))}
@@ -197,19 +203,20 @@ export default function ServicesOverview() {
               <div className="mt-auto pt-2 flex flex-wrap gap-2.5">
                 <Link
                   href={item.href}
-                  className="flex-1 min-w-[140px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
+                  prefetch={false}
+                  className="relative z-20 flex-1 min-w-[140px] inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors"
                 >
                   {item.ctaLabel}
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-sm font-semibold hover:border-green-600 hover:text-green-700 transition-colors"
+                  className="relative z-20 inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-sm font-semibold hover:border-green-600 hover:text-green-700 transition-colors"
                 >
                   {item.quoteLabel}
                 </Link>
                 <a
                   href={business.ctaPhoneHref}
-                  className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 transition-colors"
+                  className="relative z-20 inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 transition-colors"
                 >
                   Call
                 </a>

@@ -59,7 +59,7 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
   }
 
   const inputClass =
-    "w-full h-11 rounded-lg border border-gray-300 bg-white px-3.5 text-sm text-gray-900 placeholder:text-gray-400 transition focus:border-green-600 focus:ring-2 focus:ring-green-100 focus:outline-none disabled:bg-gray-100";
+    "w-full h-11 rounded-[9999px] border border-gray-300 bg-white px-4 text-sm text-gray-900 placeholder:text-gray-400 transition focus:border-green-600 focus:ring-2 focus:ring-green-100 focus:outline-none disabled:bg-gray-100";
 
   return (
       <dialog
@@ -195,7 +195,7 @@ export default function QuickInfoDialog({ mode, setMode, handleClose }: {
                       minLength={7}
                       maxLength={30}
                       autoComplete="tel"
-                      placeholder="+91 98980 55058"
+                      placeholder={business.ctaPhone}
                       className={inputClass}
                     />
                   </div>

@@ -872,7 +872,7 @@ export default function SupportBot({
                   disabled={intakeStep === "submitting"}
                   placeholder={placeholder}
                   aria-label="Ask the help assistant"
-                  className="flex-1 min-w-0 h-10 rounded-full border-[1.5px] border-gray-300 bg-[var(--surface-subtle)] px-3.5 text-xs sm:text-[13px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] shadow-2xs focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 transition"
+                  className="search-pill-box flex-1 min-w-0 h-10 rounded-full border border-gray-300/80 bg-transparent px-4 text-xs sm:text-[13px] text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] shadow-[0_2px_10px_-3px_rgba(15,23,42,0.12)] focus:outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20 transition"
                 />
                 <button
                   type="submit"

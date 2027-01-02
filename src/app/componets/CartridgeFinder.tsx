@@ -20,10 +20,11 @@ const details: Record<string, string> = {
   'CRG-303': 'Approx. 2,000 pages · Refill from ₹400 · Compatible from ₹600',
 };
 
-export default function CartridgeFinder({ defaultMode }: { defaultMode: 'both' | 'printer' | 'cartridge' }) {
+export default function CartridgeFinder({ defaultMode: _defaultMode = 'both' }: { defaultMode?: 'both' | 'printer' | 'cartridge' }) {
+  void _defaultMode;
+  const mode = 'both';
   const [query, setQuery] = useState('');
   const [brand, setBrand] = useState('');
-  const [mode, setMode] = useState<string>(defaultMode);
   const [selection, setSelection] = useState<ProductSelection | null>(null);
   const [limit, setLimit] = useState(5);
   const active = Boolean(query.trim() || brand);
@@ -35,63 +36,56 @@ export default function CartridgeFinder({ defaultMode }: { defaultMode: 'both' |
     ? (brand + ' ' + query.trim()).trim()
     : query.trim();
   const options = results.flatMap(({item, models}) => [
-    ...(mode === 'printer' ? [] : [item.brand + ' ' + item.code, item.brand + ' ' + item.sku]),
-    ...(mode === 'cartridge' ? [] : models.map(model => item.brand + ' ' + model)),
+    item.brand + ' ' + item.code,
+    item.brand + ' ' + item.sku,
+    ...models.map(model => item.brand + ' ' + model),
   ]);
-  function lookup(value: string, nextMode: string, nextBrand: string) {
+  function lookup(value: string, nextBrand: string) {
     setQuery(value);
-    setMode(nextMode);
     setBrand(nextBrand);
     setLimit(5);
   }
-  const prompt = mode === 'printer' ? 'Enter printer model no.' :
-    mode === 'cartridge' ? 'Enter toner cartridge no.' : 'Printer model or cartridge no.';
-  const examples = mode === 'printer' ? ['HP 1020', 'Canon MF244dw', 'Brother DCP-B7535DW'] :
-    mode === 'cartridge' ? ['HP 12A', 'Canon 337', 'Brother TN-2365'] : ['HP 12A', 'Canon MF244dw', 'Brother TN-2365'];
-  const control = 'min-h-11 min-w-0 w-full rounded-lg border border-gray-300 bg-white px-2 sm:px-3 text-base text-gray-950';
+  const prompt = 'Printer model or cartridge no.';
+  const examples = ['HP 12A', 'Canon MF244dw', 'Brother TN-2365'];
+  const control = 'search-pill-box min-h-11 min-w-0 w-full rounded-[9999px] border border-gray-300/80 bg-transparent px-4 text-base text-gray-950 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.12)] transition focus:border-emerald-600/70 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none';
   return (
     <section id="cartridge-finder" aria-label="Printer and cartridge finder" className="scroll-mt-24">
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <div className="service-band p-3 sm:p-4">
-          <div className="grid grid-cols-2 gap-2 md:grid-cols-[11rem_minmax(0,1fr)_11rem] md:gap-4">
-            <select className={control} aria-label="Filter by brand" value={brand} onChange={e => lookup(query, mode, e.target.value)}>
+      <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-transparent">
+        <div className="p-3 sm:p-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-[12rem_minmax(0,1fr)] md:gap-3.5">
+            <select className={control} aria-label="Filter by brand" value={brand} onChange={e => lookup(query, e.target.value)}>
               <option value="">All brands</option>
               {brands.map(b => <option key={b}>{b}</option>)}
             </select>
-            <div className="relative col-span-2 min-w-0 max-md:row-start-1 md:col-span-1">
-              <Search className="pointer-events-none absolute top-3 left-3 size-5 text-gray-500" aria-hidden="true" />
+            <div className="relative min-w-0">
+              <Search className="pointer-events-none absolute top-3 left-4 size-5 text-gray-500" aria-hidden="true" />
               <input type="search" aria-label={prompt} list="printer-suggestions" autoComplete="off"
                 placeholder={prompt} maxLength={80} value={query}
-                onChange={e => lookup(e.target.value, mode, brand)} className={control + ' pl-10! max-sm:placeholder:text-sm'} />
+                onChange={e => lookup(e.target.value, brand)} className={control + ' pl-11! max-sm:placeholder:text-sm'} />
               <datalist id="printer-suggestions">
                 {[...new Set(active ? options : examples)].slice(0,24).map(value => <option key={value} value={value} />)}
               </datalist>
             </div>
-            <select className={control} aria-label="Search by" value={mode} onChange={e => lookup(query, e.target.value, brand)}>
-              <option value="both">Both</option>
-              <option value="printer">Printer</option>
-              <option value="cartridge">Cartridge</option>
-            </select>
           </div>
-          {(active || mode !== defaultMode) && (
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-white">
+          {active && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 text-sm text-emerald-800">
               {examples.map(example => (
-                <button type="button" key={example} className="min-h-10 underline underline-offset-4" onClick={() => lookup(example, mode, '')}>{example}</button>
+                <button type="button" key={example} className="min-h-10 underline underline-offset-4 hover:text-emerald-950" onClick={() => lookup(example, '')}>{example}</button>
               ))}
-              <button type="button" className="min-h-10 font-semibold" onClick={() => lookup('', defaultMode, '')}>Reset</button>
+              <button type="button" className="min-h-10 font-semibold text-gray-700 hover:text-gray-950" onClick={() => lookup('', '')}>Reset</button>
             </div>
           )}
         </div>
         {active && (
-          <div className="p-5 sm:p-7">
+          <div className="border-t border-gray-200/80 bg-white p-5 sm:p-7">
             {suggestions.length ? (
               <div>
                 <p role="status" className="font-semibold">No exact match. Did you mean one of these?</p>
                 <p className="mt-1 text-sm text-gray-600">Check the label and select a model to see compatibility.</p>
-                {suggestions.map(value => <button key={value} type="button" className="mr-2 mt-3 rounded-lg border border-emerald-800 px-3 py-2 font-semibold text-emerald-900" onClick={() => lookup(value, mode, brand)}>{value}</button>)}
+                {suggestions.map(value => <button key={value} type="button" className="mr-2 mt-3 rounded-full border border-emerald-800 px-3.5 py-2 font-semibold text-emerald-900" onClick={() => lookup(value, brand)}>{value}</button>)}
               </div>
             ) : <>
-            <p role="status" className="font-semibold">{results.length ? `${results.length} ${results.length === 1 ? 'match' : 'matches'}` : 'No match found. Check the brand, search mode and model suffix, or ask us to identify it.'}</p>
+            <p role="status" className="font-semibold">{results.length ? `${results.length} ${results.length === 1 ? 'match' : 'matches'}` : 'No match found. Check the brand and model suffix, or ask us to identify it.'}</p>
             {results.length > 0 && <p className="mt-1 text-sm text-gray-600">Partial numbers can match several products. Select the full printer model or cartridge code. Confirm your exact model, region and chip before ordering. Prices exclude GST.</p>}
             {results.slice(0, limit).map(({item, models}) => {
               const label = item.brand + ' ' + item.code;
@@ -101,12 +95,19 @@ export default function CartridgeFinder({ defaultMode }: { defaultMode: 'both' |
                   <ProductImage compact src={item.image} alt={label} />
                   <div className="min-w-0">
                     <h3 className="font-semibold">
-                      <button type="button" className="text-left underline underline-offset-4" onClick={() => lookup(item.sku, 'cartridge', item.brand)}>{label} · {item.sku}</button>
+                      <button type="button" className="text-left underline underline-offset-4" onClick={() => lookup(item.sku, item.brand)}>{label} · {item.sku}</button>
                     </h3>
                     <p className="my-2 text-sm text-gray-700">{item.type} · {details[item.sku] || 'Ask for current pricing and yield'}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {models.map(m => <button type="button" key={m} className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:border-emerald-700" onClick={() => lookup(m, 'printer', item.brand)}>{m}</button>)}
-                    </div>
+                    {models.length > 0 && (
+                      <div className="mt-2.5">
+                        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                          Compatible with the Printers
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {models.map(m => <button type="button" key={m} className="rounded-full border border-gray-300 px-3.5 py-1.5 text-sm hover:border-emerald-700" onClick={() => lookup(m, item.brand)}>{m}</button>)}
+                        </div>
+                      </div>
+                    )}
                     <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold">
                       <a href={whatsappHref(message)} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-emerald-800 px-4 py-3 text-white">Check on WhatsApp</a>
                       <button type="button" className="underline" onClick={() => setSelection({productName: label + ' ' + item.sku, printerModel: request})}>Request a quote</button>

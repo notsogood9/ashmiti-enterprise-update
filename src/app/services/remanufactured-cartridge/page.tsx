@@ -11,7 +11,7 @@ export default function AshmitiRemanufacturedCartridge() {
   return (
     <div className="overflow-x-hidden">
       <div className="catalogue-shell pt-20 sm:pt-24">
-        <CartridgeFinder defaultMode="printer" />
+        <CartridgeFinder defaultMode="both" />
         <div className="mt-6">
           <h1>Toner Cartridges & Refilling in Vadodara</h1>
           <p className="mt-2 text-sm leading-6 text-gray-600 sm:text-base">

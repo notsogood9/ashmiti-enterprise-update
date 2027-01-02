@@ -189,7 +189,7 @@ export default function HomeClienteleMarquee() {
   return (
     <section
       aria-labelledby="home-clientele-heading"
-      className="py-5 sm:py-6 bg-white border-b border-gray-100 overflow-hidden"
+      className="relative py-4 sm:py-6 bg-white overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-center">
         <h2
@@ -235,14 +235,14 @@ export default function HomeClienteleMarquee() {
             <div
               key={dup}
               aria-hidden={dup === 1}
-              className="flex shrink-0 items-center gap-8 sm:gap-12 pr-8 sm:pr-12"
+              className="flex shrink-0 items-center gap-4 sm:gap-10 pr-4 sm:pr-10"
             >
               {clienteleLogos.map((client) => (
                 <div
                   key={`${dup}-${client.name}`}
-                  className="flex flex-col items-center justify-center px-2 py-1 min-w-[104px] sm:min-w-[132px]"
+                  className="flex flex-col items-center justify-center px-0.5 sm:px-2 py-1 w-[92px] sm:w-auto sm:min-w-[128px] shrink-0"
                 >
-                  <div className="client-logo-box h-14 sm:h-16 w-28 sm:w-32 rounded-lg p-2.5 sm:p-3">
+                  <div className="client-logo-box h-11 sm:h-16 w-[88px] sm:w-32 rounded-lg p-1.5 sm:p-3">
                     <div className="relative h-full w-full">
                       <Image
                         src={client.logo}
@@ -250,14 +250,14 @@ export default function HomeClienteleMarquee() {
                         fill
                         loading="lazy"
                         decoding="async"
-                        sizes="112px"
+                        sizes="(max-width: 640px) 88px, 112px"
                         className="object-contain mix-blend-multiply pointer-events-none"
                         draggable={false}
                         unoptimized={client.logo.endsWith(".gif")}
                       />
                     </div>
                   </div>
-                  <span className="mt-2 text-[11px] sm:text-xs font-medium text-gray-600 whitespace-nowrap">
+                  <span className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs font-medium text-gray-600 truncate max-w-[88px] sm:max-w-none sm:whitespace-nowrap">
                     {client.name}
                   </span>
                 </div>
@@ -266,6 +266,9 @@ export default function HomeClienteleMarquee() {
           ))}
         </div>
       </div>
+
+      {/* Subtle faded lower divider */}
+      <div aria-hidden="true" className="clientele-faded-divider pointer-events-none absolute inset-x-0 bottom-0 h-px" />
     </section>
   );
 }

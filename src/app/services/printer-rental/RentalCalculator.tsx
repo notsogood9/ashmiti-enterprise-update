@@ -33,7 +33,7 @@ export default function RentalCalculator() {
             <label key={label} className="text-sm font-medium">
               {label}
               <input inputMode={index === 1 || index === 2 ? "numeric" : "decimal"}
-                className="mt-2 block w-full rounded-lg border border-gray-400 bg-white p-3 text-base text-gray-950"
+                className="mt-2 block w-full rounded-[9999px] border border-gray-400 bg-white px-4 py-3 text-base text-gray-950"
                 value={values[index]} placeholder={`e.g. ${example}`} maxLength={11}
                 onChange={e => setValues(values.map((v, i) => i === index ? e.target.value.trim() : v))} />
             </label>

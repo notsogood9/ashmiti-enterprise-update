@@ -82,6 +82,45 @@ html.dark .client-logo-box {
   border-color: rgba(147, 197, 253, 0.28) !important;
 }
 
+/* Faded lower divider below Our Clientele strip */
+.clientele-faded-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.45) 20%,
+    rgba(148, 163, 184, 0.55) 50%,
+    rgba(148, 163, 184, 0.45) 80%,
+    transparent 100%
+  );
+}
+
+html.dark .clientele-faded-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(147, 197, 253, 0.2) 20%,
+    rgba(147, 197, 253, 0.34) 50%,
+    rgba(147, 197, 253, 0.2) 80%,
+    transparent 100%
+  );
+}
+
+.homepage > div:has(#home-clientele-heading) + div {
+  border-top-color: transparent;
+}
+
+/* Transparent pill search boxes with thin-shadow aesthetic border */
+html.dark .search-pill-box {
+  background-color: transparent !important;
+  border-color: rgba(147, 197, 253, 0.28) !important;
+  box-shadow: 0 2px 12px -3px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark select.search-pill-box option {
+  background-color: #131b2c;
+  color: #f4f7fb;
+}
+
 /* Mobile floating bottom navigation bar (opaque pill) */
 .mobile-bottom-nav {
   background-color: #ffffff;

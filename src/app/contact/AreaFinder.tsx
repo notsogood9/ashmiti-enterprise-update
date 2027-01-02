@@ -73,7 +73,7 @@ export default function AreaFinder() {
         <label htmlFor="area-search" className="mt-4 block text-sm font-semibold">Vadodara locality or PIN code</label>
         <input id="area-search" type="search" placeholder="Try Gotri or 391101" value={query}
           onChange={event => setQuery(event.target.value)}
-          className="mt-2 w-full max-w-md rounded-lg border border-gray-400 bg-white px-3 py-3 text-base text-gray-950" />
+          className="search-pill-box mt-2 w-full max-w-md rounded-[9999px] border border-gray-300/80 bg-transparent px-5 py-3 text-base text-gray-950 shadow-[0_2px_10px_-3px_rgba(15,23,42,0.12)] transition focus:border-emerald-600/70 focus:ring-2 focus:ring-emerald-600/15 focus:outline-none" />
         <p role="status" className="my-3 text-sm">
           {matches.length ? `${matches.length} matching PIN ${matches.length === 1 ? "code" : "codes"}. Choose a service for details or use WhatsApp to check availability.` : "No match. Send your full address using the enquiry form below."}
         </p>
